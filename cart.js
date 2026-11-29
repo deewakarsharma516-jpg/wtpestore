@@ -46,7 +46,7 @@
    India: ₹ price + (≈ $) | International: $ price incl. taxes (₹ chhota), delivery/courier nahi,
    "Request Export Quotation" form (cart ki jagah). Sheet me sirf ₹ price. */
 (function(){
-  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr,.hpc-p,.fp-p', RATE = 0.0113, KEY = 'wtpe_usd', RK = 'wtpe_region';
+  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr,.hpc-p,.fp-p', RATE = 0.01064, KEY = 'wtpe_usd', RK = 'wtpe_region';
   try{ var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if(c && c.r > 0) RATE = c.r; }catch(e){}
   function region(){
     var r = ''; try{ r = localStorage.getItem(RK) || ''; }catch(e){}
@@ -176,7 +176,20 @@
   }
 
   var busy = 0;
-  function run(){ obs && obs.disconnect(); document.body.classList.toggle('wtpe-intl', MODE === 'intl'); tag(); hook(); sw(); obs && obs.observe(document.body, { childList: true, subtree: true }); }
+  function intlPhones(){
+    if(MODE !== 'intl') return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, L = [];
+    while((n = w.nextNode())){ var p = n.parentNode && n.parentNode.nodeName; if(p === 'SCRIPT' || p === 'STYLE' || p === 'TEXTAREA') continue; if(/[6-9]\d{9}|0129-?4340856/.test(n.nodeValue)) L.push(n); }
+    L.forEach(function(t){
+      var v = t.nodeValue.replace(/0129-?4340856/g, '+91-129-4340856').replace(/[6-9]\d{9}/g, function(m, i, all){
+        if(/\d/.test(all.charAt(i - 1)) || /\d/.test(all.charAt(i + 10))) return m;
+        if(/\+91[ -]?$/.test(all.slice(Math.max(0, i - 4), i))) return m;
+        return '+91 ' + m.slice(0, 5) + ' ' + m.slice(5);
+      });
+      if(v !== t.nodeValue) t.nodeValue = v;
+    });
+  }
+  function run(){ obs && obs.disconnect(); document.body.classList.toggle('wtpe-intl', MODE === 'intl'); tag(); hook(); sw(); intlPhones(); obs && obs.observe(document.body, { childList: true, subtree: true }); }
   function later(){ if(busy) return; busy = setTimeout(function(){ busy = 0; run(); }, 300); }
   var obs = window.MutationObserver ? new MutationObserver(function(){ later(); }) : null;
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
