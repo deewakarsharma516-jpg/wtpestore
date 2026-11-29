@@ -66,7 +66,7 @@
     var ph = document.getElementById('enqPhone');
     if (!ph || document.getElementById('enqEmail')) return;
     var em = document.createElement('input');
-    em.id = 'enqEmail'; em.type = 'email'; em.placeholder = 'Email (quotation PDF ke liye)';
+    em.id = 'enqEmail'; em.type = 'email'; em.placeholder = 'Email (for quotation PDF)';
     em.className = ph.className; em.style.cssText = ph.style.cssText; em.style.marginTop = '8px';
     ph.parentNode.insertBefore(em, ph.nextSibling);
   }
@@ -78,7 +78,7 @@
       var g = function(id){ var e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; };
       var name = g('enqName'), phone = g('enqPhone').replace(/\D/g, '').slice(-10), email = g('enqEmail'), item = g('enqItem');
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-        var res = document.getElementById('enqResult'); if (res){ res.style.display = 'block'; res.style.color = '#c0392b'; res.textContent = 'Email sahi nahi lag raha — sahi karein ya khaali chhod dein.'; }
+        var res = document.getElementById('enqResult'); if (res){ res.style.display = 'block'; res.style.color = '#c0392b'; res.textContent = 'Please enter a valid email address, or leave it blank.'; }
         return;
       }
       if (name && /^[6-9]\d{9}$/.test(phone) && window.WTPE_ORDER_URL) {

@@ -522,10 +522,10 @@ footer h4{color:#fff;font-size:14px;margin-bottom:11px}footer a,footer p{color:#
 <!-- Lead -->
 <div class="ov" id="lov"><div class="box lead">
   <div class="bxh"><b>Get Best Price</b><button class="x" onclick="closeLead()">×</button></div>
-  <div class="lbody"><h3>Best price chahiye?</h3><p>Apna WhatsApp number dijiye — hum is product ka quotation aur best price aapko bhej denge.</p>
+  <div class="lbody"><h3>Want the best price?</h3><p>Share your WhatsApp number and we will send you the quotation and best price for this product.</p>
     <div class="ctx" id="leadCtx"></div>
-    <input id="leadName" placeholder="Name (optional)"><input id="leadNo" type="tel" placeholder="WhatsApp number*" maxlength="10"><input id="leadEmail" type="email" placeholder="Email (price turant email par)">
-    <button class="go" onclick="submitLead()">Get My Quotation →</button><span class="skip" onclick="closeLead()">Abhi nahi</span>
+    <input id="leadName" placeholder="Name (optional)"><input id="leadNo" type="tel" placeholder="WhatsApp number*" maxlength="10"><input id="leadEmail" type="email" placeholder="Email (get the price instantly)">
+    <button class="go" onclick="submitLead()">Get My Quotation →</button><span class="skip" onclick="closeLead()">Not now</span>
   </div>
 </div></div>
 
@@ -827,7 +827,7 @@ function renderList(list){
 function doSearch(){var q=document.getElementById('search').value.trim();if(!q){goHome();return;}lastSearch=q;curCat=null;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.remove('home');document.getElementById('hero').style.display='none';document.getElementById('ticker').style.display='none';document.getElementById('crumb').innerHTML='<a onclick="goHome()">Home</a> › Search: '+esc(q);document.getElementById('mtitle').textContent='Search: '+q;buildSide();
   renderList(STORE_DATA.filter(function(p){return sMatch({n:p.n,c:p.c,make:p.make,model:(p.model||extractModel(p.n)),spec:p.spec},q);}));}
 var _lt;function liveSearch(){clearTimeout(_lt);_lt=setTimeout(function(){var q=document.getElementById('search').value.trim();if(q.length>=2){doSearch();}else if(!q){goHome();}},400);}
-function waProduct(name,price){lastProduct=name;var msg='Namaste WTPESTORE!%0A%0AMujhe chahiye:%0A*'+encodeURIComponent(name)+'*'+(price?'%0APrice: '+encodeURIComponent(rupee(price))+' +GST':'')+'%0A%0AQty: %0ADelivery: ';window.open('https://wa.me/'+WA_NUM+'?text='+msg,'_blank');}
+function waProduct(name,price){lastProduct=name;var msg='Hello WTPESTORE,%0A%0AI need:%0A*'+encodeURIComponent(name)+'*'+(price?'%0APrice: '+encodeURIComponent(rupee(price))+' +GST':'')+'%0A%0AQty: %0ADelivery location: ';window.open('https://wa.me/'+WA_NUM+'?text='+msg,'_blank');}
 
 /* ===== Zara — deterministic price cards ===== */
 var zHist=[];
@@ -1009,7 +1009,7 @@ var v=q.get('utm_source')||(q.get('gclid')?'Google Ads':'')||(/wtpestore\.co\.in
 if(v)localStorage.setItem(k,JSON.stringify({v:v,t:Date.now(),l:location.pathname}))}}catch(e){}})();
 function wtpeSrc(){try{var s=JSON.parse(localStorage.getItem('wtpe_src')||'null');return s?s.v+(s.l?' → '+s.l:''):'Direct'}catch(e){return ''}}
 function wtpeLead(o){try{window.wtpeConv&&wtpeConv('lead');}catch(e){}try{var u=window.WTPE_ORDER_URL||LOGIN_URL_DEFAULT;if(!u)return;o.via=o.via||wtpeSrc();var q='action=lead';for(var k in o)q+='&'+k+'='+encodeURIComponent(o[k]||'');fetch(u+'?'+q,{mode:'no-cors'});}catch(e){}}
-function submitLead(){var no=(document.getElementById('leadNo').value||'').replace(/[^0-9]/g,'');if(no.length<10){alert('Sahi 10-digit WhatsApp number daalein');return;}
+function submitLead(){var no=(document.getElementById('leadNo').value||'').replace(/[^0-9]/g,'');if(no.length<10){alert('Please enter a valid 10-digit WhatsApp number');return;}
   var lead={token:'WTP2025AFS',number:no,name:document.getElementById('leadName').value||'',search:lastSearch||'',product:lastProduct||'',time:new Date().toLocaleString('en-IN'),page:location.href,link:(lastProduct?location.origin+'/?p='+pSlug(lastProduct):location.href)};
   var url=cfg('lead','')||DEFAULT_LEAD;if(url){try{fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead)});}catch(e){}}
   var _em=(document.getElementById('leadEmail')||{}).value||'';if(_em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(_em.trim())){alert('Email sahi nahi lag raha — sahi karein ya khaali chhod dein');return;}
@@ -1917,7 +1917,7 @@ function openPModal(p){
     var imlist=(p.imgs&&p.imgs.length)?p.imgs:(p.img?[p.img]:[]);
     var imgSrc=imlist.length?imlist[0]:(typeof CAT_PH==='function'?CAT_PH(p.c,p.n):'');
     var md=p.model||(typeof extractModel==='function'?extractModel(p.n):'');
-    var pr=(p.p>0)?(priceHTML(p)+((offPct(p))?('<div class="save-line">\u2713 Aap bachate hain '+rupee(p.mrp-p.p)+'</div>'):'')):'On request';
+    var pr=(p.p>0)?(priceHTML(p)+((offPct(p))?('<div class="save-line">\u2713 You save '+rupee(p.mrp-p.p)+'</div>'):'')):'On request';
     var nameJS=JSON.stringify(p.n).replace(/"/g,'&quot;');
     var slug=(typeof pSlug==='function')?pSlug(p.n):'';
     var html='<button class="pdx" onclick="pdClose()">\u00d7</button><div class="pdtop">'+
@@ -1964,7 +1964,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')pdClose();})
 <div class="enqbox">
 <button class="enqx" onclick="enqClose()">×</button>
 <h3>Send Enquiry / Request Callback</h3>
-<p>Apna number chhodein — hum aapko quotation ke saath call/WhatsApp karenge.</p>
+<p>Leave your number — we will call or WhatsApp you with a quotation.</p>
 <div style="display:flex;align-items:center;gap:7px;background:#eafaf3;border:1px solid #bfe9d6;color:#0e7a52;font-size:12.5px;font-weight:700;padding:8px 11px;border-radius:8px;margin:0 0 12px">⚡ We reply within 2 working hours · Mon–Sat</div>
 <label>Name *</label><input id="enqName" placeholder="Your name">
 <label>Phone / WhatsApp *</label><input id="enqPhone" type="tel" placeholder="10-digit mobile">
@@ -1984,14 +1984,14 @@ function submitEnquiry(){
   var name=(document.getElementById('enqName').value||'').trim();
   var phone=(document.getElementById('enqPhone').value||'').trim();
   var res=document.getElementById('enqResult');res.style.display='block';
-  if(!name||phone.replace(/\D/g,'').length<10){res.style.color='#c0392b';res.textContent='Kripya naam aur sahi 10-digit phone bharein.';return;}
+  if(!name||phone.replace(/\D/g,'').length<10){res.style.color='#c0392b';res.textContent='Please enter your name and a valid 10-digit phone number.';return;}
   var item=document.getElementById('enqItem').value||'';
   var payload={Name:name,Phone:phone,Product:item,Quantity:document.getElementById('enqQty').value,Message:document.getElementById('enqMsg').value,Page:location.href,_subject:'WTPESTORE Enquiry: '+(item||name)};
-  res.style.color='#666';res.textContent='Bhej rahe hain…';
+  res.style.color='#666';res.textContent='Sending…';
   try{var _sd=new URLSearchParams();_sd.append('Name',name);_sd.append('Phone',phone);_sd.append('Product',item);_sd.append('Quantity',document.getElementById('enqQty').value);_sd.append('Message',document.getElementById('enqMsg').value);_sd.append('Page',location.href);fetch('https://script.google.com/macros/s/AKfycbzMzEEmrxHPXNH9wFq4yTet4OzZq54ZkIkR5fSmSxNK13oft6L8D7TibHVkn6lU4aa5/exec',{method:'POST',mode:'no-cors',body:_sd});}catch(e){}
   fetch('https://formsubmit.co/ajax/aquazone350@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
-  .then(function(r){return r.json();}).then(function(){res.style.color='#067d62';res.textContent='✓ Dhanyavaad! Hum jald aapse sampark karenge.';['enqName','enqPhone','enqQty','enqMsg'].forEach(function(id){document.getElementById(id).value='';});setTimeout(enqClose,2600);})
-  .catch(function(){res.style.color='#c0392b';res.innerHTML='Network issue. Kripya WhatsApp <b>9899193589</b> par message karein.';});
+  .then(function(r){return r.json();}).then(function(){res.style.color='#067d62';res.textContent='✓ Thank you! We will contact you shortly.';['enqName','enqPhone','enqQty','enqMsg'].forEach(function(id){document.getElementById(id).value='';});setTimeout(enqClose,2600);})
+  .catch(function(){res.style.color='#c0392b';res.innerHTML='Network issue. Please message us on WhatsApp <b>9899193589</b>.';});
 }
 </script>
 

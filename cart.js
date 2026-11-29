@@ -46,7 +46,7 @@
    India: ₹ price + (≈ $) | International: $ price incl. taxes (₹ chhota), delivery/courier nahi,
    "Request Export Quotation" form (cart ki jagah). Sheet me sirf ₹ price. */
 (function(){
-  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr', RATE = 0.0113, KEY = 'wtpe_usd', RK = 'wtpe_region';
+  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr,.hpc-p,.fp-p', RATE = 0.0113, KEY = 'wtpe_usd', RK = 'wtpe_region';
   try{ var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if(c && c.r > 0) RATE = c.r; }catch(e){}
   function region(){
     var r = ''; try{ r = localStorage.getItem(RK) || ''; }catch(e){}
@@ -66,9 +66,9 @@
     '.intl-px .inr-sm{display:block;font-size:.55em;font-weight:500;color:#6b7785;margin-top:2px}' +
     'body.wtpe-intl .st-sh,body.wtpe-intl .pp-avail,body.wtpe-intl .pp-price+div,body.wtpe-intl .save-line{display:none!important}' +
     '.intl-note{font:600 12.5px Arial,sans-serif;color:#0b5d1e;background:#eaf6ec;border:1px solid #cfe8d4;border-radius:8px;padding:7px 10px;margin:8px 0}' +
-    '#wtpeRegion{position:fixed;left:12px;bottom:12px;z-index:9995;display:flex;background:#fff;border:1px solid #d6dde5;border-radius:20px;box-shadow:0 3px 12px rgba(0,0,0,.15);overflow:hidden;font:600 12px Arial,sans-serif}' +
+    '#wtpeRegion{display:inline-flex;flex:none;align-items:center;margin-left:auto;align-self:center;'+'z-index:9995;display:flex;background:#fff;border:1px solid #d6dde5;border-radius:20px;box-shadow:0 3px 12px rgba(0,0,0,.15);overflow:hidden;font:600 12px Arial,sans-serif}' +
     '#wtpeRegion button{border:0;background:#fff;color:#1f3a68;padding:7px 11px;cursor:pointer}#wtpeRegion button.on{background:#1f3a68;color:#fff}' +
-    '@media(max-width:760px){#wtpeRegion{bottom:74px}}' +
+    '#wtpeRegion.fixed-top{position:fixed;top:8px;right:12px}#wtpeRegion.in-hdr{margin-left:auto}' +
     '#wtpeXq{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:none;align-items:center;justify-content:center;padding:12px}' +
     '#wtpeXq .bx{background:#fff;border-radius:12px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:18px;font-family:Arial,sans-serif}' +
     '#wtpeXq h3{margin:0 0 4px;color:#1f3a68}#wtpeXq p.s{margin:0 0 10px;font-size:13px;color:#555}' +
@@ -155,6 +155,8 @@
     if(MODE !== 'intl') return;
     if(window.wtpeAddToCart && !window.wtpeAddToCart.__x){ var o1 = window.wtpeAddToCart; window.wtpeAddToCart = function(it){ xq(it && (it.n || it.k) || ''); }; window.wtpeAddToCart.__x = 1; window.wtpeAddToCart.__orig = o1; }
     if(window.waProduct && !window.waProduct.__x){ window.waProduct = function(name){ xq(name || ''); }; window.waProduct.__x = 1; }
+    if(window.showLead && !window.showLead.__x){ window.showLead = function(){}; window.showLead.__x = 1; }
+    if(window.openEnquiry && !window.openEnquiry.__x){ window.openEnquiry = function(p){ xq(p || ''); }; window.openEnquiry.__x = 1; }
     document.querySelectorAll('.st-add:not(.st-q)').forEach(function(b){ if(b.textContent !== 'Request Quote') b.textContent = 'Request Quote'; });
     document.querySelectorAll('.pp-cta a.wa,.ps-b.ps-wa').forEach(function(a){ if(!a.__x){ a.__x = 1; a.addEventListener('click', function(e){ e.preventDefault(); var h = document.querySelector('h1'); xq(h ? h.textContent.trim() : ''); }); if(/Get Quotation/.test(a.textContent)) a.textContent = 'Request Export Quotation'; } });
   }
@@ -162,8 +164,14 @@
   /* ---- India / International switch ---- */
   function sw(){
     var b = document.getElementById('wtpeRegion');
-    if(!b){ b = document.createElement('div'); b.id = 'wtpeRegion'; b.innerHTML = '<button data-r="in" title="Prices for India">🇮🇳 India</button><button data-r="intl" title="Prices for international buyers">🌍 International</button>'; document.body.appendChild(b);
-      b.addEventListener('click', function(e){ var r = e.target.getAttribute('data-r'); if(!r || r === MODE) return; try{ localStorage.setItem(RK, r); }catch(x){} location.reload(); }); }
+    var host = document.getElementById('subnav') || document.querySelector('header .wrap');
+    if(b && host && b.parentNode !== host){ b.remove(); b = null; }
+    if(!b){
+      b = document.createElement('div'); b.id = 'wtpeRegion';
+      b.innerHTML = '<button data-r="in" title="Prices for India">🇮🇳 India</button><button data-r="intl" title="Prices for international buyers">🌍 International</button>';
+      if(host){ b.className = 'in-hdr'; host.appendChild(b); } else { b.className = 'fixed-top'; document.body.appendChild(b); }
+      b.addEventListener('click', function(e){ var r = e.target.getAttribute('data-r'); if(!r || r === MODE) return; try{ localStorage.setItem(RK, r); }catch(x){} location.reload(); });
+    }
     b.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-r') === MODE); });
   }
 
