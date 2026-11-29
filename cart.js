@@ -42,32 +42,141 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
-/* ===== WTPESTORE — Dollar price (≈ $) har ₹ price ke saath — sirf dikhane ke liye, payment ₹ me ===== */
+/* ===== WTPESTORE — India / International view + Dollar price =====
+   India: ₹ price + (≈ $) | International: $ price incl. taxes (₹ chhota), delivery/courier nahi,
+   "Request Export Quotation" form (cart ki jagah). Sheet me sirf ₹ price. */
 (function(){
-  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr', RATE = 0.0113, KEY = 'wtpe_usd';
+  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr', RATE = 0.0113, KEY = 'wtpe_usd', RK = 'wtpe_region';
   try{ var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if(c && c.r > 0) RATE = c.r; }catch(e){}
-  function fmt(n){ return '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2)); }
-  function tag(root){
+  function region(){
+    var r = ''; try{ r = localStorage.getItem(RK) || ''; }catch(e){}
+    if(r === 'in' || r === 'intl') return r;
+    var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+    return (!tz || /^Asia\/(Kolkata|Calcutta)$/.test(tz)) ? 'in' : 'intl';
+  }
+  var MODE = region();
+  window.WTPE_REGION = function(){ return MODE; };
+  function usd(n){ return '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2)); }
+  function inr(n){ return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  /* ---- styles ---- */
+  var css = document.createElement('style');
+  css.textContent =
+    '.usd-px{display:inline-block;margin-left:6px;font-size:.62em;font-weight:600;color:#5b6b7b;white-space:nowrap}' +
+    '.intl-px .inr-sm{display:block;font-size:.55em;font-weight:500;color:#6b7785;margin-top:2px}' +
+    'body.wtpe-intl .st-sh,body.wtpe-intl .pp-avail,body.wtpe-intl .pp-price+div,body.wtpe-intl .save-line{display:none!important}' +
+    '.intl-note{font:600 12.5px Arial,sans-serif;color:#0b5d1e;background:#eaf6ec;border:1px solid #cfe8d4;border-radius:8px;padding:7px 10px;margin:8px 0}' +
+    '#wtpeRegion{position:fixed;left:12px;bottom:12px;z-index:9995;display:flex;background:#fff;border:1px solid #d6dde5;border-radius:20px;box-shadow:0 3px 12px rgba(0,0,0,.15);overflow:hidden;font:600 12px Arial,sans-serif}' +
+    '#wtpeRegion button{border:0;background:#fff;color:#1f3a68;padding:7px 11px;cursor:pointer}#wtpeRegion button.on{background:#1f3a68;color:#fff}' +
+    '@media(max-width:760px){#wtpeRegion{bottom:74px}}' +
+    '#wtpeXq{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:10000;display:none;align-items:center;justify-content:center;padding:12px}' +
+    '#wtpeXq .bx{background:#fff;border-radius:12px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:18px;font-family:Arial,sans-serif}' +
+    '#wtpeXq h3{margin:0 0 4px;color:#1f3a68}#wtpeXq p.s{margin:0 0 10px;font-size:13px;color:#555}' +
+    '#wtpeXq label{display:block;font-size:12px;color:#444;margin:8px 0 3px}#wtpeXq input,#wtpeXq textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid #c8d0da;border-radius:7px;font:14px Arial}' +
+    '#wtpeXq .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}#wtpeXq .go{width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:#1f3a68;color:#fff;font:700 15px Arial;cursor:pointer}' +
+    '#wtpeXq .x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:#666}';
+  document.head.appendChild(css);
+
+  /* ---- prices ---- */
+  function readInr(el){
+    if(el.dataset.inrHtml == null) el.dataset.inrHtml = el.innerHTML;
+    var tmp = document.createElement('div'); tmp.innerHTML = el.dataset.inrHtml;
+    tmp.querySelectorAll('.mrp-old,.usd-px,.off-badge').forEach(function(x){ x.remove(); });
+    var t = (tmp.textContent || '').replace(/,/g, ''), m = t.match(/₹\s*(\d+(?:\.\d+)?)/); if(!m) return 0;
+    var v = parseFloat(m[1]); if(!(v > 0)) return 0;
+    if(!/incl/i.test(t) && /\+\s*GST/i.test(t)) v = v * 1.18;          // +GST price -> incl. GST
+    return v;
+  }
+  function tag(){
     try{
-      (root && root.querySelectorAll ? root : document).querySelectorAll(SEL).forEach(function(el){
-        var old = el.querySelector('.usd-px'); if(old) old.remove();
-        var m = (el.textContent || '').replace(/,/g, '').match(/₹\s*(\d+(?:\.\d+)?)/); if(!m) return;
-        var inr = parseFloat(m[1]); if(!(inr > 0)) return;
-        var s = document.createElement('span'); s.className = 'usd-px';
-        s.style.cssText = 'display:inline-block;margin-left:6px;font-size:.62em;font-weight:600;color:#5b6b7b;white-space:nowrap';
-        s.textContent = '(≈ ' + fmt(inr * RATE) + ')'; s.title = 'Approx. US$ price (rate 1 USD ≈ ₹' + (1 / RATE).toFixed(2) + '). Payment is in INR.';
-        el.appendChild(s);
+      document.querySelectorAll(SEL).forEach(function(el){
+        if(el.closest('#wtpeXq')) return;
+        if(MODE === 'intl'){
+          var v = readInr(el); if(!v) return;
+          var h = usd(v * RATE);
+          if(el.dataset.intlHtml !== h){ el.innerHTML = h; el.dataset.intlHtml = h; el.classList.add('intl-px'); }
+          if(el.classList.contains('pp-price') && !(el.nextElementSibling && el.nextElementSibling.nextElementSibling && el.nextElementSibling.nextElementSibling.className === 'intl-note')){
+            var after = el.nextElementSibling || el;
+            var n = document.createElement('div'); n.className = 'intl-note';
+            n.textContent = 'Delivery time and shipping charges to your country on request.';
+            after.parentNode.insertBefore(n, after.nextSibling);
+          }
+        } else {
+          if(el.dataset.inrHtml != null && el.classList.contains('intl-px')){ el.innerHTML = el.dataset.inrHtml; el.classList.remove('intl-px'); delete el.dataset.intlHtml; }
+          var old = el.querySelector('.usd-px'); if(old) old.remove();
+          var m = (el.textContent || '').replace(/,/g, '').match(/₹\s*(\d+(?:\.\d+)?)/); if(!m) return;
+          var x = parseFloat(m[1]); if(!(x > 0)) return;
+          var s = document.createElement('span'); s.className = 'usd-px'; s.textContent = '(≈ ' + usd(x * RATE) + ')';
+          s.title = 'Approx. US$ price (1 USD ≈ ₹' + (1 / RATE).toFixed(2) + '). Payment is in INR.';
+          el.appendChild(s);
+        }
       });
+      if(MODE !== 'intl') document.querySelectorAll('.intl-note').forEach(function(n){ n.remove(); });
+      document.querySelectorAll('table.pp-spec tr').forEach(function(tr){ var k = tr.querySelector('td'); if(k && /^price basis$/i.test(k.textContent.trim())) tr.style.display = MODE === 'intl' ? 'none' : ''; });
     }catch(e){}
   }
+
+  /* ---- export quotation form ---- */
+  function xq(product){
+    var w = document.getElementById('wtpeXq');
+    if(!w){
+      w = document.createElement('div'); w.id = 'wtpeXq';
+      w.innerHTML = '<div class="bx"><button class="x" aria-label="Close">×</button><h3>Request Export Quotation</h3>' +
+        '<p class="s">Share your details and we will send our best price with delivery time and shipping cost to your country.</p>' +
+        '<label>Product</label><input id="xqP">' +
+        '<div class="r2"><div><label>Your name *</label><input id="xqN"></div><div><label>Company</label><input id="xqC"></div></div>' +
+        '<div class="r2"><div><label>Country *</label><input id="xqCo"></div><div><label>Port / City</label><input id="xqPo"></div></div>' +
+        '<div class="r2"><div><label>Quantity</label><input id="xqQ"></div><div><label>WhatsApp (with country code)</label><input id="xqW" placeholder="+971 50 123 4567"></div></div>' +
+        '<label>Email *</label><input id="xqE" type="email">' +
+        '<label>Message</label><textarea id="xqM" rows="2"></textarea>' +
+        '<button class="go">Send Enquiry</button><p class="s" style="margin-top:8px">Or WhatsApp us: <a href="https://wa.me/919899193589" target="_blank" rel="noopener">+91 98991 93589</a></p></div>';
+      document.body.appendChild(w);
+      w.addEventListener('click', function(e){ if(e.target === w || e.target.className === 'x') w.style.display = 'none'; });
+      w.querySelector('.go').onclick = function(){
+        var g = function(i){ return (document.getElementById(i).value || '').trim(); };
+        if(!g('xqN') || !g('xqCo') || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(g('xqE'))){ alert('Please enter your name, country and a valid email.'); return; }
+        var interest = g('xqP') + (g('xqQ') ? ' | Qty: ' + g('xqQ') : '') + ' | Country: ' + g('xqCo') + (g('xqPo') ? ' | Port/City: ' + g('xqPo') : '') + (g('xqC') ? ' | Company: ' + g('xqC') : '') + (g('xqM') ? ' | ' + g('xqM') : '');
+        try{ window.wtpeConv && wtpeConv('lead'); }catch(e){}
+        try{
+          var u = window.WTPE_ORDER_URL; var o = { phone: g('xqW'), name: g('xqN'), email: g('xqE'), interest: interest, source: 'International Export Enquiry', page: location.href, via: 'intl' };
+          var q = 'action=lead'; for(var k in o) q += '&' + k + '=' + encodeURIComponent(o[k] || '');
+          if(u) fetch(u + '?' + q, { mode: 'no-cors' }).catch(function(){});
+        }catch(e){}
+        w.querySelector('.bx').innerHTML = '<button class="x">×</button><h3>Thank you!</h3><p>We have received your enquiry and will reply by email within one working day with our best price, delivery time and shipping cost.</p><p>For a faster response, WhatsApp us on <a href="https://wa.me/919899193589?text=' + encodeURIComponent('Hello WTPESTORE, I sent an export enquiry for ' + g('xqP') + ' (' + g('xqCo') + ').') + '" target="_blank" rel="noopener">+91 98991 93589</a>.</p>';
+      };
+    }
+    var p = document.getElementById('xqP'); if(p) p.value = product || '';
+    w.style.display = 'flex';
+  }
+  window.wtpeExportQuote = xq;
+
+  /* ---- intl: cart ki jagah quotation, WhatsApp English ---- */
+  function hook(){
+    if(MODE !== 'intl') return;
+    if(window.wtpeAddToCart && !window.wtpeAddToCart.__x){ var o1 = window.wtpeAddToCart; window.wtpeAddToCart = function(it){ xq(it && (it.n || it.k) || ''); }; window.wtpeAddToCart.__x = 1; window.wtpeAddToCart.__orig = o1; }
+    if(window.waProduct && !window.waProduct.__x){ window.waProduct = function(name){ xq(name || ''); }; window.waProduct.__x = 1; }
+    document.querySelectorAll('.st-add:not(.st-q)').forEach(function(b){ if(b.textContent !== 'Request Quote') b.textContent = 'Request Quote'; });
+    document.querySelectorAll('.pp-cta a.wa,.ps-b.ps-wa').forEach(function(a){ if(!a.__x){ a.__x = 1; a.addEventListener('click', function(e){ e.preventDefault(); var h = document.querySelector('h1'); xq(h ? h.textContent.trim() : ''); }); if(/Get Quotation/.test(a.textContent)) a.textContent = 'Request Export Quotation'; } });
+  }
+
+  /* ---- India / International switch ---- */
+  function sw(){
+    var b = document.getElementById('wtpeRegion');
+    if(!b){ b = document.createElement('div'); b.id = 'wtpeRegion'; b.innerHTML = '<button data-r="in" title="Prices for India">🇮🇳 India</button><button data-r="intl" title="Prices for international buyers">🌍 International</button>'; document.body.appendChild(b);
+      b.addEventListener('click', function(e){ var r = e.target.getAttribute('data-r'); if(!r || r === MODE) return; try{ localStorage.setItem(RK, r); }catch(x){} location.reload(); }); }
+    b.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-r') === MODE); });
+  }
+
   var busy = 0;
-  function later(){ if(busy) return; busy = setTimeout(function(){ busy = 0; obs && obs.disconnect(); tag(); obs && obs.observe(document.body, { childList: true, subtree: true }); }, 300); }
-  var obs = window.MutationObserver ? new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++){ var n = ms[i].target; if(!(n.closest && n.closest('.usd-px'))){ later(); break; } } }) : null;
-  function start(){ tag(); if(obs) obs.observe(document.body, { childList: true, subtree: true }); }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  function run(){ obs && obs.disconnect(); document.body.classList.toggle('wtpe-intl', MODE === 'intl'); tag(); hook(); sw(); obs && obs.observe(document.body, { childList: true, subtree: true }); }
+  function later(){ if(busy) return; busy = setTimeout(function(){ busy = 0; run(); }, 300); }
+  var obs = window.MutationObserver ? new MutationObserver(function(){ later(); }) : null;
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  window.addEventListener('load', later);
+
   var fresh = 0; try{ var c2 = JSON.parse(localStorage.getItem(KEY) || 'null'); fresh = c2 && (Date.now() - c2.t < 12 * 3600e3); }catch(e){}
   if(!fresh && window.fetch){
-    var use = function(r){ if(r > 0.002 && r < 0.05){ RATE = r; try{ localStorage.setItem(KEY, JSON.stringify({ r: r, t: Date.now() })); }catch(e){} later(); } };
+    var use = function(r){ if(r > 0.002 && r < 0.05){ RATE = r; try{ localStorage.setItem(KEY, JSON.stringify({ r: r, t: Date.now() })); }catch(e){} document.querySelectorAll('.intl-px').forEach(function(el){ delete el.dataset.intlHtml; }); later(); } };
     fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/inr.json').then(function(x){ return x.json(); })
       .then(function(j){ use(j && j.inr && j.inr.usd); })
       .catch(function(){ fetch('https://open.er-api.com/v6/latest/INR').then(function(x){ return x.json(); }).then(function(j){ use(j && j.rates && j.rates.USD); }).catch(function(){}); });
