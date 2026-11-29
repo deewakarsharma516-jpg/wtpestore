@@ -42,6 +42,38 @@
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
+/* ===== WTPESTORE — Dollar price (≈ $) har ₹ price ke saath — sirf dikhane ke liye, payment ₹ me ===== */
+(function(){
+  var SEL = '.pp-price,.ps-pr,.pr,.st-pr,.pdprice,.qpr', RATE = 0.0113, KEY = 'wtpe_usd';
+  try{ var c = JSON.parse(localStorage.getItem(KEY) || 'null'); if(c && c.r > 0) RATE = c.r; }catch(e){}
+  function fmt(n){ return '$' + (n >= 100 ? Math.round(n).toLocaleString('en-US') : n.toFixed(2)); }
+  function tag(root){
+    try{
+      (root && root.querySelectorAll ? root : document).querySelectorAll(SEL).forEach(function(el){
+        var old = el.querySelector('.usd-px'); if(old) old.remove();
+        var m = (el.textContent || '').replace(/,/g, '').match(/₹\s*(\d+(?:\.\d+)?)/); if(!m) return;
+        var inr = parseFloat(m[1]); if(!(inr > 0)) return;
+        var s = document.createElement('span'); s.className = 'usd-px';
+        s.style.cssText = 'display:inline-block;margin-left:6px;font-size:.62em;font-weight:600;color:#5b6b7b;white-space:nowrap';
+        s.textContent = '(≈ ' + fmt(inr * RATE) + ')'; s.title = 'Approx. US$ price (rate 1 USD ≈ ₹' + (1 / RATE).toFixed(2) + '). Payment is in INR.';
+        el.appendChild(s);
+      });
+    }catch(e){}
+  }
+  var busy = 0;
+  function later(){ if(busy) return; busy = setTimeout(function(){ busy = 0; obs && obs.disconnect(); tag(); obs && obs.observe(document.body, { childList: true, subtree: true }); }, 300); }
+  var obs = window.MutationObserver ? new MutationObserver(function(ms){ for(var i = 0; i < ms.length; i++){ var n = ms[i].target; if(!(n.closest && n.closest('.usd-px'))){ later(); break; } } }) : null;
+  function start(){ tag(); if(obs) obs.observe(document.body, { childList: true, subtree: true }); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  var fresh = 0; try{ var c2 = JSON.parse(localStorage.getItem(KEY) || 'null'); fresh = c2 && (Date.now() - c2.t < 12 * 3600e3); }catch(e){}
+  if(!fresh && window.fetch){
+    var use = function(r){ if(r > 0.002 && r < 0.05){ RATE = r; try{ localStorage.setItem(KEY, JSON.stringify({ r: r, t: Date.now() })); }catch(e){} later(); } };
+    fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/inr.json').then(function(x){ return x.json(); })
+      .then(function(j){ use(j && j.inr && j.inr.usd); })
+      .catch(function(){ fetch('https://open.er-api.com/v6/latest/INR').then(function(x){ return x.json(); }).then(function(j){ use(j && j.rates && j.rates.USD); }).catch(function(){}); });
+  }
+})();
+
 /* ===== WTPESTORE — Google Ads conversion tracking (AW-764610085) =====
    Purchase = payment successful | Lead = enquiry form | Contact = WhatsApp / Call click */
 (function(){
