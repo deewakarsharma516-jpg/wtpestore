@@ -272,6 +272,20 @@ function shortTitle(name, maxLen) {
   return (sp > 20 ? cut.slice(0, sp) : cut).trim();
 }
 
+
+/* Product <title>: chhota, lekin har product ka ALAG (duplicate title Google ko pasand nahi) */
+const _TITLE_SEEN = {};
+function productTitle(p) {
+  const tail = p.model && p.n.toUpperCase().indexOf(p.model.toUpperCase()) === -1 ? ' - ' + p.model : '';
+  let t = shortTitle(p.n, 52) + tail;
+  if (p.n.length > 52 && _TITLE_SEEN[t] !== undefined && _TITLE_SEEN[t] !== p.slug) {
+    const end = p.n.slice(-26); const sp = end.indexOf(' ');
+    t = shortTitle(p.n, 30) + ' … ' + (sp >= 0 && sp < 10 ? end.slice(sp + 1) : end).trim() + tail;
+  }
+  if (_TITLE_SEEN[t] === undefined) _TITLE_SEEN[t] = p.slug;
+  return t + ' | WTPESTORE';
+}
+
 /* ---------- page shell ---------- */
 
 /* ---- Price List 2026 pages — Sheet se apne aap banti hain (har 2 ghante) ---- */
@@ -1453,7 +1467,7 @@ else{var i=document.createElement('input');i.value=u;document.body.appendChild(i
 </script>`;
 
   return shell(
-    `${shortTitle(p.n, 52)}${p.model && p.n.toUpperCase().indexOf(p.model.toUpperCase()) === -1 ? ' - ' + p.model : ''} | WTPESTORE`,
+    productTitle(p),
     `${p.n}${p.spec ? ' — ' + p.spec.slice(0, 120) : ''}. Genuine product, GST invoice, best price. WTPESTORE — powered by Aqua Filtration System, Faridabad.`,
     SITE + '/products/' + p.slug + '.html',
     body, extraLd
