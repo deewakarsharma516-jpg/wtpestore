@@ -36,24 +36,24 @@ a{color:var(--navy)}
 
 <div class="wrap">
 <div class="card">
-<h1>🔍 Google ke liye product pages banayein</h1>
-<p class="sub">Yeh tool aapki Google Sheet padh kar <b>products.html</b> aur <b>sitemap.xml</b> banata hai — jisme har product ka naam, model, brand, spec aur price <b>asli text</b> me hota hai, taaki Google use padh sake.</p>
+<h1>🔍 Create product pages for Google</h1>
+<p class="sub">This tool reads your Google Sheet and builds <b>products.html</b> aur <b>sitemap.xml</b> — with every product's name, model, brand, specification and price in <b>asli text</b> , so Google can read it.</p>
 
-<button class="btn" id="go" onclick="build()">⚙️ Sheet padho aur pages banao</button>
+<button class="btn" id="go" onclick="build()">⚙️ Read Sheet and build pages</button>
 <div id="dl"></div>
 <div class="stat" id="stat"></div>
 <div class="log" id="log"></div>
 
 <div class="note">
-<b>Files banne ke baad:</b>
+<b>After the files are created:</b>
 <ol>
-<li>Dono file download karein (buttons upar aayenge)</li>
-<li>GitHub repo → <b>Add file → Upload files</b> → dono drop karein → <b>Commit</b></li>
+<li>Download both files (buttons will appear above)</li>
+<li>GitHub repo → <b>Add file → Upload files</b> → drop both files → <b>Commit</b></li>
 <li>Search Console → Sitemaps → <code>sitemap.xml</code> submit</li>
 </ol>
-<b style="display:block;margin-top:10px">Roz apne aap update chahiye?</b>
-Zip me di gayi <code>build-seo.js</code> + <code>.github/workflows/seo-update.yml</code> upload kar dein —
-phir yeh kaam GitHub roz khud kar lega, aapko yahan aana bhi nahi padega.
+<b style="display:block;margin-top:10px">Want automatic daily updates?</b>
+Upload the <code>build-seo.js</code> + <code>.github/workflows/seo-update.yml</code> files from the zip —
+GitHub will then do this automatically every day, and you will not need to open this page.
 </div>
 </div>
 </div>
@@ -125,7 +125,7 @@ return '<!DOCTYPE html><html lang="en"><head>\n'
 +'<header><div class="wrap">\n<a href="/"><img src="/icons/logo-white.png" alt="WTPeSTORE\u2122 \u2014 powered by Aqua Filtration System"></a>\n'
 +'<a class="call" href="tel:+919910646957">\ud83d\udcde 9910646957</a>\n</div></header>\n<div class="wrap">\n'+body+'\n</div>\n'
 +'<footer><div class="wrap">\n<b>WTPESTORE \u2014 powered by Aqua Filtration System</b><br>\n'
-+'B-198, Royal Plaza, Near Domino's, Green Field, Faridabad, Haryana 121003 \u00b7 GSTIN 06DMUPS2289L1ZZ<br>\n'
++'B-198, Royal Plaza, Near Domino’s, Green Field, Faridabad, Haryana 121003 \u00b7 GSTIN 06DMUPS2289L1ZZ<br>\n'
 +'\ud83d\udcde 9910646950 \u00b7 9910646957 \u00b7 0129-4340856 \u00b7 <a href="mailto:info@aquafiltrationsystem.in">info@aquafiltrationsystem.in</a> · <a href="mailto:aquazone350@gmail.com">aquazone350@gmail.com</a><br>\n'
 +'<a href="/">Home</a> \u00b7 <a href="/products.html">All Products</a> \u00b7 <a href="/catalogues.html">Catalogues</a> \u00b7 <a href="/plant-calculators.html">Calculators</a><br>\n'
 +'<span style="font-size:11.5px;color:#8fb8d6">*Prices exclusive of GST and subject to change \u2014 confirm on WhatsApp before order.</span>\n'
@@ -148,7 +148,7 @@ function build(){
  L('Sheet se data la raha hoon...');
  fetch(SHEET).then(function(r){return r.text();}).then(function(t){
   var rows=csvP(t).filter(function(r){return r.length>=2&&r.join('').trim();});
-  if(rows.length<2)throw new Error('Sheet khaali lagti hai');
+  if(rows.length<2)throw new Error('The Sheet looks empty');
   var h=rows[0].map(function(x){return cl(x).toLowerCase();});
   function ix(){for(var k=0;k<arguments.length;k++){var i=h.indexOf(arguments[k]);if(i>-1)return i;}return -1;}
   var ci=ix('category'),ni=ix('product','name'),pi=ix('price'),mi=ix('make','brand'),
@@ -201,7 +201,7 @@ function build(){
    +'\n</urlset>\n';
 
   L('');L('\u2705 products.html ban gaya \u2014 '+Math.round(html.length/1024)+' KB');
-  L('\u2705 sitemap.xml ban gaya \u2014 '+(staticU.length+P.length)+' URLs');
+  L('\u2705 sitemap.xml created \u2014 '+(staticU.length+P.length)+' URLs');
   L('');L('Ab neeche ke buttons se download karke GitHub par upload karein.');
 
   var st=document.getElementById('stat');st.style.display='grid';
@@ -212,11 +212,11 @@ function build(){
 
   dlBtn('products.html',html);
   dlBtn('sitemap.xml',sm,'application/xml');
-  b.textContent='\u2705 Ho gaya \u2014 dobara chalane ke liye dabayein';b.disabled=false;
+  b.textContent='\u2705 Done \u2014 click to run again';b.disabled=false;
  }).catch(function(e){
   L('\u274c Problem: '+e.message);
-  L('Agar "Failed to fetch" aaye to Sheet publish check karein: File \u2192 Share \u2192 Publish to web \u2192 CSV');
-  b.textContent='\u26a0\ufe0f Dobara koshish karein';b.disabled=false;
+  L('If you see "Failed to fetch", check that the Sheet is published: File \u2192 Share \u2192 Publish to web \u2192 CSV');
+  b.textContent='\u26a0\ufe0f Please try again';b.disabled=false;
  });
 }
 </script>
