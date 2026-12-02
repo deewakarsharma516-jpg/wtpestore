@@ -273,6 +273,67 @@ function shortTitle(name, maxLen) {
 }
 
 /* ---------- page shell ---------- */
+
+/* ---- Price List 2026 pages — Sheet se apne aap banti hain (har 2 ghante) ---- */
+const PRICE_LISTS = [
+  { file: 'ro-plant-price-list.html', h: 'Industrial RO Plant Price List', short: 'RO plant',
+    test: p => /RO PLANT/i.test(p.c) && !/ACCESSOR/i.test(p.c),
+    intro: 'Latest prices of industrial and commercial RO (reverse osmosis) plants from 100 LPH upwards, supplied, installed and commissioned by Aqua Filtration System, Faridabad.' },
+  { file: 'water-softener-price-list.html', h: 'Water Softener Price List', short: 'water softener',
+    test: p => /SOFTENER/i.test(p.c),
+    intro: 'Latest prices of domestic, commercial and industrial water softeners — ZeroScale and Eureka Forbes (authorised distributor) — with GST invoice.' },
+  { file: 'flow-meter-price-list.html', h: 'Flow Meter & Rotameter Price List', short: 'flow meter',
+    test: p => /FLOW ?METER|ROTAMETER/i.test(p.c) || (/flow meter|rotameter/i.test(p.n) && !/sensor only|spare/i.test(p.n)),
+    intro: 'Latest prices of rotameters, digital, electromagnetic, vortex and turbine flow meters (Aster, Everest and others) for water and process lines.' },
+  { file: 'cartridge-filter-price-list.html', h: 'Cartridge Filter & Housing Price List', short: 'cartridge filter',
+    test: p => /CARTRIDGE|GOPANI|FILTERS BAG/i.test(p.c),
+    intro: 'Latest prices of PP spun, string wound and pleated cartridge filters, bag filters and filter housings (slim, jumbo, SS304).' },
+  { file: 'dosing-pump-price-list.html', h: 'Dosing Pump Price List', short: 'dosing pump',
+    test: p => /METERING PUMP|DOSING PUMP/i.test(p.c) || (/dosing pump|metering pump/i.test(p.n) && !/tank|vessel/i.test(p.n)),
+    intro: 'Latest prices of electronic and motorised dosing / metering pumps (eDose and others) for antiscalant, chlorine and pH dosing.' }
+];
+function buildPriceLists(P) {
+  const yr = new Date().getFullYear();
+  const upd = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+  const made = [];
+  PRICE_LISTS.forEach(L => {
+    const items = P.filter(p => p.p > 0 && L.test(p)).sort((a, b) => a.p - b.p);
+    if (items.length < 2) { console.log('  price list skipped (too few items): ' + L.file); return; }
+    const lo = items[0].p, hi = items[items.length - 1].p;
+    const row = p => {
+      const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
+      const mk = [p.make, p.model].filter(Boolean).join(' / ');
+      return `<tr><td>${nm}</td><td>${esc(mk || '—')}</td><td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${p.gst === 0 ? '' : ' + GST'}</td></tr>`;
+    };
+    const title = `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
+    const desc = `${L.h} ${yr}: ${items.length} models from ${rupee(lo)} to ${rupee(hi)} + GST. Updated ${upd}. Aqua Filtration System, Faridabad. Call / WhatsApp +91 99106 46957.`;
+    const faq = [
+      [`What is the price of a ${L.short} in ${yr}?`, `${L.h.replace(' Price List', '')} prices at WTPESTORE currently range from ${rupee(lo)} to ${rupee(hi)} plus GST, depending on model and capacity. This list was last updated on ${upd}.`],
+      [`Are these prices inclusive of GST?`, `No. Prices are exclusive of GST (usually 18%). Freight / courier charges are extra and depend on your location.`],
+      [`Where can I buy a ${L.short} in Faridabad / Delhi NCR?`, `Aqua Filtration System (WTPESTORE), B-198, Royal Plaza, Near Domino's, Green Field, Sector 43, Faridabad, Haryana 121003. Phone +91 99106 46950, +91 99106 46957, WhatsApp +91 98991 93589. We deliver across India.`],
+      [`Do you supply outside India?`, `Yes. Export enquiries are welcome — see our export page or WhatsApp us for a quotation in USD.`]
+    ];
+    const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html">All Products</a> › ${esc(L.h)} ${yr}</nav>
+<h1>${esc(L.h)} ${yr}</h1>
+<p class="lede">${esc(L.intro)} <b>${items.length} models</b>, from <b>${rupee(lo)}</b> to <b>${rupee(hi)}</b> + GST. <span style="color:#565959">Last updated: ${upd}.</span></p>
+<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
+<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th><th style="padding:10px">Make / Model</th><th style="padding:10px">Price</th></tr></thead>
+<tbody>${items.map(row).join('\n').replace(/<td>/g, '<td style="padding:9px 10px;border-top:1px solid #eef1f3">').replace(/<td class="pr" style="white/g, '<td class="pr" style="padding:9px 10px;border-top:1px solid #eef1f3;white')}</tbody></table></div>
+<p style="font-size:13px;color:#565959">Prices are exclusive of GST and freight, and are subject to change. Please confirm the final price on WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> before ordering.</p>
+<section style="background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:16px 18px;margin:18px 0"><h2 style="font-size:18px;color:#0B2A4A;margin-bottom:8px">Frequently Asked Questions</h2>
+${faq.map(([q, a]) => `<details style="border-bottom:1px solid #eef1f3;padding:9px 0"><summary style="font-weight:600;cursor:pointer">${esc(q)}</summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</section>
+<p>Other price lists: ${PRICE_LISTS.filter(x => x !== L).map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')}</p>`;
+    const ld = `<script type="application/ld+json">${JSON.stringify([
+      { "@context": "https://schema.org", "@type": "ItemList", "name": `${L.h} ${yr}`, "numberOfItems": items.length,
+        "itemListElement": items.filter(p => STATIC_SLUGS.has(p.slug)).slice(0, 100).map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/products/" + p.slug + ".html" })) },
+      { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) }
+    ])}</script>`;
+    fs.writeFileSync(L.file, shell(title, desc, SITE + '/' + L.file, body, ld));
+    made.push(L.file + ' (' + items.length + ')');
+  });
+  console.log('price lists ✓ ' + made.join(', '));
+}
+
 function shell(title, desc, canon, body, extraLd) {
   return `<!DOCTYPE html><html lang="en"><head>
 <!-- Google Analytics 4 -->
@@ -1795,6 +1856,7 @@ function writeChemPrices(rows) {
   const body = `<nav class="bc"><a href="/">Home</a> › All Products</nav>
 <h1>All Water Treatment Products &amp; Spares — Price List</h1>
 <p class="lede">Complete list of <b>${P.length}+ water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
+<p style="margin:8px 0"><b>Price lists ${new Date().getFullYear()}:</b> ${PRICE_LISTS.map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')}</p>
 ${toc}
 ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span style="font-size:13px;color:#777;font-weight:500">(${cats[c].length} products)</span></h2>
 <div class="pgrid">${cats[c].map(card).join('\n')}</div></section>`).join('\n')}`;
@@ -1816,6 +1878,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
     `Complete price list of ${P.length}+ water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
     SITE + '/products.html', body, ld));
   console.log('products.html ✓');
+  try { buildPriceLists(P); } catch (e) { console.log('price lists failed (ignored): ' + e.message); }
 
   /* ---- sitemap.xml ---- */
   let sm = '';
@@ -1841,7 +1904,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   /* category + landing pages jo pehle sitemap me chhoot gaye the */
   ['/pumps.html','/alfa-uv-systems.html','/contact-us.html','/plant-calculators.html','/water-treatment-solutions.html','/about-wtpestore.html',
    '/water-treatment-plant-faridabad.html','/water-treatment-plant-gurgaon.html','/water-treatment-plant-noida.html','/water-treatment-plant-delhi.html','/water-treatment-plant-ghaziabad.html',
-   '/water-treatment-for-hotels.html','/water-treatment-for-hospitals.html','/water-treatment-for-pharma.html','/water-treatment-for-food-dairy.html','/water-treatment-for-housing-societies.html','/export-spare-parts.html'
+   '/water-treatment-for-hotels.html','/water-treatment-for-hospitals.html','/water-treatment-for-pharma.html','/water-treatment-for-food-dairy.html','/water-treatment-for-housing-societies.html','/export-spare-parts.html','/ro-plant-price-list.html','/water-softener-price-list.html','/flow-meter-price-list.html','/cartridge-filter-price-list.html','/dosing-pump-price-list.html'
   ].forEach(u => all.add(SITE + u));
   BLOG_PAGES.forEach(u => all.add(SITE + u));
   const today = new Date().toISOString().slice(0, 10);
