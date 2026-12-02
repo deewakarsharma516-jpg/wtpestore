@@ -219,8 +219,8 @@ document.getElementById('wtpShWA').href='https://wa.me/?text='+encodeURIComponen
 document.getElementById('wtpShFB').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
 m.style.display=(m.style.display==='flex')?'none':'flex';}
 function wtpCopyLink(){var u=location.href;
-if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!')});}
-else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!')});}
+else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
 document.getElementById('wtpShareMenu').style.display='none';}
 document.addEventListener('click',function(e){var m=document.getElementById('wtpShareMenu');if(m&&m.style.display==='flex'&&!e.target.closest('.wtp-share-menu')&&!e.target.closest('.wtp-share-fab')){m.style.display='none';}});
 </script>
@@ -231,7 +231,7 @@ var wtpInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();wtpInstall=e;
   if(document.getElementById('wtpInstallBtn'))return;
   var b=document.createElement('button');b.id='wtpInstallBtn';
-  b.innerHTML='\u2b07\ufe0f App Install karein';
+  b.innerHTML='\u2b07\ufe0f Install App';
   b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:940;background:#0B2A4A;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;font-family:inherit';
   b.onclick=function(){if(!wtpInstall)return;wtpInstall.prompt();wtpInstall.userChoice.then(function(){b.remove();wtpInstall=null;});};
   document.body.appendChild(b);

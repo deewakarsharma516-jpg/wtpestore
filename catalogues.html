@@ -61,7 +61,7 @@ footer a{color:var(--navy)}
 </header>
 <div class="wrap">
   <h1>📚 Product Catalogues</h1>
-  <p class="sub">Sab brands ke catalogues ek jagah — click karke PDF download karein. Enquiry ke liye WhatsApp <b>9899193589</b>.</p>
+  <p class="sub">Catalogues of all brands in one place — click to download the PDF. For enquiries, WhatsApp <b>9899193589</b>.</p>
 
   <div class="sect">Brand & Product Catalogues</div>
   <div class="grid" id="mainGrid"><p style="color:#888">Loading…</p></div>
@@ -71,7 +71,7 @@ footer a{color:var(--navy)}
     <div class="grid" id="sheetGrid"></div>
   </div>
 
-  <div class="note">📞 Kisi catalogue me apna product nahi mil raha? Call/WhatsApp karein <b>9910646950</b> — hum turant PDF ya quotation bhej denge.</div>
+  <div class="note">📞 Can't find your product in a catalogue? Call / WhatsApp us <b>9910646950</b> — hum turant PDF ya quotation bhej denge.</div>
 </div>
 <footer>© Aqua Filtration System · WTPESTORE · <a href="/">wtpestore.co.in</a></footer>
 
@@ -83,7 +83,7 @@ function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;'
 function card(name, url, available){
   return '<div class="card"><div class="ic">📄</div><div class="nm">'+esc(name)+'</div>'+
     (available===false
-      ? '<span class="soon">Jald aa raha hai</span>'
+      ? '<span class="soon">Coming soon</span>'
       : '<a class="dl" href="'+esc(url)+'" target="_blank" rel="noopener">📥 Download PDF</a>')+
     '</div>';
 }
@@ -134,7 +134,7 @@ var wtpInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();wtpInstall=e;
   if(document.getElementById('wtpInstallBtn'))return;
   var b=document.createElement('button');b.id='wtpInstallBtn';
-  b.innerHTML='\u2b07\ufe0f App Install karein';
+  b.innerHTML='\u2b07\ufe0f Install App';
   b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:940;background:#0B2A4A;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;font-family:inherit';
   b.onclick=function(){if(!wtpInstall)return;wtpInstall.prompt();wtpInstall.userChoice.then(function(){b.remove();wtpInstall=null;});};
   document.body.appendChild(b);
@@ -167,8 +167,8 @@ document.getElementById('wtpShWA').href='https://wa.me/?text='+encodeURIComponen
 document.getElementById('wtpShFB').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
 m.style.display=(m.style.display==='flex')?'none':'flex';}
 function wtpCopyLink(){var u=location.href;
-if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!')});}
-else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!')});}
+else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
 document.getElementById('wtpShareMenu').style.display='none';}
 document.addEventListener('click',function(e){var m=document.getElementById('wtpShareMenu');if(m&&m.style.display==='flex'&&!e.target.closest('.wtp-share-menu')&&!e.target.closest('.wtp-share-fab')){m.style.display='none';}});
 </script>

@@ -649,13 +649,13 @@ function zAddCart(n,p){
       var im=(it.imgs&&it.imgs[0])||it.img||'';
       if(wtpeAddToCart({k:it.n,n:it.n,p:it.p,ship:it.ship,gst:it.gst,disp:it.disp,img:im})){
         zAdd('bot','✅ **'+(n.length>40?n.slice(0,38)+'…':n)+'** cart me add ho gaya.\nCart me Shipping + GST ke saath total dikhega — wahin se **online payment** karke order pakka karein.');
-        zSpeak('Cart me add ho gaya. Checkout karke online payment karein.');return;}
+        zSpeak('Added to cart. Proceed to checkout to pay online.');return;}
     }}catch(e){}
   /* Baaki (quote wale) products -> Zara ki quote list, team WhatsApp par rate bhejegi */
   for(var i=0;i<zCart.length;i++){if(zCart[i].n===n){zCart[i].qty++;zSaveCart();zCartMsg();return;}}
   zCart.push({n:n,p:p,qty:1});zSaveCart();zCartMsg();}
 function zQty(i,d){if(!zCart[i])return;zCart[i].qty+=d;if(zCart[i].qty<1)zCart.splice(i,1);zSaveCart();zCartMsg();}
-function zCartMsg(){if(!zCart.length){var e=zAdd('bot','Cart khaali hai. Products dekh ke 🛒 dabayein!');zSpeak('Cart khaali hai');return;}
+function zCartMsg(){if(!zCart.length){var e=zAdd('bot','Your cart is empty. Browse products and tap 🛒!');zSpeak('Your cart is empty');return;}
   var h='<b>📝 Quote List</b> <small style="color:#64748b">(in products ka rate/freight team WhatsApp par confirm karegi)</small><br>';
   zCart.forEach(function(c,i){h+='<div style="display:flex;align-items:center;gap:6px;margin:5px 0;font-size:13px"><span style="flex:1">'+esc(c.n.length>34?c.n.slice(0,32)+'…':c.n)+'</span><button onclick="zQty('+i+',-1)" style="width:22px;height:22px;border:1px solid #ccc;border-radius:5px;background:#fff;cursor:pointer">−</button><b>'+c.qty+'</b><button onclick="zQty('+i+',1)" style="width:22px;height:22px;border:1px solid #ccc;border-radius:5px;background:#fff;cursor:pointer">+</button><span style="min-width:70px;text-align:right">'+rupee(c.p*c.qty)+'</span></div>';});
   h+='<div style="border-top:1px solid #e5e7eb;margin-top:6px;padding-top:6px"><b>Total: '+rupee(zCartTotal())+' <small>+GST</small></b></div>';
@@ -798,7 +798,7 @@ function buildSide(){
 }
 function goHome(){curCat=null;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.add('home');document.getElementById('hero').style.display='block';document.getElementById('ticker').style.display='block';buildTicker();document.getElementById('crumb').innerHTML='';document.getElementById('mtitle').textContent='All Products';buildSide();renderList(STORE_DATA);if(typeof buildHomepage==='function')buildHomepage();if(typeof buildMega==='function')buildMega();}
 function buildTicker(){var cs=cats();var picks=[];cs.forEach(function(c){var arr=STORE_DATA.filter(function(p){return p.c===c&&p.p>0;});if(arr.length)picks.push(arr[Math.floor(Math.random()*arr.length)]);});picks=picks.slice(0,16);if(picks.length<5){document.getElementById('ticker').style.display='none';return;}var chip=function(p){return '<div class="tchip" onclick="openQuote('+JSON.stringify(p.n).replace(/"/g,'&quot;')+','+p.p+')"><div class="ti">'+(p.img?'<img src="'+esc(p.img)+'" alt="'+esc(p.n)+'">':boxIcon())+'</div><div class="tn">'+esc(p.n.length>40?p.n.slice(0,38)+'…':p.n)+'</div><div class="tp">'+rupee(p.p)+'</div></div>';};var html=picks.map(chip).join('');document.getElementById('tickerTrack').innerHTML=html+html;}
-function openFolder(c){curCat=c;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.remove('home');document.getElementById('hero').style.display='none';document.getElementById('ticker').style.display='none';document.getElementById('crumb').innerHTML='<a onclick="goHome()">Home</a> › '+esc(c)+' <button onclick="wtpSendTo(\'Category: '+esc(c).replace(/'/g,"")+'\',\'https://www.wtpestore.co.in/?cat='+encodeURIComponent(c)+'\')" style="margin-left:8px;background:#0b2545;color:#fff;border:none;border-radius:7px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">📤 Customer ko bhejein</button>';document.getElementById('mtitle').textContent=c;buildSide();renderList(STORE_DATA.filter(function(p){return p.c===c;}));window.scrollTo({top:0,behavior:'smooth'});}
+function openFolder(c){curCat=c;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.remove('home');document.getElementById('hero').style.display='none';document.getElementById('ticker').style.display='none';document.getElementById('crumb').innerHTML='<a onclick="goHome()">Home</a> › '+esc(c)+' <button onclick="wtpSendTo(\'Category: '+esc(c).replace(/'/g,"")+'\',\'https://www.wtpestore.co.in/?cat='+encodeURIComponent(c)+'\')" style="margin-left:8px;background:#0b2545;color:#fff;border:none;border-radius:7px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit">📤 Share with customer</button>';document.getElementById('mtitle').textContent=c;buildSide();renderList(STORE_DATA.filter(function(p){return p.c===c;}));window.scrollTo({top:0,behavior:'smooth'});}
 
 function prow(p){
   lastProduct=p.n;
@@ -815,13 +815,13 @@ function prow(p){
     '<div class="hpc-n">'+nm+'</div>'+
     '<div class="hpc-f"><div class="hpc-p">'+(p.p>0?priceHTML(p):'On request')+'</div>'+
     ((window.WTPE_SELLABLE&&WTPE_SELLABLE(p))?(function(){var k='pr_'+Math.random().toString(36).slice(2,9);(window.__stItems=window.__stItems||{})[k]={k:p.n,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:(imlist[0]||'')};return '<button class="hpc-q" style="background:#ff9900;color:#111" onclick="event.stopPropagation();wtpeAddToCart(window.__stItems[\''+k+'\'])">🛒 Add to Cart</button>';})():'<button class="hpc-q" onclick="event.stopPropagation();waProduct('+nameJS+','+(p.p||0)+')">Get Quote</button>')+
-    '<button class="hpc-q" style="background:#0b2545;margin-left:5px;padding-left:9px;padding-right:9px" title="Customer ko bhejein" onclick="event.stopPropagation();wtpSendTo('+nameJS+',\'https://www.wtpestore.co.in/?p='+slug+'\')">\ud83d\udce4</button></div>'+
+    '<button class="hpc-q" style="background:#0b2545;margin-left:5px;padding-left:9px;padding-right:9px" title="Share" onclick="event.stopPropagation();wtpSendTo('+nameJS+',\'https://www.wtpestore.co.in/?p='+slug+'\')">\ud83d\udce4</button></div>'+
     '</div></div>';
 }
 function renderList(list){
   document.getElementById('mcount').textContent=list.length+' products';
   var v=document.getElementById('view');
-  if(!list.length){v.innerHTML='<div class="empty">Koi product nahi mila. Doosra naam try karein, ya Zara se poochhein.</div>';return;}
+  if(!list.length){v.innerHTML='<div class="empty">No product found. Try another name, or ask Zara.</div>';return;}
   v.innerHTML='<div class="plist">'+list.map(prow).join('')+'</div>';
 }
 function doSearch(){var q=document.getElementById('search').value.trim();if(!q){goHome();return;}lastSearch=q;curCat=null;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.remove('home');document.getElementById('hero').style.display='none';document.getElementById('ticker').style.display='none';document.getElementById('crumb').innerHTML='<a onclick="goHome()">Home</a> › Search: '+esc(q);document.getElementById('mtitle').textContent='Search: '+q;buildSide();
@@ -2020,8 +2020,8 @@ document.getElementById('wtpShWA').href='https://wa.me/?text='+encodeURIComponen
 document.getElementById('wtpShFB').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
 m.style.display=(m.style.display==='flex')?'none':'flex';}
 function wtpCopyLink(){var u=location.href;
-if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!')});}
-else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!')});}
+else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
 document.getElementById('wtpShareMenu').style.display='none';}
 document.addEventListener('click',function(e){var m=document.getElementById('wtpShareMenu');if(m&&m.style.display==='flex'&&!e.target.closest('.wtp-share-menu')&&!e.target.closest('.wtp-share-fab')){m.style.display='none';}});
 
@@ -2031,12 +2031,12 @@ function wtpSendTo(title,url){
   var d=document.createElement('div'); d.id='wtpSendOv';
   d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:20px;font-family:Inter,system-ui,Arial,sans-serif">'
-   +'<div style="font-size:16px;font-weight:800;color:#0b2545;margin-bottom:4px">📤 Customer ko bhejein</div>'
+   +'<div style="font-size:16px;font-weight:800;color:#0b2545;margin-bottom:4px">📤 Share with customer</div>'
    +'<div style="font-size:12.5px;color:#666;margin-bottom:12px;line-height:1.4">'+String(title||'').replace(/[<>]/g,'').slice(0,80)+'</div>'
    +'<label style="font-size:12.5px;font-weight:600;color:#333">Customer ka WhatsApp number</label>'
    +'<div style="display:flex;gap:8px;margin:6px 0 14px"><span style="padding:11px 10px;background:#f1f5f9;border-radius:9px;font-size:14px;font-weight:700">+91</span>'
    +'<input id="wtpSendNo" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit number" style="flex:1;padding:11px;border:1.5px solid #d5d9d9;border-radius:9px;font-size:15px;font-family:inherit"></div>'
-   +'<div style="display:flex;gap:8px"><button onclick="wtpSendGo()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">💬 WhatsApp par bhejein</button>'
+   +'<div style="display:flex;gap:8px"><button onclick="wtpSendGo()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">💬 Send on WhatsApp</button>'
    +'<button onclick="document.getElementById(\'wtpSendOv\').remove()" style="background:#f1f5f9;border:none;border-radius:10px;padding:12px 14px;cursor:pointer;font-family:inherit">✖</button></div>'
    +'<div style="font-size:11.5px;color:#888;margin-top:10px">Number daalte hi WhatsApp khulega, message tayaar milega.</div></div>';
   d.onclick=function(e){if(e.target===d)d.remove();};
@@ -2086,7 +2086,7 @@ var wtpInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();wtpInstall=e;
   if(document.getElementById('wtpInstallBtn'))return;
   var b=document.createElement('button');b.id='wtpInstallBtn';
-  b.innerHTML='\u2b07\ufe0f App Install karein';
+  b.innerHTML='\u2b07\ufe0f Install App';
   b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:940;background:#0B2A4A;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;font-family:inherit';
   b.onclick=function(){if(!wtpInstall)return;wtpInstall.prompt();wtpInstall.userChoice.then(function(){b.remove();wtpInstall=null;});};
   document.body.appendChild(b);

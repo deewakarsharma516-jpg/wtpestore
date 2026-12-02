@@ -138,8 +138,8 @@ function wtpShare(){
 }
 function wtpCopyLink(){
   var u=location.href;
-  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!');});}
-  else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!');});}
+  else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
   document.getElementById('wtpShareMenu').style.display='none';
 }
 document.addEventListener('click',function(e){

@@ -76,11 +76,11 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
     <!-- Amount -->
     <div class="sec">
       <h2>💳 Pay Now</h2>
-      <div class="sub">Apne invoice/quotation ka amount daalein (optional), phir UPI se scan karke ya bank transfer se pay karein.</div>
+      <div class="sub">Enter your invoice / quotation amount (optional), then pay by scanning the UPI QR or by bank transfer.</div>
       <div class="amtbox"><span>₹</span><input id="amt" type="number" inputmode="decimal" placeholder="Enter amount (optional)" oninput="updPay()"></div>
       <input id="payref" placeholder="Invoice / Quotation no. (optional)" style="width:100%;margin-top:10px;padding:11px 13px;border:1.5px solid #d5d9d9;border-radius:10px;font-size:14px;font-family:inherit">
       <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px">
-        <button onclick="sendPayLink()" style="flex:1;min-width:190px;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">📤 Customer ko payment link bhejein</button>
+        <button onclick="sendPayLink()" style="flex:1;min-width:190px;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">📤 Share payment link</button>
         <button onclick="copyPayMsg()" style="background:#0b2545;color:#fff;border:none;border-radius:10px;padding:12px 16px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit">📋 Copy</button>
       </div>
 
@@ -95,10 +95,10 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
         <button class="rzbtn" id="rzBtn" onclick="rzPay()">🔒 Pay securely</button>
         <div class="rzmsg" id="rzMsg" hidden></div>
       </div>
-      <div class="opt2">Option 2 — UPI QR / UPI app <small>(koi extra charge nahi · payment ke baad screenshot bhejein)</small></div>
+      <div class="opt2">Option 2 — UPI QR / UPI app <small>(no extra charge · please send a screenshot after payment)</small></div>
       <div class="qrwrap">
         <div id="qrcode"></div>
-        <div class="qrhint">Kisi bhi UPI app se scan karein — PhonePe, GPay, Paytm, BHIM</div>
+        <div class="qrhint">Scan with any UPI app — PhonePe, GPay, Paytm, BHIM</div>
         <a class="btn upi" id="upilink" href="#">📲 Pay via UPI App</a>
         <div class="upiapps">Aqua Filtration System</div>
       </div>
@@ -107,7 +107,7 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
     <!-- Bank -->
     <div class="sec">
       <h2>🏦 NEFT / RTGS / Bank Transfer</h2>
-      <div class="sub">Net banking se pay karne ke liye yeh bank details use karein.</div>
+      <div class="sub">Use these bank details to pay by net banking.</div>
       <div class="brow"><span class="l">A/c Name</span><span class="v">AQUA FILTRATION SYSTEM</span></div>
       <div class="brow"><span class="l">Bank</span><span class="v">Axis Bank Ltd</span></div>
       <div class="brow"><span class="l">A/c Number</span><span class="v">917020048039102 <button class="copy" onclick="cp('917020048039102',this)">Copy</button></span></div>
@@ -119,9 +119,9 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
     <!-- Confirm -->
     <div class="sec">
       <h2>✅ Payment ke baad</h2>
-      <div class="sub">Payment karne ke baad screenshot bhejein taaki hum confirm kar sakein.</div>
+      <div class="sub">After paying, please send us a screenshot so we can confirm.</div>
       <a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">💬 Paid — Send Screenshot on WhatsApp</a>
-      <div class="note">⚠️ Payment se pehle payee ka naam <b>"Aqua Filtration System"</b> zaroor check karein. Kisi aur ko paisa na bhejein.</div>
+      <div class="note">⚠️ Before paying, please check that the payee name is <b>"Aqua Filtration System"</b>. Do not send money to anyone else.</div>
     </div>
 
   </div>
@@ -154,13 +154,13 @@ function drawQR(){
   }else{fallbackQR(uri,box);}
 }
 function fallbackQR(uri,box){
-  box.innerHTML='<div style="width:200px;padding:20px 10px;font-size:13px;color:#555;text-align:center">QR load nahi hua. Neeche <b>Pay via UPI App</b> button dabayein ya UPI ID use karein: <b>'+UPI_PA+'</b></div>';
+  box.innerHTML='<div style="width:200px;padding:20px 10px;font-size:13px;color:#555;text-align:center">QR could not load. Use the details below <b>Pay via UPI App</b> button or use the UPI ID: <b>'+UPI_PA+'</b></div>';
 }
 function updPay(){
   drawQR(); if(typeof rzSummary==='function')rzSummary();
   document.getElementById('upilink').href=upiUri();
   var amt=parseFloat(document.getElementById('amt').value);
-  var msg="*WTPESTORE — Payment*%0A"+(amt>0?("Amount: ₹"+amt+"%0A"):"")+"Main payment kar diya hai, screenshot bhej raha/rahi hoon. Kripya confirm karein.";
+  var msg="*WTPESTORE — Payment*%0A"+(amt>0?("Amount: ₹"+amt+"%0A"):"")+"I have made the payment and am sending the screenshot. Please confirm.";
   document.getElementById('walink').href="https://wa.me/"+WA+"?text="+msg;
 }
 window.addEventListener('load',updPay);
@@ -198,8 +198,8 @@ document.getElementById('wtpShWA').href='https://wa.me/?text='+encodeURIComponen
 document.getElementById('wtpShFB').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
 m.style.display=(m.style.display==='flex')?'none':'flex';}
 function wtpCopyLink(){var u=location.href;
-if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!')});}
-else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!')});}
+else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
 document.getElementById('wtpShareMenu').style.display='none';}
 document.addEventListener('click',function(e){var m=document.getElementById('wtpShareMenu');if(m&&m.style.display==='flex'&&!e.target.closest('.wtp-share-menu')&&!e.target.closest('.wtp-share-fab')){m.style.display='none';}});
 </script>
@@ -210,7 +210,7 @@ var wtpInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();wtpInstall=e;
   if(document.getElementById('wtpInstallBtn'))return;
   var b=document.createElement('button');b.id='wtpInstallBtn';
-  b.innerHTML='\u2b07\ufe0f App Install karein';
+  b.innerHTML='\u2b07\ufe0f Install App';
   b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:940;background:#0B2A4A;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;font-family:inherit';
   b.onclick=function(){if(!wtpInstall)return;wtpInstall.prompt();wtpInstall.userChoice.then(function(){b.remove();wtpInstall=null;});};
   document.body.appendChild(b);
@@ -224,12 +224,12 @@ function wtpSendTo(title,url){
   var d=document.createElement('div'); d.id='wtpSendOv';
   d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
   d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:390px;width:100%;padding:20px;font-family:Inter,system-ui,Arial,sans-serif">'
-   +'<div style="font-size:16px;font-weight:800;color:#0b2545;margin-bottom:4px">📤 Payment link bhejein</div>'
+   +'<div style="font-size:16px;font-weight:800;color:#0b2545;margin-bottom:4px">📤 Share payment link</div>'
    +'<div style="font-size:12.5px;color:#666;margin-bottom:12px;line-height:1.4">'+String(title||'').replace(/[<>]/g,'').slice(0,90)+'</div>'
    +'<label style="font-size:12.5px;font-weight:600;color:#333">Customer ka WhatsApp number</label>'
    +'<div style="display:flex;gap:8px;margin:6px 0 14px"><span style="padding:11px 10px;background:#f1f5f9;border-radius:9px;font-size:14px;font-weight:700">+91</span>'
    +'<input id="wtpSendNo" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit number" style="flex:1;padding:11px;border:1.5px solid #d5d9d9;border-radius:9px;font-size:15px;font-family:inherit"></div>'
-   +'<div style="display:flex;gap:8px"><button onclick="wtpSendGo()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">💬 WhatsApp par bhejein</button>'
+   +'<div style="display:flex;gap:8px"><button onclick="wtpSendGo()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">💬 Send on WhatsApp</button>'
    +'<button onclick="document.getElementById(\'wtpSendOv\').remove()" style="background:#f1f5f9;border:none;border-radius:10px;padding:12px 14px;cursor:pointer;font-family:inherit">✖</button></div></div>';
   d.onclick=function(e){if(e.target===d)d.remove();};
   document.body.appendChild(d);
@@ -260,8 +260,8 @@ function payMsg(){
 }
 function copyPayMsg(){
   var t=payMsg();
-  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('Payment message copy ho gaya — kahin bhi paste karein');});}
-  else{var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Copy ho gaya');}
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('Payment message copied — paste it anywhere');});}
+  else{var i=document.createElement('textarea');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Copied');}
 }
 function sendPayLink(){
   window._wtpSendMsg=payMsg();
@@ -302,10 +302,10 @@ function rzSummary(){var c=rzCalc(),el=document.getElementById('rzSum'),b=docume
 function rzMsg(t,ok){var m=document.getElementById('rzMsg');m.hidden=false;m.className='rzmsg '+(ok?'ok':'err');m.innerHTML=t;}
 function rzJsonp(params,cb){var n='rzcb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),done=false;
   window[n]=function(r){done=true;try{delete window[n]}catch(e){};s.remove();cb(r);};
-  s.onerror=function(){if(!done)cb({ok:false,error:'Network error, dobara try karein'});};
+  s.onerror=function(){if(!done)cb({ok:false,error:'Network error. Please try again'});};
   s.src=RZ_URL+'?'+Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k])}).join('&')+'&callback='+n;document.body.appendChild(s);
-  setTimeout(function(){if(!done)cb({ok:false,error:'Server se jawab nahi aaya, dobara try karein'});},25000);}
-function rzLoad(cb){if(window.Razorpay)return cb();var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=cb;s.onerror=function(){rzMsg('Payment window load nahi hui. Internet check karein ya UPI QR use karein.',false);rzBusy(false);};document.head.appendChild(s);}
+  setTimeout(function(){if(!done)cb({ok:false,error:'No response from server. Please try again'});},25000);}
+function rzLoad(cb){if(window.Razorpay)return cb();var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=cb;s.onerror=function(){rzMsg('Payment window did not load. Please check your internet or use the UPI QR.',false);rzBusy(false);};document.head.appendChild(s);}
 function rzBusy(b){var x=document.getElementById('rzBtn');x.disabled=b;if(!b)rzSummary();else x.textContent='Please wait…';}
 function rzPay(){
   var c=rzCalc(),nm=document.getElementById('rzName').value.trim(),ph=document.getElementById('rzPhone').value.replace(/\D/g,'').slice(-10),em=document.getElementById('rzEmail').value.trim(),ref=(document.getElementById('payref')||{}).value||'';
@@ -322,10 +322,10 @@ function rzPay(){
         handler:function(res){rzMsg('Payment confirm ho raha hai…',true);
           rzJsonp({action:'invoiceVerify',payId:r.payId,rzp_order_id:res.razorpay_order_id,rzp_payment_id:res.razorpay_payment_id,rzp_signature:res.razorpay_signature},function(v){
             if(v&&v.ok)rzMsg('✅ Payment successful! '+rzInr(r.total)+' mil gaye.<br>Reference: <b>'+r.payId+'</b>'+(em?'<br>Receipt '+em.replace(/</g,'')+' par email ho rahi hai.':''),true);
-            else rzMsg('Payment ho gaya hai, confirmation thodi der me aayega. Reference: <b>'+r.payId+'</b>. Koi dikkat ho to WhatsApp karein.',true);
+            else rzMsg('Payment ho gaya hai, confirmation thodi der me aayega. Reference: <b>'+r.payId+'</b>. If you face any issue, please WhatsApp us.',true);
             rzBusy(false);});},
-        modal:{ondismiss:function(){rzMsg('Payment poora nahi hua. Dobara try karein ya UPI QR use karein.',false);rzBusy(false);}}};
-      try{new Razorpay(opt).open();}catch(e){rzMsg('Payment window nahi khuli. UPI QR use karein.',false);rzBusy(false);}
+        modal:{ondismiss:function(){rzMsg('Payment was not completed. Please try again or use the UPI QR.',false);rzBusy(false);}}};
+      try{new Razorpay(opt).open();}catch(e){rzMsg('Payment window did not open. Please use the UPI QR.',false);rzBusy(false);}
     });
   });
 }

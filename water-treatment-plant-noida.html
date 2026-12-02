@@ -51,7 +51,7 @@ if(v)localStorage.setItem(k,JSON.stringify({v:v,t:Date.now(),l:location.pathname
 function wtpeSrc(){try{var s=JSON.parse(localStorage.getItem('wtpe_src')||'null');return s?s.v+(s.l?' → '+s.l:''):'Direct'}catch(e){return ''}}
 function sendLead(f,ctx){
   var no=(f.mob.value||'').replace(/\D/g,'').slice(-10);if(!/^[6-9]\d{9}$/.test(no)){alert('Sahi 10-digit mobile number daalein');return false;}
-  var em=(f.em.value||'').trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){alert('Email sahi nahi lag raha');return false;}
+  var em=(f.em.value||'').trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){alert('Please enter a valid email address');return false;}
   var p={action:'lead',phone:no,name:f.nm.value||'',email:em,interest:(f.req.value||ctx).slice(0,200),source:'Landing: '+ctx,page:location.href,via:wtpeSrc()};
   var q=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k])}).join('&');
   try{fetch('https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50ir3KD8WX66mNJTn4dhzOKYr1zkAv5w9aYlXD2dG/exec?'+q,{mode:'no-cors'})}catch(e){}

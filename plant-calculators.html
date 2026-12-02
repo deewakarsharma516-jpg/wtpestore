@@ -71,8 +71,8 @@ footer a{color:var(--navy)}
 </header>
 <div class="wrap">
 <h1>🧮 Free Plant Design Calculators</h1>
-<p class="sub">Engineers & contractors ke liye — instant sizing. Koi login nahi, bilkul free.</p>
-<div class="disc">⚠️ Yeh calculators <b>approximate/preliminary sizing</b> dete hain (standard thumb-rules par). Final design ke liye water analysis zaroori hai — <b>free consultation: WhatsApp 9899193589</b></div>
+<p class="sub">Instant sizing for engineers and contractors. No login, completely free.</p>
+<div class="disc">⚠️ Yeh calculators <b>approximate/preliminary sizing</b> (based on standard thumb rules). A water analysis is required for the final design — <b>free consultation: WhatsApp 9899193589</b></div>
 
 <div class="tabs">
   <button class="tab on" onclick="show('ro',this)">RO Plant</button>
@@ -86,10 +86,10 @@ footer a{color:var(--navy)}
 <!-- ============ RO ============ -->
 <div class="calc on" id="c-ro">
 <h2>RO Plant Sizing Calculator</h2>
-<div class="ch">Daily zaroorat se plant capacity (LPH), feed water aur model suggestion</div>
+<div class="ch">Plant capacity (LPH), feed water and model suggestion from your daily requirement</div>
 <div class="frow">
   <div><label>Daily treated water requirement (Litre/din)</label><input type="number" id="ro_d" placeholder="e.g. 5000"></div>
-  <div><label>Plant chalne ke ghante/din</label><input type="number" id="ro_h" value="10"></div>
+  <div><label>Plant running hours per day</label><input type="number" id="ro_h" value="10"></div>
   <div><label>Feed water TDS (ppm)</label><input type="number" id="ro_tds" placeholder="e.g. 1200"></div>
 </div>
 <button class="btn" onclick="calcRO()">Calculate</button>
@@ -99,7 +99,7 @@ footer a{color:var(--navy)}
 <!-- ============ SOFTENER ============ -->
 <div class="calc" id="c-soft">
 <h2>Water Softener Sizing Calculator</h2>
-<div class="ch">Hardness aur daily use se resin quantity, salt aur vessel suggestion</div>
+<div class="ch">Resin quantity, salt and vessel suggestion from hardness and daily use</div>
 <div class="frow">
   <div><label>Raw water hardness (ppm as CaCO₃)</label><input type="number" id="s_h" placeholder="e.g. 400"></div>
   <div><label>Daily water use (Litre/din)</label><input type="number" id="s_d" placeholder="e.g. 5000"></div>
@@ -112,7 +112,7 @@ footer a{color:var(--navy)}
 <!-- ============ DM ============ -->
 <div class="calc" id="c-dm">
 <h2>DM Plant Sizing Calculator (SAC + SBA)</h2>
-<div class="ch">Feed TDS aur daily volume se resin quantities (two-bed)</div>
+<div class="ch">Resin quantities (two-bed) from feed TDS and daily volume</div>
 <div class="frow">
   <div><label>Feed water TDS (ppm)</label><input type="number" id="dm_tds" placeholder="e.g. 800"></div>
   <div><label>Daily DM water requirement (Litre/din)</label><input type="number" id="dm_d" placeholder="e.g. 3000"></div>
@@ -125,7 +125,7 @@ footer a{color:var(--navy)}
 <!-- ============ ETP ============ -->
 <div class="calc" id="c-etp">
 <h2>ETP Sizing Calculator (Basic)</h2>
-<div class="ch">Effluent flow aur BOD se tank sizing (equalization, aeration, settling)</div>
+<div class="ch">Tank sizing (equalization, aeration, settling) from effluent flow and BOD</div>
 <div class="frow">
   <div><label>Effluent flow (KLD = m³/din)</label><input type="number" id="e_f" placeholder="e.g. 20"></div>
   <div><label>Inlet BOD (mg/L)</label><input type="number" id="e_bod" placeholder="e.g. 350"></div>
@@ -137,7 +137,7 @@ footer a{color:var(--navy)}
 <!-- ============ STP ============ -->
 <div class="calc" id="c-stp">
 <h2>STP Sizing Calculator (MBBR basis)</h2>
-<div class="ch">Logon ki sankhya ya seedha flow se STP capacity</div>
+<div class="ch">STP capacity from number of people or direct flow</div>
 <div class="frow">
   <div><label>Kitne log (residents/staff)</label><input type="number" id="st_p" placeholder="e.g. 200"></div>
   <div><label>YA seedha flow (KLD) — bharo to yahi chalega</label><input type="number" id="st_f" placeholder="optional"></div>
@@ -149,7 +149,7 @@ footer a{color:var(--navy)}
 <!-- ============ UF ============ -->
 <div class="calc" id="c-uf">
 <h2>UF Plant Sizing Calculator</h2>
-<div class="ch">Required flow se UF membrane modules aur pump sizing</div>
+<div class="ch">UF membrane modules and pump sizing from required flow</div>
 <div class="frow">
   <div><label>Required UF output (LPH)</label><input type="number" id="u_f" placeholder="e.g. 2000"></div>
   <div><label>Membrane size</label><select id="u_m"><option value="300">4046 (~300 LPH/module)</option><option value="2000">8060 (~2000 LPH/module)</option></select></div>
@@ -174,7 +174,7 @@ function show(id,btn){
 function fmt(n){return Number(n).toLocaleString('en-IN',{maximumFractionDigits:1});}
 function row(k,v){return '<div class="rrow"><span>'+k+'</span><b>'+v+'</b></div>';}
 function waBtn(txt){
-  var msg='Namaste WTPESTORE! Calculator se sizing nikali hai:\n'+txt+'\nKripya quotation bhejein.';
+  var msg='Hello WTPESTORE, I used your calculator. Sizing result:\n'+txt+'\nPlease send me a quotation.';
   return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/919899193589?text='+encodeURIComponent(msg)+'">📱 WhatsApp par Quotation lein</a>';
 }
 function leadBox(id,txt){
@@ -185,14 +185,14 @@ function leadBox(id,txt){
    '<input id="'+id+'_mb" type="tel" maxlength="10" placeholder="Mobile number*" style="padding:10px;border:1px solid #ccc;border-radius:8px">'+
    '<input id="'+id+'_em" type="email" placeholder="Email (optional)" style="grid-column:1/-1;padding:10px;border:1px solid #ccc;border-radius:8px">'+
    '<button onclick="calcLead(\''+id+'\')" style="grid-column:1/-1;background:#ff9900;border:0;border-radius:20px;padding:11px;font-weight:800;cursor:pointer">Quotation bhejo →</button></div>'+
-   '<div id="'+id+'_ok" style="display:none;margin-top:8px;color:#0b5d3b;font-weight:700">✓ Dhanyavaad! Hum jaldi price ke saath sampark karenge.</div></div>';
+   '<div id="'+id+'_ok" style="display:none;margin-top:8px;color:#0b5d3b;font-weight:700">✓ Thank you! We will contact you shortly with the price.</div></div>';
 }
 var LAST_CALC={};
 function calcLead(id){
   var no=(document.getElementById(id+'_mb').value||'').replace(/\D/g,'').slice(-10);
   if(!/^[6-9]\d{9}$/.test(no)){alert('Sahi 10-digit mobile number daalein');return;}
   var em=(document.getElementById(id+'_em').value||'').trim();
-  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){alert('Email sahi nahi lag raha');return;}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){alert('Please enter a valid email address');return;}
   var p={action:'lead',phone:no,name:document.getElementById(id+'_nm').value||'',email:em,interest:(LAST_CALC[id]||'Plant calculator').slice(0,200),source:'Calculator',page:location.href,via:wtpeSrc()};
   var q=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k])}).join('&');
   try{fetch('https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50ir3KD8WX66mNJTn4dhzOKYr1zkAv5w9aYlXD2dG/exec?'+q,{mode:'no-cors'})}catch(e){}
@@ -208,7 +208,7 @@ function out(id,title,rows,wa,note){
 /* ===== RO ===== */
 function calcRO(){
   var d=+document.getElementById('ro_d').value||0,h=+document.getElementById('ro_h').value||10,tds=+document.getElementById('ro_tds').value||0;
-  if(!d){alert('Daily requirement bharein');return;}
+  if(!d){alert('Please enter the daily requirement');return;}
   var lph=Math.ceil(d/h*1.2);   /* 20% margin */
   var rec=tds>2000?0.6:(tds>1000?0.65:0.7);
   var feed=Math.ceil(lph/rec), rej=feed-lph;
@@ -218,13 +218,13 @@ function calcRO(){
     +row('Expected recovery @ '+fmt(tds)+' TDS',Math.round(rec*100)+'%')
     +row('Feed water needed',fmt(feed)+' LPH')
     +row('Reject water (~)',fmt(rej)+' LPH');
-  out('r-ro','RO Plant Sizing Result',rows,'RO Plant: '+d+' L/day, '+h+' hrs, TDS '+tds+' → '+lph+' LPH (Model ZS-RO'+m+')','Antiscalant dosing (~3.5 ppm) aur pre-treatment (MGF+ACF) recommended. High TDS par recovery kam hoti hai.');
+  out('r-ro','RO Plant Sizing Result',rows,'RO Plant: '+d+' L/day, '+h+' hrs, TDS '+tds+' → '+lph+' LPH (Model ZS-RO'+m+')','Antiscalant dosing (~3.5 ppm) and pre-treatment (MGF + ACF) recommended. High TDS par recovery kam hoti hai.');
 }
 
 /* ===== SOFTENER ===== */
 function calcSoft(){
   var hd=+document.getElementById('s_h').value||0,d=+document.getElementById('s_d').value||0,r=+document.getElementById('s_r').value||1;
-  if(!hd||!d){alert('Hardness aur daily use bharein');return;}
+  if(!hd||!d){alert('Please enter hardness and daily use');return;}
   var resin=Math.max(25,Math.ceil(hd*d*r/55000));  /* 55 g CaCO3 per L resin */
   var salt=Math.ceil(resin*0.15*10)/10;             /* ~150 g/L */
   var VES=[['0844',8,44],['1054',10,54],['1354',13,54],['1465',14,65],['1665',16,65],['1865',18,65],['2160',21,60],['2469',24,69],['3072',30,72]];
@@ -287,13 +287,13 @@ function calcSTP(){
     +row('Equalization tank (8 hr)',fmt(eq)+' m³')
     +row('MBBR aeration tank (7 hr HRT)',fmt(aer)+' m³ (media 40–50% fill)')
     +row('Settling tank (2.5 hr)',fmt(set)+' m³');
-  out('r-stp','STP Sizing Result',rows,'STP: '+(p?p+' persons, ':'')+f+' KLD → '+m+' KLD MBBR plant','Treated water NGT norms ke liye pressure sand filter + ACF + chlorination add hota hai.');
+  out('r-stp','STP Sizing Result',rows,'STP: '+(p?p+' persons, ':'')+f+' KLD → '+m+' KLD MBBR plant','To meet NGT norms for treated water, a pressure sand filter + ACF + chlorination is added.');
 }
 
 /* ===== UF ===== */
 function calcUF(){
   var f=+document.getElementById('u_f').value||0,per=+document.getElementById('u_m').value;
-  if(!f){alert('Required LPH bharein');return;}
+  if(!f){alert('Please enter the required LPH');return;}
   var n=Math.ceil(f/per);
   var pump=Math.ceil(f*1.25);
   var rows=row('Membrane modules required',n+' × '+(per==300?'4046':'8060'))
@@ -310,7 +310,7 @@ var wtpInstall=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();wtpInstall=e;
   if(document.getElementById('wtpInstallBtn'))return;
   var b=document.createElement('button');b.id='wtpInstallBtn';
-  b.innerHTML='\u2b07\ufe0f App Install karein';
+  b.innerHTML='\u2b07\ufe0f Install App';
   b.style.cssText='position:fixed;left:16px;bottom:16px;z-index:940;background:#0B2A4A;color:#fff;border:none;border-radius:30px;padding:12px 18px;font-size:13.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;font-family:inherit';
   b.onclick=function(){if(!wtpInstall)return;wtpInstall.prompt();wtpInstall.userChoice.then(function(){b.remove();wtpInstall=null;});};
   document.body.appendChild(b);
@@ -343,8 +343,8 @@ document.getElementById('wtpShWA').href='https://wa.me/?text='+encodeURIComponen
 document.getElementById('wtpShFB').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u);
 m.style.display=(m.style.display==='flex')?'none':'flex';}
 function wtpCopyLink(){var u=location.href;
-if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copy ho gaya!')});}
-else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copy ho gaya!');}
+if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){alert('Link copied!')});}
+else{var i=document.createElement('input');i.value=u;document.body.appendChild(i);i.select();document.execCommand('copy');document.body.removeChild(i);alert('Link copied!');}
 document.getElementById('wtpShareMenu').style.display='none';}
 document.addEventListener('click',function(e){var m=document.getElementById('wtpShareMenu');if(m&&m.style.display==='flex'&&!e.target.closest('.wtp-share-menu')&&!e.target.closest('.wtp-share-fab')){m.style.display='none';}});
 </script>
