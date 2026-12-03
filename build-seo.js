@@ -277,12 +277,21 @@ function shortTitle(name, maxLen) {
 const _TITLE_SEEN = {};
 function productTitle(p) {
   const tail = p.model && p.n.toUpperCase().indexOf(p.model.toUpperCase()) === -1 ? ' - ' + p.model : '';
+  const taken = x => _TITLE_SEEN[x] !== undefined && _TITLE_SEEN[x].slug !== p.slug;
   let t = shortTitle(p.n, 52) + tail;
-  if (p.n.length > 52 && _TITLE_SEEN[t] !== undefined && _TITLE_SEEN[t] !== p.slug) {
+  if (p.n.length > 52 && taken(t)) {
     const end = p.n.slice(-26); const sp = end.indexOf(' ');
     t = shortTitle(p.n, 30) + ' … ' + (sp >= 0 && sp < 10 ? end.slice(sp + 1) : end).trim() + tail;
   }
-  if (_TITLE_SEEN[t] === undefined) _TITLE_SEEN[t] = p.slug;
+  /* Abhi bhi same? To woh shabd jodo jo doosre product ke naam mein nahi hai (jaise 65NB / 80NB) */
+  if (taken(t)) {
+    const other = new Set(String(_TITLE_SEEN[t].n).toUpperCase().split(/\s+/));
+    const diff = p.n.split(/\s+/).filter(w => w && !other.has(w.toUpperCase()));
+    t = t + ' - ' + (diff.length ? diff.slice(0, 2).join(' ') : p.slug.slice(-12));
+  }
+  let k = 2; const base = t;
+  while (taken(t)) t = base + ' (' + (k++) + ')';
+  if (_TITLE_SEEN[t] === undefined) _TITLE_SEEN[t] = { slug: p.slug, n: p.n };
   return t + ' | WTPESTORE';
 }
 
