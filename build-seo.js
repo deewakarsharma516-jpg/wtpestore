@@ -319,9 +319,7 @@ function buildPriceLists(P) {
   const yr = new Date().getFullYear();
   const upd = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
   const made = [];
-  PRICE_LISTS.forEach(L => {
-    const items = P.filter(p => p.p > 0 && L.test(p)).sort((a, b) => a.p - b.p);
-    if (items.length < 2) { console.log('  price list skipped (too few items): ' + L.file); return; }
+  const renderPL = (L, items, othersHtml) => {
     const lo = items[0].p, hi = items[items.length - 1].p;
     const row = p => {
       const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
@@ -345,17 +343,70 @@ function buildPriceLists(P) {
 <p style="font-size:13px;color:#565959">Prices are exclusive of GST and freight, and are subject to change. Please confirm the final price on WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> before ordering.</p>
 <section style="background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:16px 18px;margin:18px 0"><h2 style="font-size:18px;color:#0B2A4A;margin-bottom:8px">Frequently Asked Questions</h2>
 ${faq.map(([q, a]) => `<details style="border-bottom:1px solid #eef1f3;padding:9px 0"><summary style="font-weight:600;cursor:pointer">${esc(q)}</summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</section>
-<p>Other price lists: ${PRICE_LISTS.filter(x => x !== L).map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')}</p>`;
+<p>${othersHtml}</p>`;
     const ld = `<script type="application/ld+json">${JSON.stringify([
       { "@context": "https://schema.org", "@type": "ItemList", "name": `${L.h} ${yr}`, "numberOfItems": items.length,
         "itemListElement": items.filter(p => STATIC_SLUGS.has(p.slug)).slice(0, 100).map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/products/" + p.slug + ".html" })) },
       { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) }
     ])}</script>`;
-    fs.writeFileSync(L.file, shell(title, desc, SITE + '/' + L.file, body, ld));
+    fs.writeFileSync(L.file, shell(title, desc, SITE + '/' + L.file, body.replace('<nav class="bc">', '<!-- wtpe-pl-auto --><nav class="bc">'), ld));
     made.push(L.file + ' (' + items.length + ')');
+  };
+  const hubLink = `<a href="/price-list.html"><b>All price lists (${yr})</b></a>`;
+  PRICE_LISTS.forEach(L => {
+    const items = P.filter(p => p.p > 0 && L.test(p)).sort((a, b) => a.p - b.p);
+    if (items.length < 2) { console.log('  price list skipped (too few items): ' + L.file); return; }
+    renderPL(L, items, `Other price lists: ${PRICE_LISTS.filter(x => x !== L).map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')} · ${hubLink}`);
   });
-  console.log('price lists ✓ ' + made.join(', '));
+
+  /* ---- Har Sheet category ki apni price list (3+ priced products) — apne aap ---- */
+  const titleCase = t => String(t).toLowerCase().replace(/\b([a-z])/g, m => m.toUpperCase())
+    .replace(/\b(Ro|Uf|Dm|Etp|Stp|Mpv|Frp|Uv|Sdi|Lldpe|Pp|Ss)\b/g, m => m.toUpperCase()).replace(/\bU\.v\./g, 'U.V.').replace(/\bR\.o\./g, 'R.O.').replace(/\bU\.f\./g, 'U.F.');
+  const fixedFiles = new Set(PRICE_LISTS.map(x => x.file));
+  const groups = {};
+  P.filter(p => p.p > 0 && p.c && p.c !== 'General').forEach(p => { (groups[p.c] = groups[p.c] || []).push(p); });
+  const cats = [];
+  Object.keys(groups).sort().forEach(c => {
+    const items = groups[c].sort((a, b) => a.p - b.p);
+    if (items.length < 3) return;                                   /* chhoti category — alag page nahi */
+    const file = slug(c) + '-price-list.html';
+    if (fixedFiles.has(file)) return;
+    try { if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').indexOf('wtpe-pl-auto') < 0) { console.log('  skipped (hand-made file exists): ' + file); return; } } catch (e) { }
+    const nice = titleCase(c);
+    cats.push({ c, nice, file, n: items.length, lo: items[0].p, hi: items[items.length - 1].p });
+    renderPL({ file, h: nice + ' Price List', short: nice.toLowerCase(),
+      intro: `Latest prices of ${nice} available at WTPESTORE — genuine products with GST invoice and pan-India delivery.` },
+      items, `See also: ${hubLink} · <a href="/products.html#${slug(c)}">${esc(nice)} — all products</a>`);
+  });
+
+  /* ---- Hub page: /price-list.html ---- */
+  const fixedCards = PRICE_LISTS.map(L => {
+    const it = P.filter(p => p.p > 0 && L.test(p)); if (it.length < 2) return null;
+    const v = it.map(p => p.p); return { nice: L.h.replace(/ Price List$/, ''), file: L.file, n: it.length, lo: Math.min(...v), hi: Math.max(...v), top: true };
+  }).filter(Boolean);
+  const all = fixedCards.concat(cats.map(x => ({ nice: x.nice, file: x.file, n: x.n, lo: x.lo, hi: x.hi })));
+  const card = x => `<a class="plc" href="/${x.file}" data-n="${esc(x.nice.toLowerCase())}" style="display:block;background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:14px 16px;text-decoration:none;color:#0F1111">
+<div style="font-weight:700;color:#0B2A4A;font-size:15px">${esc(x.nice)}${x.top ? ' <span style="font-size:10px;background:#f39200;color:#fff;border-radius:4px;padding:1px 6px;vertical-align:middle">POPULAR</span>' : ''}</div>
+<div style="font-size:13px;color:#565959;margin-top:4px">${x.n} products · ${rupee(x.lo)} – ${rupee(x.hi)} + GST</div>
+<div style="font-size:12px;color:#0a6ebd;margin-top:6px;font-weight:600">View price list →</div></a>`;
+  const total = all.reduce((a, x) => a + x.n, 0);
+  const hubBody = `<!-- wtpe-pl-auto --><nav class="bc"><a href="/">Home</a> › Price Lists ${yr}</nav>
+<h1>Water Treatment Price Lists ${yr}</h1>
+<p class="lede">Latest prices of <b>${P.length}+ products</b> across <b>${all.length} categories</b> — RO plants, softeners, flow meters, dosing pumps, cartridges, instruments and spares. Prices are exclusive of GST and freight. <span style="color:#565959">Last updated: ${upd}.</span></p>
+<input id="plq" type="search" placeholder="Search a category, e.g. flow meter, softener, Aster…" style="width:100%;padding:12px 14px;border:1px solid #c7ced4;border-radius:10px;font-size:15px;margin:12px 0" oninput="var q=this.value.toLowerCase();document.querySelectorAll('.plc').forEach(function(e){e.style.display=e.getAttribute('data-n').indexOf(q)>-1?'block':'none'})">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 20px">
+${all.map(card).join('\n')}
+</div>
+<p style="font-size:13px;color:#565959">Can't find what you need? See <a href="/products.html">all ${P.length}+ products</a>, WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> for a quotation.</p>`;
+  const hubLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": `Water Treatment Price Lists ${yr}`, "numberOfItems": all.length,
+    "itemListElement": all.map((x, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/" + x.file, "name": x.nice + " Price List" })) })}</script>`;
+  fs.writeFileSync('price-list.html', shell(`Water Treatment Price List ${yr} — ${all.length} Categories | WTPESTORE`,
+    `Latest ${yr} prices of ${P.length}+ water treatment products in ${all.length} categories — RO plants, softeners, flow meters, dosing pumps, spares. Updated ${upd}. WTPESTORE, Faridabad.`,
+    SITE + '/price-list.html', hubBody, hubLd));
+  PL_AUTO_URLS = ['/price-list.html'].concat(cats.map(x => '/' + x.file));
+  console.log('price lists ✓ ' + made.length + ' pages + hub (' + all.length + ' categories, ' + total + ' priced items)');
 }
+let PL_AUTO_URLS = [];
 
 function shell(title, desc, canon, body, extraLd) {
   return `<!DOCTYPE html><html lang="en"><head>
@@ -1879,7 +1930,7 @@ function writeChemPrices(rows) {
   const body = `<nav class="bc"><a href="/">Home</a> › All Products</nav>
 <h1>All Water Treatment Products &amp; Spares — Price List</h1>
 <p class="lede">Complete list of <b>${P.length}+ water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
-<p style="margin:8px 0"><b>Price lists ${new Date().getFullYear()}:</b> ${PRICE_LISTS.map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')}</p>
+<p style="margin:8px 0"><b>Price lists ${new Date().getFullYear()}:</b> ${PRICE_LISTS.map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')} · <a href="/price-list.html"><b>All category price lists →</b></a></p>
 ${toc}
 ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span style="font-size:13px;color:#777;font-weight:500">(${cats[c].length} products)</span></h2>
 <div class="pgrid">${cats[c].map(card).join('\n')}</div></section>`).join('\n')}`;
@@ -1930,6 +1981,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
    '/water-treatment-for-hotels.html','/water-treatment-for-hospitals.html','/water-treatment-for-pharma.html','/water-treatment-for-food-dairy.html','/water-treatment-for-housing-societies.html','/export-spare-parts.html','/ro-plant-price-list.html','/water-softener-price-list.html','/flow-meter-price-list.html','/cartridge-filter-price-list.html','/dosing-pump-price-list.html'
   ].forEach(u => all.add(SITE + u));
   BLOG_PAGES.forEach(u => all.add(SITE + u));
+  PL_AUTO_URLS.forEach(u => all.add(SITE + u));
   const today = new Date().toISOString().slice(0, 10);
 
   /* lastmod: keep the previous date unless the page content changed */
