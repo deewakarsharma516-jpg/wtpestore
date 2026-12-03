@@ -96,9 +96,9 @@ Thank you for your enquiry. We are pleased to quote our best rates for the follo
   <textarea id="terms" style="min-height:170px" oninput="render()"></textarea>
   <h3>Bank Details (ek baar bhariye — har quotation me aayegi)</h3>
   <label>Account Name</label><input id="bkName" class="bk" value="Aqua Filtration System">
-  <div class="row2"><div><label>Bank Name</label><input id="bkBank" class="bk"></div><div><label>Account No.</label><input id="bkAc" class="bk"></div></div>
-  <div class="row2"><div><label>IFSC Code</label><input id="bkIfsc" class="bk" oninput="this.value=this.value.toUpperCase()"></div><div><label>Account Type</label><input id="bkType" class="bk" value="Current"></div></div>
-  <label>Branch Address</label><input id="bkAddr" class="bk">
+  <div class="row2"><div><label>Bank Name</label><input id="bkBank" class="bk" value="Axis Bank"></div><div><label>Account No.</label><input id="bkAc" class="bk" value="917020048039102"></div></div>
+  <div class="row2"><div><label>IFSC Code</label><input id="bkIfsc" class="bk" value="UTIB0002693" oninput="this.value=this.value.toUpperCase()"></div><div><label>Account Type</label><input id="bkType" class="bk" value="Current"></div></div>
+  <label>Branch Address</label><input id="bkAddr" class="bk" value="Green Field Colony, Faridabad">
   <textarea id="bank" style="display:none"></textarea>
   <label>Note (optional)</label><textarea id="note" oninput="render()"></textarea>
   <h3>5. Offer bhejne ka message</h3>
@@ -352,7 +352,7 @@ function newQuote(){if(L.length&&!confirm('Nayi quotation shuru karein? (Abhi wa
 
 (function init(){
  load();$('qdt').value=new Date().toISOString().slice(0,10);$('qno').value=nextNo();
- $('terms').value=DEF_TERMS;try{var bk=JSON.parse(localStorage.getItem('wtpe_pq_bankf')||'{}');BK.forEach(function(k){if(bk[k]!=null)$(k).value=bk[k]})}catch(e){}
+ $('terms').value=DEF_TERMS;try{var bk=JSON.parse(localStorage.getItem('wtpe_pq_bankf')||'{}');BK.forEach(function(k){if(bk[k])$(k).value=bk[k]})}catch(e){}
  BK.forEach(function(k){$(k).addEventListener('input',function(){var o={};BK.forEach(function(x){o[x]=$(x).value});try{localStorage.setItem('wtpe_pq_bankf',JSON.stringify(o))}catch(e){}render()})});itemsUI();render();pqNextSync();
  window.addEventListener('storage',function(e){if(e.key===KEY){load();itemsUI();render()}});
 })();
