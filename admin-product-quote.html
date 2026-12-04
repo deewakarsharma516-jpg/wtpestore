@@ -89,8 +89,10 @@ Thank you for your enquiry. We are pleased to quote our best rates for the follo
   <div id="items"></div>
 
   <h3>3. Charges</h3>
-  <div class="row2"><div><label>Discount %</label><input id="disc" type="number" min="0" value="0" oninput="render()"></div><div><label>GST %</label><input id="gst" type="number" value="18" oninput="render()"></div></div>
-  <div class="row2"><div><label>Freight ₹ (0 = extra)</label><input id="frt" type="number" min="0" value="0" oninput="render()"></div><div><label>Packing ₹</label><input id="pkg" type="number" min="0" value="0" oninput="render()"></div></div>
+  <div class="row2"><div><label>Poore quotation par Discount</label><div style="display:flex;gap:6px"><input id="disc" type="number" min="0" value="0" oninput="render()" style="flex:1"><select id="discType" onchange="render()" style="width:72px"><option value="pct">%</option><option value="amt">₹</option></select></div></div><div><label>GST %</label><input id="gst" type="number" value="18" oninput="render()"></div></div>
+  <div class="row2"><div><label>Freight ₹ (0 = extra at actual)</label><input id="frt" type="number" min="0" value="0" oninput="render()"></div><div><label>Packing ₹</label><input id="pkg" type="number" min="0" value="0" oninput="render()"></div></div>
+  <label>Freight par GST lagao?</label><select id="frtGst" onchange="render()"><option value="yes">Haan — freight par bhi GST</option><option value="no">Nahi — freight bina GST</option></select>
+  <div id="liveTot" style="background:#eef4fb;border:1px solid #c9d8ea;border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.7"></div>
 
   <h3>4. Terms &amp; Conditions</h3>
   <textarea id="terms" style="min-height:170px" oninput="render()"></textarea>
@@ -153,6 +155,7 @@ function itemsUI(){
  box.innerHTML=L.map(function(p,i){return '<div class="item"><button class="x" onclick="delItem('+i+')">✕</button><div class="nm">'+(i+1)+'. '+esc(p.name)+'</div>'+
   '<div class="row2"><div><label>Qty</label><input type="number" min="1" value="'+(p.qty||1)+'" oninput="setF('+i+',\'qty\',this.value)"></div>'+
   '<div><label>Rate ₹ (bina GST)</label><input type="number" value="'+(p.rate||0)+'" oninput="setF('+i+',\'rate\',this.value)"></div></div>'+
+  '<div class="row2"><div><label>Is product par Discount %</label><input type="number" min="0" max="100" value="'+(p.disc||0)+'" oninput="setF('+i+',\'disc\',this.value)"></div><div><label>Amount (auto)</label><input id="amt'+i+'" readonly style="background:#f3f6f9;font-weight:700" value="'+inr(lineAmt(p))+'"></div></div>'+
   '<label>Product naam</label><input value="'+esc(p.name)+'" oninput="setF('+i+',\'name\',this.value)">'+
   '<div class="row2"><div><label>Model</label><input value="'+esc(p.model||'')+'" oninput="setF('+i+',\'model\',this.value)"></div><div><label>Make</label><input value="'+esc(p.brand||'')+'" oninput="setF('+i+',\'brand\',this.value)"></div></div>'+
   '<label>Unit</label><input value="'+esc(p.unit||'Nos')+'" oninput="setF('+i+',\'unit\',this.value)">'+
@@ -166,13 +169,16 @@ function specUI(i,p){return specRows(p).map(function(r,k){return '<div style="di
 function specSet(i,k,c,val){var r=specRows(L[i]);while(r.length<=k)r.push(['','']);r[k][c]=val.replace(/\n/g,' ');if(c===0)r[k][0]=r[k][0].replace(/:/g,'');specSave(i,r)}
 function specDel(i,k){var r=specRows(L[i]);r.splice(k,1);specSave(i,r);itemsUI()}
 function specAdd(i){L[i].spec=(L[i].spec?L[i].spec+'\n':'')+'Naya: ';save();itemsUI();render()}
-function setF(i,k,val){L[i][k]=val;save();render()}
+function setF(i,k,val){L[i][k]=val;save();try{$('amt'+i).value=inr(lineAmt(L[i]))}catch(e){}render()}
 function delItem(i){L.splice(i,1);save();itemsUI();render()}
 
+function lineAmt(p){var g=n(p.qty||1)*n(p.rate),dp=Math.min(Math.max(n(p.disc),0),100);return g-g*dp/100}
 function calc(){
- var sub=0;L.forEach(function(p){sub+=n(p.qty||1)*n(p.rate)});
- var d=sub*n(v('disc'))/100,frt=n(v('frt')),pk=n(v('pkg')),tax=(sub-d+frt+pk)*n(v('gst'))/100;
- return{sub:sub,d:d,frt:frt,pk:pk,tax:tax,tot:sub-d+frt+pk+tax}
+ var sub=0;L.forEach(function(p){sub+=lineAmt(p)});
+ var dv=n(v('disc')),d=(v('discType')==='amt')?Math.min(dv,sub):sub*dv/100;
+ var frt=n(v('frt')),pk=n(v('pkg')),fg=(v('frtGst')!=='no');
+ var taxable=sub-d+pk+(fg?frt:0),tax=taxable*n(v('gst'))/100;
+ return{sub:sub,d:d,frt:frt,pk:pk,tax:tax,fg:fg,tot:sub-d+frt+pk+tax}
 }
 function heads(){var d=['S.No','Image','Description & Specification','Qty','Rate','Amount'],h=v('heads').split(',');return d.map(function(x,k){return (h[k]||'').trim()||x})}
 var BK=['bkName','bkBank','bkAc','bkIfsc','bkType','bkAddr'];
@@ -184,9 +190,10 @@ function render(){try{$('bank').value=bankTxt()}catch(e){}
   '<td>'+(p.img&&!p.noimg?'<img class="pimg" src="'+esc(p.img)+'" width="70" height="70" crossorigin="anonymous">':'')+'</td>'+
   '<td><b>'+esc(p.name)+'</b>'+(p.model?'<br>Model: '+esc(p.model):'')+(p.brand?' &nbsp;|&nbsp; Make: '+esc(p.brand):'')+
   (sp.length?'<table class="sp" border="1" cellspacing="0" cellpadding="3" width="100%">'+sp.map(function(s){var j=s.indexOf(':');return j>0?'<tr><td class="sk">'+esc(s.slice(0,j).trim())+'</td><td>'+esc(s.slice(j+1).trim())+'</td></tr>':'<tr><td colspan="2">'+esc(s)+'</td></tr>'}).join('')+'</table>':'')+'</td>'+
-  '<td class="c">'+esc(p.qty||1)+' '+esc(p.unit||'Nos')+'</td><td class="r">'+inr(p.rate)+'</td><td class="r">'+inr(n(p.qty||1)*n(p.rate))+'</td></tr>'}).join('');
- var tl=[['Sub Total',c.sub]];if(c.d)tl.push(['Less Discount ('+n(v('disc'))+'%)',-c.d]);
- tl.push(['Freight',c.frt]);if(c.pk)tl.push(['Packing',c.pk]);tl.push(['GST @ '+n(v('gst'))+'%',c.tax]);
+  '<td class="c">'+esc(p.qty||1)+' '+esc(p.unit||'Nos')+'</td><td class="r">'+inr(p.rate)+(n(p.disc)>0?'<br><small style="color:#b12704">Less '+n(p.disc)+'%</small>':'')+'</td><td class="r">'+inr(lineAmt(p))+'</td></tr>'}).join('');
+ var tl=[['Sub Total',c.sub]];if(c.d)tl.push([v('discType')==='amt'?'Less Discount':'Less Discount ('+n(v('disc'))+'%)',-c.d]);
+ tl.push(['Freight',c.frt]);if(c.pk)tl.push(['Packing',c.pk]);tl.push(['GST @ '+n(v('gst'))+'%'+(c.frt&&!c.fg?' (excl. freight)':''),c.tax]);
+ try{$('liveTot').innerHTML=tl.map(function(r){return '<div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><span>'+(r[0]==='Freight'&&!c.frt?'Extra':inr(r[1]))+'</span></div>'}).join('')+'<div style="display:flex;justify-content:space-between;border-top:1px solid #9fb3c8;margin-top:4px;padding-top:4px;font-size:16px;font-weight:800;color:#0B2A4A"><span>Grand Total</span><span>'+inr(c.tot)+'</span></div>'}catch(e){}
  var tot=tl.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+(r[0]==='Freight'&&!c.frt?'Extra at actual':inr(r[1]))+'</td></tr>'}).join('')+'<tr class="g"><td>Grand Total</td><td>'+inr(c.tot)+'</td></tr>';
  var terms=v('terms').split(/\n+/).filter(Boolean).map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
  $('doc').innerHTML=
@@ -315,7 +322,7 @@ function pqNextSync(){jp('action=pqNext&fy='+encodeURIComponent(fy()),function(r
  var cur=v('qno'),saved=hist().some(function(h){return h.qno===cur});
  if(!saved&&cur.indexOf('AFS/'+fy()+'/')===0&&noNum(r.next)>noNum(cur)){$('qno').value=r.next;render()}})}
 /* ---------- History ---------- */
-var HK='wtpe_pq_hist',FIELDS=['cGst','cName','cAddr','cAttn','cMob','cMail','subj','qno','qdt','intro','heads','disc','gst','frt','pkg','terms','note','mSub','mMail','mWA'];
+var HK='wtpe_pq_hist',FIELDS=['cGst','cName','cAddr','cAttn','cMob','cMail','subj','qno','qdt','intro','heads','disc','discType','frtGst','gst','frt','pkg','terms','note','mSub','mMail','mWA'];
 function hist(){try{return JSON.parse(localStorage.getItem(HK)||'[]')||[]}catch(e){return []}}
 function histPut(h){try{localStorage.setItem(HK,JSON.stringify(h))}catch(e){alert('History save nahi hui (browser storage bhar gaya?) — Backup download kar lein.')}}
 function fy(d){d=d||new Date();var y=d.getFullYear()%100;return d.getMonth()>2?y+'-'+(y+1):(y-1)+'-'+y}
@@ -347,7 +354,7 @@ function histClose(){$('hist').style.display='none'}
 function histBackup(){dl(new Blob([JSON.stringify(hist(),null,1)],{type:'application/json'}),'WTPESTORE-quotation-history-'+new Date().toISOString().slice(0,10)+'.json')}
 function histRestore(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var a=JSON.parse(r.result),h=hist(),seen={};h.forEach(function(x){seen[x.qno]=1});a.forEach(function(x){if(x&&x.qno&&!seen[x.qno])h.push(x)});h.sort(function(x,y){return String(y.at).localeCompare(String(x.at))});histPut(h);pqPush(a);histShow(true);alert('Restore ho gaya')}catch(e){alert('Galat file')}};r.readAsText(f)}
 function newQuote(){if(L.length&&!confirm('Nayi quotation shuru karein? (Abhi wali history me save ho jayegi)'))return;if(L.length)histSave('Saved');
- L=[];save();['cName','cAddr','cAttn','cMob','cMail','cGst','note'].forEach(function(k){$(k).value=''});$('disc').value=0;$('frt').value=0;$('pkg').value=0;$('terms').value=DEF_TERMS;
+ L=[];save();['cName','cAddr','cAttn','cMob','cMail','cGst','note'].forEach(function(k){$(k).value=''});$('disc').value=0;$('discType').value='pct';$('frtGst').value='yes';$('frt').value=0;$('pkg').value=0;$('terms').value=DEF_TERMS;
  $('qno').value=nextNo();$('qdt').value=new Date().toISOString().slice(0,10);['mSub','mMail','mWA'].forEach(function(k){$(k).dataset.ed=''});$('saved').textContent='';itemsUI();render();pqNextSync()}
 
 (function init(){
