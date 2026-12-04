@@ -698,6 +698,7 @@ stp-plant-40-kld
 stp-plant-50-kld
 tds-meter-ti-350-with-sensor-and-tee-fitting-15nb-3mtr-cable-range-2-999
 telemetry-modem
+tiens-fruit-and-vegetable-purifier-tq-d41
 tiens-fruit-and-vegetable-purifier-tq-d41-hydroxyl-ion-pesticide-remover
 tube-deck-settler-media
 turbidity-meter-tb-650-with-sensor-rs485-or-4-20ma-output
