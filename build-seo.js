@@ -1417,7 +1417,7 @@ function productPage(p, related, blurb) {
     ? `<h2>Related ${esc(blurb.label)}</h2><div class="pgrid">${related.map(card).join('')}</div>` : '';
 
   const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html#${catSlug}">${esc(titleCaseCat(p.c))}</a> › ${esc(p.n)}</nav>
-<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(p.p) + '<small> +GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
+<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(inclGst(p)) + '<small> incl. GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
 <div class="pp-top">
   ${imgBlock}
   <div class="pp-info">
@@ -1425,6 +1425,7 @@ function productPage(p, related, blurb) {
     ${autoModel ? `<span class="pp-model">Model: ${esc(autoModel)}</span>` : ''}
     ${priceBlock}
     <p class="pp-avail">In stock — dispatched pan-India · GST invoice · Reply within 2 working hours</p>
+    <p class="pp-trust">✔ Aqua Filtration System, Faridabad — since 2017 · GSTIN 06DMUPS2289L1ZZ${/eureka|aquaguard/i.test((p.make || '') + ' ' + p.n + ' ' + (p.c || '')) ? ' · Authorised Eureka Forbes dealer' : ''}<br>⭐ <a href="https://www.google.com/maps/place/?q=place_id:ChIJWZKL-wnnDDkRA9yC2mE7Zhs" target="_blank" rel="noopener">Read our Google reviews</a> · <a href="/shipping-policy.html">Shipping</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; refund policy</a> · <a href="/contact-us.html">Contact</a></p>
     <div class="pp-cta">${(p.p > 0 && p.ship != null) ? `<button type="button" class="b wtpe-atc" style="display:none;background:#ff9900;color:#111;border:0;cursor:pointer;font-weight:800" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="b wa" href="${wa}" rel="nofollow">💬 Get Quotation on WhatsApp</a><a class="b vw" href="tel:+919910646957">📞 Call 9910646957</a></div>
     ${shareBlock}
     ${introBlock}
@@ -1499,6 +1500,7 @@ ${relBlock}
 .pp-price .old{color:#8a94a6;text-decoration:line-through;font-size:15px;font-weight:600;margin-right:6px}
 .pp-price .off{background:#e7f7ee;color:#0e7a3d;border:1px solid #bfe6cf;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;margin-left:6px}
 .pp-avail{font-size:12.5px;color:#0e7a3d;font-weight:600;margin:2px 0 4px}
+.pp-trust{font-size:12px;color:#37475a;background:#f3f8fb;border:1px solid #d6e6f0;border-radius:8px;padding:7px 10px;margin:4px 0 8px;line-height:1.6}.pp-trust a{color:#0a5e9c}
 .pp-intro{font-size:15px;line-height:1.65;color:#333;margin:14px 0 4px;max-width:70ch}
 .pp-sticky{display:none}
 @media(max-width:760px){.pp-sticky{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#fff;border-top:1px solid #e3e8ef;box-shadow:0 -4px 14px rgba(0,0,0,.12);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
