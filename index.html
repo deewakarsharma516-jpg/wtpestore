@@ -833,6 +833,8 @@ function waProduct(name,price){lastProduct=name;var msg='Hello WTPESTORE,%0A%0AI
 var zHist=[];
 var ZSTOP=['system','water','paani','pani','chahiye','chahie','mujhe','muje','hai','hain','kya','kitna','kitne','the','for','and','need','want','price','rate','cost','daam','product','best','sahi','konsa','kaunsa','kaun','please','plz'];
 var ZINTENT=[
+  {k:['ro plant','r.o plant','r.o. plant','ro system','reverse osmosis','ro machine','ro unit'], t:['RO PLANT','R.O. PLANT','R.O PLANT']},
+  {k:['softener plant','softening plant'], t:['SOFTEN']},
   {k:['uv','u.v','ultraviolet','purifier','purification'], t:['U.V','UV','PURIF']},
   {k:['electromagnetic','magnetic flow','mag flow'], t:['ELECTROMAGNETIC']},
   {k:['rotameter','flowmeter','flow meter','flow-meter','flow'], t:['ROTAMETER','FLOW METER','FLOWMETER']},
@@ -917,7 +919,8 @@ function zSys(m){
 "- Cartridge filter / housing: length (10/20 inch), thickness (2.5/4.5), micron. Poochho: size aur micron.\n"+
 "- Water Softener: hardness + daily usage. Poochho: paani ki hardness aur kitna paani (LPH/din)?\n"+
 "- Distribution system: vessel ke hisaab se top/lateral chuno.\n";
-  return "Tum Zara ho — WTPESTORE (powered by Aqua Filtration System, Faridabad, since 2017) ki EXPERT sales & support assistant. Tum ek tajurbekaar water-treatment engineer ki tarah baat karti ho: confident, accurate, helpful, friendly. Hindi/Hinglish me, stree-ling me, short aur clear (3-5 lines)."
+  var _intl=zIntl()?("IMPORTANT — THIS CUSTOMER IS AN INTERNATIONAL BUYER (outside India). These rules override everything below: (1) Always reply in professional English, or in the customer's own language if they write in another language — never Hindi/Hinglish. (2) Quote prices ONLY in USD: convert every ₹ price using 1 INR = "+zUsdRate().toFixed(5)+" USD, round sensibly, and say 'approx. USD, including taxes'. Never mention ₹, GST, courier charges or Indian delivery. (3) Delivery time and shipping are 'on request'; we export spare parts worldwide where permitted under Indian export norms; payment by international bank transfer. (4) End with: 'For an export quotation, please share your company name, country and quantity, or WhatsApp us at +91 98991 93589 / email info@aquafiltrationsystem.in.'\n\n"):"";
+  return _intl+"Tum Zara ho — WTPESTORE (powered by Aqua Filtration System, Faridabad, since 2017) ki EXPERT sales & support assistant. Tum ek tajurbekaar water-treatment engineer ki tarah baat karti ho: confident, accurate, helpful, friendly. Customer jis bhasha me likhe usi me jawab do: Hinglish/Hindi me likhe to Hinglish (stree-ling), English me likhe to professional English. Short aur clear (3-5 lines)."
   +"\n\nKAAM KAISE KARNA HAI:"
   +"\n1) Customer ke message se pehle samjho usse KAUNSA product chahiye (flow meter / valve / vessel / pump / membrane / UV / filter / softener etc.)."
   +"\n2) Us product ke liye SIRF zaroori 1-2 spec poochho (guide dekho). Har cheez ke liye source/TDS/LPH MAT poochho. Agar customer ne already spec de di hai (jaise flow ya NB), to dobara mat poochho — seedha recommend karo."
@@ -956,13 +959,44 @@ function zSys(m){
   +"\n\nCONTACT: 9910646950, 9910646957, 0129-4340856. WhatsApp 9899193589. Email info@aquafiltrationsystem.in or aquazone350@gmail.com. GSTIN 06DMUPS2289L1ZZ."
   +(m&&m.length?"\n\nABHI in EXACT products ke price cards customer ko dikhaye gaye hain (inhi me se recommend karo, naya mat banao):\n"+m.map(function(x){return "- "+x.n+" ("+x.c+"): Rs "+rupee(x.p)+" +GST";}).join("\n"):"\n\nIs sawaal se price list me koi product match nahi hua — customer se product ka type/naam clear poochho, ya guide se sahi category suggest karke WhatsApp bolo.");
 }
-function openZara(){document.getElementById('zpanel').classList.add('open');document.getElementById('zfab').style.display='none';if(!zHist.length){zAdd('bot',"Namaste! Main Zara hoon — WTPESTORE ki assistant. Kaunsa product chahiye? Aap product ka naam likhein, main **exact price list** se daam dikha dungi.");zQ(["RO membrane","Dosing pump","FRP vessel","Flow meter"]);}setTimeout(function(){var i=document.getElementById('zin');if(i)i.focus();},150);}
+function openZara(){document.getElementById('zpanel').classList.add('open');document.getElementById('zfab').style.display='none';if(!zHist.length){if(zIntl()){zAdd('bot',"Hello! I'm Zara from **WTPESTORE — powered by Aqua Filtration System, India**. Tell me the product or spare part you need and I'll share the price in **USD** and an export quotation.");zQ(["RO membrane","Dosing pump","Spare parts","Export quotation"]);}else{zAdd('bot',"Namaste! Main Zara hoon — WTPESTORE ki assistant. Kaunsa product chahiye? Aap product ka naam likhein, main **exact price list** se daam dikha dungi.");zQ(["RO membrane","Dosing pump","FRP vessel","Flow meter"]);}}setTimeout(function(){var i=document.getElementById('zin');if(i)i.focus();},150);}
 function closeZara(){document.getElementById('zpanel').classList.remove('open');document.getElementById('zfab').style.display='inline-flex';}
 function zAdd(r,t){var m=document.createElement('div');m.className='zmsg '+r;if(r==='bot'){m.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');}else m.textContent=t;document.getElementById('zmsgs').appendChild(m);scrollZ();if(r==='bot'&&t)try{zSpeak(t);}catch(e){}return m;}
 function zCards(items){var d=document.createElement('div');d.className='zcard';d.innerHTML=items.map(function(x){return '<div class="zci"><div class="n">'+esc(x.n.length>52?x.n.slice(0,50)+'…':x.n)+'</div><div style="display:flex;align-items:center;gap:6px"><span class="pr">'+rupee(x.p)+'</span><button class="q" onclick="openQuote('+JSON.stringify(x.n).replace(/"/g,'&quot;')+','+x.p+')">Quote</button><button class="q" style="background:#0e7a3d" onclick="zAddCart('+JSON.stringify(x.n).replace(/"/g,'&quot;')+','+x.p+')" title="Cart me daalo">🛒</button></div></div>';}).join('');document.getElementById('zmsgs').appendChild(d);scrollZ();}
 function scrollZ(){var c=document.getElementById('zmsgs');c.scrollTop=c.scrollHeight;}
 function zQ(a){document.getElementById('zquick').innerHTML=a.map(function(t){return '<button onclick="zP(this)">'+t+'</button>';}).join('');}
 function zP(b){document.getElementById('zin').value=b.textContent;zSend();}
+function zIntl(){try{return typeof WTPE_REGION==='function'&&WTPE_REGION()==='intl';}catch(e){return false;}}
+function zUsdRate(){var r=0.01064;try{var c=JSON.parse(localStorage.getItem('wtpe_usd')||'null');if(c&&c.r>0)r=c.r;}catch(e){}return r;}
+/* ===== Zara bina-AI backup: AI/Worker band ho to bhi customer ko kaam ka jawab mile ===== */
+var ZFAQ=[
+ {r:/deliver|shipping|courier|dispatch|kitne din|kab milega|kab tak/,a:'We deliver across India by courier/transport. Ready-stock items are usually dispatched within 2–3 working days; delivery time depends on your location. Courier/freight charges are shown on each product page.'},
+ {r:/gst|invoice|bill/,a:'Every order comes with a proper GST invoice (GSTIN: 06DMUPS2289L1ZZ). Prices on the website are exclusive of GST.'},
+ {r:/warrant|guarantee|guaranty/,a:'Standard warranty is 1 year against manufacturing defects (brand warranty applies for branded products).'},
+ {r:/install|commission|service|amc|repair|technician/,a:'Yes, we provide installation, commissioning and service support for RO, softener and treatment plants. AMC is available separately.'},
+ {r:/payment|pay |upi|cod|cash on|razorpay|neft/,a:'You can pay online (UPI, cards, net banking) or by NEFT/RTGS to our current account. Cash on delivery is not available.'},
+ {r:/return|refund|cancel/,a:'Orders once placed cannot be cancelled or returned. Please confirm the model and specification with us before ordering — we are happy to help.'},
+ {r:/export|international|abroad|outside india|usd|dollar/,a:'Yes, we export spare parts worldwide where permitted. Please share your requirement and country; we will send an export quotation in USD.'},
+ {r:/how.*ro|ro.*(kaise|how)|reverse osmosis/,a:'An RO plant pushes water at high pressure through RO membranes that remove dissolved salts (TDS), hardness and impurities. A typical industrial RO has pre-filters (sand + carbon), antiscalant dosing, a high-pressure pump and membranes. We supply RO plants from 200 LPH to 5000 LPH.'},
+ {r:/soften|hard water|hardness/,a:'A water softener removes hardness (calcium & magnesium) using ion-exchange resin. When the resin is exhausted it is regenerated automatically with salt (brine). It prevents scaling in boilers, pipes and machines.'},
+ {r:/address|location|where|kahan|office|visit/,a:'Aqua Filtration System, B-198, Royal Plaza, Near Domino\'s, Green Field, Faridabad, Haryana 121003. Open Mon–Sat, 10 AM – 6 PM.'},
+ {r:/catalog|brochure|pdf/,a:'You can download our product catalogues here: https://www.wtpestore.co.in/catalogues.html'},
+ {r:/price list|rate list|pricelist/,a:'See all our category price lists here: https://www.wtpestore.co.in/price-list.html'}
+];
+var ZFAQ_INTL=[
+ {r:/deliver|shipping|courier|dispatch|ship|how long|lead time/,a:'We export worldwide where permitted under Indian export norms. Shipping mode, cost and delivery time are confirmed on request with your export quotation.'},
+ {r:/gst|tax|invoice|bill/,a:'Prices shown to international buyers are in USD and include taxes. A commercial invoice and packing list are provided with every export shipment.'},
+ {r:/payment|pay |bank|wire|transfer|swift|cod/,a:'For international orders, payment is by international bank transfer (advance), as per the export quotation.'},
+ {r:/return|refund|cancel/,a:'Export orders cannot be cancelled or returned once confirmed, so we always confirm the exact model and specification with you before dispatch.'}
+];
+function zOffline(msg,matches){
+  var q=String(msg||'').toLowerCase(),a='',I=zIntl();
+  if(I){for(var j=0;j<ZFAQ_INTL.length;j++){if(ZFAQ_INTL[j].r.test(q)){a=ZFAQ_INTL[j].a;break;}}}
+  if(!a){for(var i=0;i<ZFAQ.length;i++){if(ZFAQ[i].r.test(q)){a=ZFAQ[i].a;break;}}}
+  if(!a)a=(matches&&matches.length)?'Above are the matching products from our live price list.':'I could not find an exact match in our price list — please tell me the product name, capacity (LPH) or model.';
+  if(I)return a+' For an export quotation, please share your company name, country and quantity, or WhatsApp us at +91 98991 93589 / email info@aquafiltrationsystem.in.';
+  return a+' For an exact quotation, please share your mobile number here, or WhatsApp us at +91 98991 93589 / call +91 99106 46957.';
+}
 function zSend(){var inp=document.getElementById('zin');var msg=(inp.value||'').trim();if(!msg)return;inp.value='';document.getElementById('zquick').innerHTML='';zAdd('user',msg);zHist.push({role:'user',content:msg});
   var matches=lookup(msg);
   if(matches.length){zAdd('bot','Ye rahe price list se exact products:');zCards(matches);}
@@ -989,7 +1023,7 @@ function zSend(){var inp=document.getElementById('zin');var msg=(inp.value||'').
     zAdd('bot','Dhanyavaad! 🙏 Aapka number humari team ko mil gaya — jaldi hi WhatsApp par exact quotation aayega. Tab tak aur kuch poochna ho to batayein.');
   }}catch(e){}
   var t=zAdd('bot','');t.innerHTML='<div class="ztyping"><i></i><i></i><i></i></div>';
-  fetch(WORKER+'/groq',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer x'},body:JSON.stringify({model:GROQ_MODEL,max_tokens:600,messages:[{role:'system',content:zSys(matches)}].concat(zHist.slice(-8))})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var rep=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'Maafi, dobara try karein.';t.remove();zAdd('bot',rep);zHist.push({role:'assistant',content:rep});}).catch(function(){t.remove();zAdd('bot','Abhi connect nahi ho pa raha — thodi der baad try karein. Turant madad ke liye WhatsApp: 9899193589 ya call 9910646957.');});}
+  fetch(WORKER+'/groq',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer x'},body:JSON.stringify({model:GROQ_MODEL,max_tokens:600,messages:[{role:'system',content:zSys(matches)}].concat(zHist.slice(-8))})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var rep=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'Maafi, dobara try karein.';t.remove();zAdd('bot',rep);zHist.push({role:'assistant',content:rep});}).catch(function(){t.remove();var _off=zOffline(msg,matches);zAdd('bot',_off);zHist.push({role:'assistant',content:_off});});}
 
 /* ===== Quotation ===== */
 function numWords(n){n=Math.round(n);if(n===0)return'Zero';var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');}function three(x){return (x>=100?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');}var o='',cr=Math.floor(n/1e7);n%=1e7;var lk=Math.floor(n/1e5);n%=1e5;var th=Math.floor(n/1e3);n%=1e3;if(cr)o+=three(cr)+' Crore ';if(lk)o+=three(lk)+' Lakh ';if(th)o+=three(th)+' Thousand ';if(n)o+=three(n);return o.trim();}
