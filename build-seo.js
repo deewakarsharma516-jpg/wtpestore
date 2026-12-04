@@ -470,7 +470,7 @@ B-198, Royal Plaza, Near Domino's, Green Field, Faridabad, Haryana 121003 · GST
 📞 9910646950 · 9910646957 · 0129-4340856 · <a href="mailto:info@aquafiltrationsystem.in">info@aquafiltrationsystem.in</a> · <a href="mailto:aquazone350@gmail.com">aquazone350@gmail.com</a><br>
 <a href="/">Home</a> · <a href="/products.html">All Products</a> · <a href="/catalogues.html">Catalogues</a> · <a href="/plant-calculators.html">Calculators</a><br>
 <a href="/shipping-policy.html">Shipping</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; Refund</a> · <a href="/terms-and-conditions.html">Terms</a> · <a href="/privacy-policy.html">Privacy</a> · <a href="/contact-us.html">Contact</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJWZKL-wnnDDkRA9yC2mE7Zhs" target="_blank" rel="noopener">📍 Google Maps</a><br>
-<span style="font-size:11.5px;color:#8fb8d6">*Prices exclusive of GST and subject to change — confirm on WhatsApp before order.</span>
+<span style="font-size:11.5px;color:#8fb8d6">*Product pages show the price inclusive of GST, with the ex-GST price and courier charge listed below it. Price lists show prices exclusive of GST. A GST invoice is issued with every order.</span>
 </div></footer>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}</script>
 <script src="/cart.js" defer></script>
@@ -658,6 +658,7 @@ function normCat(c) {
     .replace(/\s*[&,].*/, '').trim();
 }
 const CAT_BLURB_RULES = [
+  [/fruit|vegetable/, 'Fruit & Vegetable Purifiers', 'Fruit and vegetable purifiers use hydroxyl-ion water technology to break down pesticide residues, bacteria and hormones on the surface of fruits, vegetables, grains, meat and seafood, using only tap water and no chemicals.'],
   [/rotameter|flow ?meter/, 'Flow Meters', 'Flow meters and rotameters measure the exact litres-per-hour passing through your RO, softener or dosing line, so you can verify system performance and catch fouling or leaks early.'],
   [/electromagnetic/, 'Electromagnetic Flow Meters', 'Electromagnetic flow meters give accurate, maintenance-free flow readings on larger industrial lines where a mechanical rotameter would wear out or restrict flow.'],
   [/dosing|edose|metering pump/, 'Dosing / Metering Pumps', 'Dosing pumps inject precise, adjustable amounts of antiscalant, chlorine or pH-correction chemical into the water stream, protecting membranes and downstream equipment from scale and fouling.'],
@@ -795,6 +796,7 @@ const REDIRECTS = {
    Nothing is invented: every clause comes from real data.
 --------------------------------------------------------------- */
 const CAT_NOUN = [
+  [/fruit|vegetable/, 'fruit and vegetable purifier'],
   [/rotameter/, 'rotameter'],
   [/digital flow meter|flow ?meter|electromagnetic/, 'flow meter'],
   [/dosing vessel|lldpe/, 'LLDPE dosing vessel'],
@@ -916,6 +918,12 @@ function productIntro(p, G) {
 }
 
 const CATEGORY_GUIDE = [
+  [/fruit|vegetable/, {
+    apps: ['Home kitchens — washing fruits and vegetables', 'Restaurants, hotels and cloud kitchens', 'Removing pesticide residue from leafy vegetables', 'Cleaning grains, meat, seafood and cutlery'],
+    compat: 'Works in any sink, bowl or container with normal municipal tap water. Do not use RO or purified water, because the generator needs dissolved minerals to work.',
+    select: 'Pick on the quantity you wash at a time. One wash cleans about 1 kg of fruits and vegetables in 3 to 10 litres of water in 7 minutes.',
+    guides: []
+  }],
   [/rotameter/, {
     apps: ['RO plant permeate and reject lines', 'Softener and filter backwash setting', 'Dosing and chemical feed lines', 'Cooling tower make-up and blowdown'],
     compat: 'Matches 15NB to 65NB lines. Choose the model whose range puts your normal flow near the middle of the scale, not at either end.',
@@ -1105,6 +1113,7 @@ function guideFor(cat) {
 }
 
 const FEATURE_RULES = [
+  [/fruit|vegetable/, ['Hydroxyl-ion technology — no chemicals, only tap water', 'Removes up to 95% pesticide residues and 99% bacteria', '6 modes: fruits & vegetables, grains, meat, seafood, cutlery, timer', 'Detachable generator works in any sink or bowl']],
   /* --- order matters: most specific first --- */
 
   /* plants */
