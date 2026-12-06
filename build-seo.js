@@ -1691,6 +1691,41 @@ async function prepFeedImages(list) {
   console.log(`feed-img: ${okN} naye theek, ${conv} WebP/AVIF -> JPG bane, ${fail} nahi ho paaye (agli baar)`);
 }
 
+
+/* ---------------------------------------------------------------
+   mirrorImages - bahar ki free hosting (i.ibb.co, dusri sites) wali
+   photo ko apni site par /img/m/ mein copy rakho aur page + Google
+   feed mein wahi link do. Bahar ka link toot bhi jaye to photo
+   dikhti rahegi. Cache: img/m/map.json (har baar download nahi).
+   Download fail ho to purana link hi rehta hai.
+--------------------------------------------------------------- */
+const MIRROR_DIR = path.join('img', 'm');
+async function mirrorImages(list) {
+  let sharp = null; try { sharp = require('sharp'); } catch (e) { }
+  if (!fs.existsSync(MIRROR_DIR)) fs.mkdirSync(MIRROR_DIR, { recursive: true });
+  const MAPF = path.join(MIRROR_DIR, 'map.json');
+  let map = {}; try { map = JSON.parse(fs.readFileSync(MAPF, 'utf8')); } catch (e) { }
+  const next = {}; let neu = 0, kept = 0, fail = 0;
+  const own = /^https?:\/\/(www\.)?wtpestore\.co\.in\//i;
+  const srcs = [...new Set(list.map(p => p.img).filter(u => /^https?:\/\//.test(u || '') && !own.test(u)))];
+  for (const src of srcs) {
+    const f = 'x' + require('crypto').createHash('md5').update(src).digest('hex').slice(0, 12) + '.jpg';
+    const file = path.join(MIRROR_DIR, f);
+    if (map[src] && fs.existsSync(file)) { next[src] = f; kept++; continue; }
+    const b = await getBin(src); const k = imgKind(b);
+    if (!b || !k || k === 'other') { fail++; continue; }
+    try {
+      if (sharp) await sharp(b).flatten({ background: '#ffffff' }).resize({ width: 1200, height: 1200, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 85 }).toFile(file);
+      else if (k === 'jpg') fs.writeFileSync(file, b); else { fail++; continue; }
+      next[src] = f; neu++;
+    } catch (e) { fail++; }
+  }
+  for (const f of fs.readdirSync(MIRROR_DIR)) { if (/\.jpg$/.test(f) && !Object.values(next).includes(f)) fs.unlinkSync(path.join(MIRROR_DIR, f)); }
+  fs.writeFileSync(MAPF, JSON.stringify(next));
+  list.forEach(p => { if (next[p.img]) { p.imgOrig = p.img; p.img = SITE + '/img/m/' + next[p.img]; } });
+  console.log(`image mirror: ${neu} naye copy, ${kept} pehle se, ${fail} nahi mili (purana link rakha)`);
+}
+
 function writeMerchantFeed(list) {
   const x = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   const money = n => (Math.round(n * 100) / 100).toFixed(2) + ' INR';
@@ -1947,6 +1982,7 @@ function writeChemPrices(rows) {
 
 (async () => {
   const PALL = await load();
+  try { await mirrorImages(PALL); } catch (e) { console.log('image mirror skip: ' + e.message); }
   /* ZeroScale chemicals ka apna page pehle se hai (ro-antiscalant.html ...) —
      unka /products/ page NAHI banta; price + Add to Cart unhi pages par jaata hai */
   const isChem = p => /ZEROSCALE CHEMICAL/i.test(p.c);
