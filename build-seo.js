@@ -1252,6 +1252,61 @@ function specToken(spec) {
 
 function normName(n) { return String(n || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
 
+
+/* ---------------------------------------------------------------
+   prettyName - CAPITAL LETTER wale Sheet naam ko professional
+   Title Case mein dikhata hai (page title, H1, Google feed).
+   URL (slug) aur Merchant Center ID NAHI badalte - Sheet bhi nahi.
+--------------------------------------------------------------- */
+const PN_KEEP=new Set('DWLR AWS EM CT PO TB DL CL FT TI CI UT LT PT CO2 H2SO4 NB LPH LPM RO UV UF DM ETP STP SBR MBBR PP PVC UPVC CPVC PVDF PTFE ABS FRP SS MS CI HP KW KLD ORP DO TDS SDI MPV NXT RM WTP NG BWS PLC HMI RS485 USB SIM LED RGB DOE SOE GI HDPE LLDPE EPDM NBR IV BOD COD TSS CPCB ATC CIP FTM STM FSM SSM SA11 SA13 1MP 3MP UK ISO PN IP AC DC VFD GSM GPRS ASTM IS SMBS NC NO TP CP RWP HPP ET'.split(' '));
+const PN_BR=[['ASTERO','Aster Astero'],['ASTER','Aster'],['EDOSE','E-Dose'],['EMBARK','Embark'],['EVEREST','Everest'],['INITIATIVE','Initiative'],['GOPANI','Gopani'],['PENTAIR','Pentair'],['ALFA','Alfa'],['EUREKA','Eureka Forbes'],['QFLO','QFLO'],['ZEROSCALE','ZeroScale'],['ZERO SCALE','ZeroScale']];
+const PN_SLASH={'I/O':'I/O','B/B':'B/B','A/R':'A/R','O/P':'O/P','M3/HR':'m3/hr','KG/CM2':'kg/cm2','TP/CP':'TP/CP','W/O':'Without'};
+function word(w){
+  const W=w.toUpperCase().replace(/[(),]/g,'');
+  for(const k in PN_SLASH){if(W===k){return w.replace(new RegExp(k.replace('/','\\/'),'i'),PN_SLASH[k])}}
+  if(/^[A-Za-z]{1,4}(-[A-Za-z0-9]+)*-\d/.test(w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,''))&&w===w.toUpperCase())return w;
+  if(/[\/,\-]/.test(w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,''))){return w.split(/([\/,\-])/).map(x=>/^[\/,\-]$/.test(x)||!x?x:word1(x)).join('').replace(/(\D),(?=\S)/g,'$1, ')}
+  return word1(w)}
+function word1(w){
+  if(!/[A-Za-z]/.test(w))return w;
+  const core=w.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g,'');
+  const pre=w.slice(0,w.indexOf(core)), post=w.slice(w.indexOf(core)+core.length);
+  const U=core.toUpperCase();
+  let out;
+  const isCaps = core===U && /[A-Z]{2,}/.test(core);
+  if(!isCaps && !PN_KEEP.has(U) && !/^\d/.test(core) && !/^(PH|MA|KGS?|MM|MTRS?|ML)$/i.test(core)) return w;
+  if(PN_KEEP.has(U))out=U;
+  else if(/^PH$/i.test(core))out='pH';
+  else if(/^\d+MA$/i.test(core))out=core.replace(/MA$/i,'mA');
+  else if(/^\d+MTRS?$/i.test(core))out=core.replace(/MTRS?$/i,' m');
+  else if(/^\d+PHASE$/i.test(core))out=core.replace(/PHASE$/i,' Phase');
+  else if(/^[A-Z]{2,3}$/.test(core)&&!/^(TOP|BIG|AIR|DRY|WET|NEW|OLD|BAG|ONE|TWO|PER|MAX|MIN|OUT|LOW|ROW|DIA|END|CUT|SET|KIT|USE|FIT|AND|FOR|THE|WITH|ALL|BOX|CAP|LID|HOT|RED|TEE|PIN|BUY|SUN|ICE|OIL|GAS|NET|ARM|BAR|HUB|TO|IN|ON|AT|BY|OR|OF|AS|IS|UP|NOT|BED|MIX|VAN|FAN|POT|CAN|LOG|DOT|ETC|TAP|ADD|NEO|DEG|REG|PRO|BOX|MAX)$/.test(core))out=core;
+  else if(/^MA$/i.test(core))out='mA';
+  else if(/^(KG|KGS)$/i.test(core))out='kg';
+  else if(/^KG\/CM2$/i.test(core))out='kg/cm2';
+  else if(/^(MM|MTR|MTRS|ML)$/i.test(core))out=({MM:'mm',MTR:'m',MTRS:'m',ML:'ml'})[U];
+  else if(/^\d+(NB|LPH|HP|MM|KLD|W|V)$/i.test(core))out=core.replace(/(nb|lph|hp|kld)$/i,m=>m.toUpperCase()).replace(/mm$/i,' mm').replace(/(\d)w$/i,'$1 W').replace(/(\d)v$/i,'$1 V');
+  else if(/\d/.test(core)&&/[A-Za-z]/.test(core))out=U;            // model codes F1200ES, CT650
+  else if(/^(AND|WITH|FOR|OF|TO|IN|ON|AT|BY|OR|THE|A)$/.test(U))out=U.toLowerCase();
+  else out=U[0]+U.slice(1).toLowerCase();
+  return pre+out+post;
+}
+function prettyName(name,make,cat){
+  const letters=(name.match(/[A-Za-z]/g)||[]).length, up=(name.match(/[A-Z]/g)||[]).length;
+  if(letters<3)return name;
+  const mostlyCaps = up >= 0.5*letters;
+  let n=name.replace(/L\.E\.D\./gi,'LED').replace(/S\.D\.I\./gi,'SDI').replace(/D\.O\./g,'DO').replace(/E\.T\.P\./gi,'ETP').replace(/U\.V\./gi,'UV').replace(/R\.O\./gi,'RO').replace(/I\.V\./gi,'IV').replace(/–/g,'-');
+  n=n.split(/(\s+)/).map(w=>/\s/.test(w)?w:word(w)).join('');
+  n=n.replace(/^([a-oq-z])/,c=>c.toUpperCase()).replace(/\bwith\b/,'With').replace(/\s+/g,' ').trim();
+  // brand prefix
+  const mk=String(make||'').trim().toUpperCase();
+  const b=PN_BR.find(([k])=>mk.startsWith(k))||PN_BR.find(([k])=>String(cat||'').toUpperCase().startsWith(k));
+  n=n.replace(/^Edose\b/,'E-Dose').replace(/\bEdose\b/g,'E-Dose');
+  if(mostlyCaps&&b&&!n.toLowerCase().replace(/-/g,'').includes(b[1].toLowerCase().replace(/-/g,'').split(' ').pop()))n=b[1]+' '+n;
+  n=n.replace(/\bAntiscalent\b/g,'Antiscalant').replace(/\bPlannt\b/g,'Plant').replace(/\bSenssit\b/g,'Sensit').replace(/\bGylcerine\b/g,'Glycerine').replace(/\bSoftner\b/g,'Softener').replace(/\bFliter\b/g,'Filter').replace(/\bSilicon\b/g,'Silicone').replace(/\bE[jJ][rR][eE][cC][tT][oO][rR]\b/g,'Ejector').replace(/\bQr\b/g,'QR').replace(/\bFt 650\b/g,'FT 650').replace(/\bDl 650\b/g,'DL 650').replace(/\bEm (\d)/g,'EM $1').replace(/\bP\.o\.r\./g,'P.O.R.').replace(/\b(\d+)KGS?\b/gi,'$1 kg').replace(/\b(\d+(?:\.\d+)?)([YT]) Type/g,'$1 Inch $2 Type').replace(/\b(\d+)(LPH)\b/g,'$1 LPH').replace(/\b(\d+(?:\.\d+)?)HP\b/g,'$1 HP').replace(/\bSIZE:/g,'Size: ').replace(/(\d)HX(\d)/g,'$1H x $2').replace(/(\d)V\)/g,'$1V)').replace(/3PH\b/g,'3Ph').replace(/1PH\b/g,'1Ph').replace(/\s+/g,' ');
+  return n;
+}
+
 /* ---------------------------------------------------------------
    autoUniqueNames
    The product NAME decides the URL slug, so names must be unique
@@ -1896,6 +1951,10 @@ function writeChemPrices(rows) {
     });
     if (clash) console.log('slug clashes excluded: ' + clash);
   }
+  /* display naam saaf karo - slug pehle hi tay ho chuka hai, isliye URL/ID same rahenge */
+  { let pn = 0;
+    P.forEach(p => { const nn = prettyName(p.n, p.make, p.c); if (nn && nn !== p.n) { p.n = nn; pn++; } });
+    if (pn) console.log('pretty names: ' + pn); }
   const dupCount = dupGroups.reduce((a, g) => a + g.length, 0);
   if (dupCount) {
     let rep = 'SHEET ME YE NAAM SUDHARNE HAIN\n';
