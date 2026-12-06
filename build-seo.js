@@ -270,6 +270,12 @@ async function load() {
       if (d > 0 && d < 95 && o.p > 0) { o.mrp = o.p; o.p = Math.round(o.p * (100 - d) / 100); }
     }
     if (!o.pdf) o.pdf = autoPdf(o);
+    /* Gopani: Sheet ka photo link toota hua hai -> Gopani ki official site ki photo */
+    if (/gopani/i.test(o.n) && (!o.img || /ibb\.co/i.test(o.img))) {
+      o.img = /ro protect/i.test(o.n) ? 'https://www.gopani.com/img/lineup/meltblown.webp'
+        : /ultra/i.test(o.n) ? 'https://www.gopani.com/img/products/string-wound-clarywound-ultra-10inch-parallel-1600.jpg'
+        : 'https://www.gopani.com/img/lineup/string-wound.webp';
+    }
     /* dispatch khaali ho to category ke hisaab se (Sheet mein bhara ho to wahi chalega) */
     if (o.disp == null) {
       const t = (o.c + ' ' + o.n).toUpperCase();
