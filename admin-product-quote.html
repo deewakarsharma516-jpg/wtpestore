@@ -187,7 +187,7 @@ function render(){try{$('bank').value=bankTxt()}catch(e){}
  setTimeout(msgs,0);var c=calc(),dt=v('qdt')?new Date(v('qdt')).toLocaleDateString('en-GB'):'';
  var rows=L.map(function(p,i){var sp=String(p.spec||'').split(/\n+/).filter(Boolean);
   return '<tr><td class="c">'+(i+1)+'</td>'+
-  '<td>'+(p.img&&!p.noimg?'<img class="pimg" src="'+esc(p.img)+'" width="70" height="70" crossorigin="anonymous">':'')+'</td>'+
+  '<td>'+(p.img&&!p.noimg?'<img class="pimg" src="'+esc(p.img)+'" width="70" height="70" referrerpolicy="no-referrer">':'')+'</td>'+
   '<td><b>'+esc(p.name)+'</b>'+(p.model?'<br>Model: '+esc(p.model):'')+(p.brand?' &nbsp;|&nbsp; Make: '+esc(p.brand):'')+
   (sp.length?'<table class="sp" border="1" cellspacing="0" cellpadding="3" width="100%">'+sp.map(function(s){var j=s.indexOf(':');return j>0?'<tr><td class="sk">'+esc(s.slice(0,j).trim())+'</td><td>'+esc(s.slice(j+1).trim())+'</td></tr>':'<tr><td colspan="2">'+esc(s)+'</td></tr>'}).join('')+'</table>':'')+'</td>'+
   '<td class="c">'+esc(p.qty||1)+' '+esc(p.unit||'Nos')+'</td><td class="r">'+inr(p.rate)+(n(p.disc)>0?'<br><small style="color:#b12704">Less '+n(p.disc)+'%</small>':'')+'</td><td class="r">'+inr(lineAmt(p))+'</td></tr>'}).join('');
@@ -221,7 +221,7 @@ function fname(ext){return ('Quotation_'+(v('qno')||'AFS')+'_'+(v('cName')||''))
 /* product photos ko data: me badlo (Word + PDF ke liye) */
 function toData(src){return new Promise(function(res){if(!src||/^data:/.test(src))return res(src);
  try{var u=new URL(src,location.href);if(/wtpestore\.co\.in$/i.test(u.hostname))src=u.pathname}catch(e){}
- fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){try{var cv=document.createElement('canvas'),s=Math.min(1,300/Math.max(im.width,im.height));cv.width=im.width*s;cv.height=im.height*s;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.85))}catch(e){res(fr.result)}};im.onerror=function(){res('')};im.src=fr.result};fr.readAsDataURL(bl)}).catch(function(){old1(src,res)})})}
+ fetch(src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){try{var cv=document.createElement('canvas'),s=Math.min(1,300/Math.max(im.width,im.height));cv.width=im.width*s;cv.height=im.height*s;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.85))}catch(e){res(fr.result)}};im.onerror=function(){res('')};im.src=fr.result};fr.readAsDataURL(bl)}).catch(function(){if(/^https?:/i.test(src)&&!/weserv\.nl/.test(src))toData('https://images.weserv.nl/?url='+encodeURIComponent(src.replace(/^https?:\/\//,''))+'&w=300&output=jpg').then(function(d){d?res(d):old1(src,res)});else old1(src,res)})})}
 function old1(src,res){
  var im=new Image();im.crossOrigin='anonymous';im.onload=function(){try{var cv=document.createElement('canvas'),s=Math.min(1,300/Math.max(im.width,im.height));cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);res(cv.toDataURL('image/jpeg',.85))}catch(e){res('')}};im.onerror=function(){res('')};im.src=src}
 async function inlineImgs(root){var ims=[].slice.call(root.querySelectorAll('img'));for(var i=0;i<ims.length;i++){var d=await toData(ims[i].src);if(d)ims[i].src=d;else ims[i].remove()}}
@@ -357,11 +357,17 @@ function newQuote(){if(L.length&&!confirm('Nayi quotation shuru karein? (Abhi wa
  L=[];save();['cName','cAddr','cAttn','cMob','cMail','cGst','note'].forEach(function(k){$(k).value=''});$('disc').value=0;$('discType').value='pct';$('frtGst').value='yes';$('frt').value=0;$('pkg').value=0;$('terms').value=DEF_TERMS;
  $('qno').value=nextNo();$('qdt').value=new Date().toISOString().slice(0,10);['mSub','mMail','mWA'].forEach(function(k){$(k).dataset.ed=''});$('saved').textContent='';itemsUI();render();pqNextSync()}
 
+/* ek hi quotation window: nayi khulte hi purani band */
+try{var BC=new BroadcastChannel('wtpe_pq_win'),ME=Date.now()+Math.random();BC.onmessage=function(e){if(e.data&&e.data.t==='new'&&e.data.id!==ME){try{window.close()}catch(x){}}};BC.postMessage({t:'new',id:ME})}catch(e){}
+/* purane items jinki photo ka link toota hai (bahar ki site ka sirf path bacha) — product page se sahi link lao */
+async function fixImgs(){var ch=0;for(var i=0;i<L.length;i++){var p=L[i];if(!p.url||!p.img||/^(https?:|data:)/.test(p.img)||/^\/(img|chemicals|feed-img|icons|catalogues)\//.test(p.img))continue;
+ try{var t=await (await fetch(p.url)).text(),m=t.match(/"image"\s*:\s*\[?\s*"([^"]+)"/);if(m){var u=new URL(m[1],location.href);p.img=u.hostname===location.hostname?u.pathname:u.href;ch=1}}catch(e){}}
+ if(ch){save();render()}}
 (function init(){
  load();$('qdt').value=new Date().toISOString().slice(0,10);$('qno').value=nextNo();
  $('terms').value=DEF_TERMS;try{var bk=JSON.parse(localStorage.getItem('wtpe_pq_bankf')||'{}');BK.forEach(function(k){if(bk[k])$(k).value=bk[k]})}catch(e){}
  BK.forEach(function(k){$(k).addEventListener('input',function(){var o={};BK.forEach(function(x){o[x]=$(x).value});try{localStorage.setItem('wtpe_pq_bankf',JSON.stringify(o))}catch(e){}render()})});itemsUI();render();pqNextSync();
- window.addEventListener('storage',function(e){if(e.key===KEY){load();itemsUI();render()}});
+ window.addEventListener('storage',function(e){if(e.key===KEY){load();itemsUI();render();fixImgs()}});fixImgs();
 })();
 </script>
 </body>

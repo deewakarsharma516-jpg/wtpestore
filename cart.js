@@ -20,13 +20,13 @@
     if(!rate && ld.offers && ld.offers.price) rate = Math.round(ld.offers.price / 1.18);
     var h1 = document.querySelector('h1');
     return { name: ld.name || (h1 && h1.textContent.trim()) || document.title, model: ld.model || '', brand: (ld.brand && ld.brand.name) || '',
-      img: (function(u){ try{ return u ? new URL(u, location.href).pathname : ''; }catch(e){ return u || ''; } })(ld.image && ld.image[0]), url: location.href.split('?')[0], rate: rate, qty: 1, unit: 'Nos', spec: rows.join('\n') };
+      img: (function(u){ try{ if(!u) return ''; var x = new URL(u, location.href); return x.hostname === location.hostname ? x.pathname : x.href; }catch(e){ return u || ''; } })(ld.image && (Array.isArray(ld.image) ? ld.image[0] : ld.image)), url: location.href.split('?')[0], rate: rate, qty: 1, unit: 'Nos', spec: rows.join('\n') };
   }
   function add(open){
     var L = []; try{ L = JSON.parse(localStorage.getItem('wtpe_pq') || '[]') || []; }catch(e){}
     var p = grab(); if(!L.some(function(x){ return x.url === p.url; })) L.push(p);
     try{ localStorage.setItem('wtpe_pq', JSON.stringify(L)); }catch(e){}
-    if(open) window.open('/admin-product-quote.html', 'wtpe_pq');
+    if(open){ var w = window.open('/admin-product-quote.html', 'wtpe_pq'); try{ if(w) w.focus(); }catch(e){} }
     else alert('✅ Quotation me jud gaya (' + L.length + ' product). Aur products jodiye, phir "📄 Quotation" dabaiye.');
   }
   function init(){
