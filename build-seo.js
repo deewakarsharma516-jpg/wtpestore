@@ -207,6 +207,33 @@ const TYPO_FIXES = [[/\bANTISCALENT\b/gi, 'ANTISCALANT'], [/GYLCERINE/gi, 'GLYCE
 const GENERIC_OK = new Set(['micron', 'microns', 'inch', 'with', 'type', 'dia', 'top', 'bottom', 'vessel', 'model', 'size', 'fitting', 'between', 'clamp', 'flanged']);
 function isGenericName(n) { return !(String(n).toLowerCase().match(/[a-z]{4,}/g) || []).some(w => !GENERIC_OK.has(w)); }
 
+
+/* ---------- catalogue PDF apne aap: Sheet mein PDF khaali ho to brand/category se ----------
+   Sirf wahi PDF jo /catalogues/ folder mein sach mein hai. */
+const PDF_BASE = 'https://www.wtpestore.co.in/catalogues/';
+const AUTO_PDF = [
+  [/^(?=.*(zero ?scale|zs-(ro|bo|ct)))(?=.*(chemical|antiscal|biocide|scaveng|inhibitor|algaecide|booster|builder|smbs|cleaner))/i, 'zero-scale-chemical-cataloge.pdf'],
+  [/eureka|aquaguard/i, 'eureka-forbes.pdf'],
+  [/alfa|u\.?v\.? (purif|system)/i, 'alfa-uv-catalog.pdf'],
+  [/air blower|roots blower|twin lobe/i, 'air-blower-catalog.pdf'],
+  [/tube deck|settler media/i, 'tube-deck-settler-media-catalog.pdf'],
+  [/tiens/i, 'Tiens-Fruit-Vegetable-Purifier-TQ-D41.pdf'],
+  [/^(?=.*(zero ?scale|^water softener))(?=.*soften)/i, 'zero-scale-water-softener.pdf'],
+  [/multigrade|sand filter|carbon filter|zs\d{3,4}/i, 'zero-scale-water-filter.pdf'],
+  [/\b(industrial )?ro plant\b|reverse osmosis plant/i, 'zero-scale-ro-plant.pdf'],
+  [/\bdm (water )?plant\b|demineral/i, 'zero-scale-dm-plant.pdf'],
+  [/\buf plant\b|ultrafiltration plant/i, 'zero-scale-uf-plant.pdf'],
+  [/\betp plant\b|effluent treatment plant/i, 'zero-scale-etp-plant.pdf'],
+  [/\bstp plant\b|sewage treatment plant/i, 'zero-scale-stp-plant.pdf'],
+];
+function autoPdf(o) {
+  const t = (o.c + ' | ' + o.n + ' | ' + (o.make || '')).toLowerCase();
+  if (/astero|accessor|end cap|conector|connector/i.test(t)) return '';
+  if (/controller|panel|valve|membrane|cartridge|housing|pump|meter|sensor|vessel|media(?! filter)/i.test(o.n) && !/chemical|softener|plant|blower|tube deck|uv|eureka|tiens/i.test(o.n + ' ' + o.c)) return '';
+  for (const [re, f] of AUTO_PDF) if (re.test(t)) { try { if (fs.existsSync(path.join('catalogues', f))) return PDF_BASE + f; } catch (e) {} }
+  return '';
+}
+
 /* ---------- read sheet ---------- */
 async function load() {
   const rows = csvParse(await get(SHEET)).filter(r => r.length >= 2 && r.join('').trim());
@@ -242,6 +269,7 @@ async function load() {
       const d = parseFloat(String(r[dsc] || '').replace(/[^0-9.]/g, '')) || 0;
       if (d > 0 && d < 95 && o.p > 0) { o.mrp = o.p; o.p = Math.round(o.p * (100 - d) / 100); }
     }
+    if (!o.pdf) o.pdf = autoPdf(o);
     o.slug = slug(o.n);
     out.push(o);
   }
