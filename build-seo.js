@@ -1674,6 +1674,7 @@ async function prepFeedImages(list) {
   const next = {}; let conv = 0, okN = 0, fail = 0;
   for (const p of list) {
     if (!(p.p > 0) || (p.ship == null && p.freight == null) || !/^https?:\/\//.test(p.img || '')) continue;
+    if (p.imgOrig) { okN++; continue; }   /* /img/m/ copy pehle se JPG hai */
     const old = map[p.slug], file = path.join(FEED_IMG_DIR, p.slug + '.jpg');
     if (old && old.src === p.img && (old.ok || (old.file && fs.existsSync(file)))) { next[p.slug] = old; if (old.file) p.feedImg = SITE + '/' + FEED_IMG_DIR + '/' + p.slug + '.jpg'; continue; }
     const b = await getBin(p.img);
