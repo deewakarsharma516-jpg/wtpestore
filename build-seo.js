@@ -271,7 +271,7 @@ async function load() {
     }
     if (!o.pdf) o.pdf = autoPdf(o);
     /* Gopani: Sheet ka photo link toota hua hai -> Gopani ki official site ki photo */
-    if (/gopani/i.test(o.n) && (!o.img || /ibb\.co/i.test(o.img))) {
+    if (/gopani/i.test(o.n) && (!o.img || /ibb\.co|wp-content/i.test(o.img))) {
       o.img = /ro protect/i.test(o.n) ? 'https://www.gopani.com/img/lineup/meltblown.webp'
         : /ultra/i.test(o.n) ? 'https://www.gopani.com/img/products/string-wound-clarywound-ultra-10inch-parallel-1600.jpg'
         : 'https://www.gopani.com/img/lineup/string-wound.webp';
