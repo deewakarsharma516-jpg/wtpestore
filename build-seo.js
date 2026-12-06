@@ -270,6 +270,12 @@ async function load() {
       if (d > 0 && d < 95 && o.p > 0) { o.mrp = o.p; o.p = Math.round(o.p * (100 - d) / 100); }
     }
     if (!o.pdf) o.pdf = autoPdf(o);
+    /* dispatch khaali ho to category ke hisaab se (Sheet mein bhara ho to wahi chalega) */
+    if (o.disp == null) {
+      const t = (o.c + ' ' + o.n).toUpperCase();
+      if (/\b(RO|DM|UF|ETP|STP)\s*PLAN+T\b|TREATMENT PLANT/.test(t)) o.disp = 30;
+      else if (/ASTER|EMBARK|EDOSE|E-DOSE/.test(t)) o.disp = 7;
+    }
     o.slug = slug(o.n);
     out.push(o);
   }
@@ -731,6 +737,7 @@ function isQualityProduct(p) {
   if (n.length < 6) return false;
   if (/^\[.*\]$/.test(n)) return false;              // sirf "[Volume (Litres)]" jaisa fragment
   if (p.dupName) return false;                       // naam duplicate hai — upar wali wajah dekhein
+  if (/extra price|renewal of|data hosting|sim card|for every additional tap/i.test(n + ' ' + (p.nOrig || ''))) return false; // add-on charge, product nahi - sirf price list par
   if (!(p.spec || p.model || p.p > 0 || p.make)) return false; // kam se kam ek meaningful detail chahiye
   return true;
 }
