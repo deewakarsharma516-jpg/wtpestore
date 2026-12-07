@@ -99,11 +99,15 @@ antiscalent-radix-31-packing-5kgs-10kgs-25kgs
 antiscalent-radix-95-packing-25kgs
 antiscalent-radix-95-packing-5kgs-10kgs-25kgs
 antiscalent-veolia-mdc220-packing-25kgs
+aquaguard-asf-3000-plus-sediment-filter
+aquaguard-asf-4000-sediment-filter
 aquaguard-aws-c-1400-water-softener
 aquaguard-aws-c-3000-water-softener
 aquaguard-aws-i-1200-water-softener
 aquaguard-aws-i-250-water-softener
 aquaguard-aws-i-600-water-softener
+aquaguard-select-acf-3000-activated-carbon-filter
+aquaguard-select-asf-1500-sediment-filter
 aquaguard-select-asf-3000-sediment-filter
 aquaguard-select-aws-5000-water-softener
 aquaguard-select-aws-7500-water-softener
