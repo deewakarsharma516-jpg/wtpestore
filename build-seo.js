@@ -256,7 +256,7 @@ async function load() {
       c: fixCat(clean(r[ci])) || 'General', n,
       p: parseInt(String(r[pi] || '').replace(/[^0-9]/g, '')) || 0,
       make: mi > -1 ? clean(r[mi]) : '', model: mo > -1 ? clean(r[mo]) : '',
-      spec: sp > -1 ? clean(r[sp]) : '', img: ii > -1 ? clean(r[ii]) : '', mrp: 0,
+      spec: sp > -1 ? String(r[sp] || '').replace(/\r/g, '').split('\n').map(clean).filter(Boolean).join('\n') : '', img: ii > -1 ? clean(r[ii]) : '', mrp: 0,
       pdf: pdfi > -1 ? clean(r[pdfi]) : '',
       k: n,  /* Sheet ka asli naam — cart/server isi se product pehchante hain */
       ship: shi > -1 ? numOr(r[shi]) : null,
