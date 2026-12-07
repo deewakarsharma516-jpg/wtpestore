@@ -7,6 +7,8 @@
 <title>Product Quotation — WTPESTORE Admin</title>
 <script src="/admin-guard.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#e9edf2;color:#1d2b3a}
@@ -269,11 +271,30 @@ async function exportWord(){
 function dl(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 async function pdfBlob(){
  if(!L.length){alert('Pehle product jodiye');return null}
- if(!window.html2pdf){alert('PDF tool load nahi hua — internet check karein, ya Word me PDF save karein');return null}
- var cl=$('paper').cloneNode(true);cl.style.boxShadow='none';cl.style.margin='0';cl.style.minHeight='0';await inlineImgs(cl);
+ if(!window.html2canvas||!window.jspdf){alert('PDF tool load nahi hua — internet check karein, ya Word me PDF save karein');return null}
+ var cl=$('paper').cloneNode(true);await inlineImgs(cl);
  cl.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
- cl.style.width='210mm';cl.style.maxWidth='210mm';cl.style.boxSizing='border-box';cl.style.transform='none';
- return await html2pdf().set({margin:[6,0,6,0],filename:fname('pdf'),image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['tr','.sign','.ft']}}).from(cl).outputPdf('blob')
+ /* alag iframe (794px = A4 chaudai) me banao — browser zoom / scroll / window size ka asar nahi */
+ var W=794,css=[].map.call(document.querySelectorAll('style'),function(s){return s.textContent}).join('\n');
+ var fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-2000px;top:0;width:'+W+'px;height:1200px;border:0;visibility:hidden';document.body.appendChild(fr);
+ try{
+  var d=fr.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>'+css+'\nhtml,body{margin:0;padding:0;background:#fff;width:'+W+'px}.paper{width:'+W+'px!important;max-width:none!important;min-height:0!important;margin:0!important;box-shadow:none!important}</style></head><body></body></html>');d.close();
+  var pc=d.importNode(cl,true);d.body.appendChild(pc);
+  await Promise.all([].map.call(d.images,function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r})}));
+  await new Promise(function(r){setTimeout(r,150)});
+  var H=Math.ceil(pc.getBoundingClientRect().height);fr.style.height=H+'px';
+  var S=2,cv=await html2canvas(pc,{scale:S,useCORS:true,backgroundColor:'#ffffff',width:W,height:H,windowWidth:W,windowHeight:H,scrollX:0,scrollY:0});
+  /* page todne ki jagah: kisi row / block ke beech se nahi */
+  var top=pc.getBoundingClientRect().top,brk=[];
+  pc.querySelectorAll('tr,p,h4,li,.sign,.ft,table.tot,.title,table.meta,table.lh,.band').forEach(function(e){var r=e.getBoundingClientRect();brk.push(Math.round(r.bottom-top))});
+  brk.sort(function(x,y){return x-y});
+  var PH=Math.floor(W*297/210),pages=[],y=0;
+  var M=34;while(y<H-2){var room=PH-M-(pages.length?M:0),lim=y+room,cut=lim;if(lim<H){var c=brk.filter(function(b){return b>y+room*0.5&&b<=lim});cut=c.length?c[c.length-1]:lim}else cut=H;pages.push([y,cut]);y=cut}
+  var pdf=new jspdf.jsPDF({unit:'px',format:[W,PH],orientation:'portrait',hotfixes:['px_scaling']});
+  pages.forEach(function(p,i){var h=p[1]-p[0],pcv=document.createElement('canvas');pcv.width=W*S;pcv.height=h*S;var g=pcv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,pcv.width,pcv.height);g.drawImage(cv,0,p[0]*S,W*S,h*S,0,0,W*S,h*S);
+   if(i)pdf.addPage([W,PH],'portrait');pdf.addImage(pcv.toDataURL('image/jpeg',0.92),'JPEG',0,i?M:0,W,h)});
+  return pdf.output('blob');
+ }finally{fr.remove()}
 }
 async function savePdf(){histSave('PDF');var b=await pdfBlob();if(b)dl(b,fname('pdf'))}
 async function shareOr(b,fallback){
