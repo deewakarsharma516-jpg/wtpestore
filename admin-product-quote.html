@@ -272,10 +272,8 @@ async function pdfBlob(){
  if(!window.html2pdf){alert('PDF tool load nahi hua — internet check karein, ya Word me PDF save karein');return null}
  var cl=$('paper').cloneNode(true);cl.style.boxShadow='none';cl.style.margin='0';cl.style.minHeight='0';await inlineImgs(cl);
  cl.querySelectorAll('[contenteditable]').forEach(function(e){e.removeAttribute('contenteditable')});
- var hold=document.createElement('div');hold.style.cssText='position:absolute;left:0;top:0;width:210mm;z-index:-1;background:#fff';cl.style.width='210mm';cl.style.maxWidth='210mm';cl.style.boxSizing='border-box';cl.style.transform='none';hold.appendChild(cl);document.body.appendChild(hold);
- var sx=window.scrollX,sy=window.scrollY;window.scrollTo(0,0);
- try{return await html2pdf().set({margin:[6,0,6,0],filename:fname('pdf'),image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0,x:0,y:0,windowWidth:Math.ceil(cl.getBoundingClientRect().width)+2},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['tr','.sign','.ft']}}).from(cl).outputPdf('blob')}
- finally{hold.remove();window.scrollTo(sx,sy)}
+ cl.style.width='210mm';cl.style.maxWidth='210mm';cl.style.boxSizing='border-box';cl.style.transform='none';
+ return await html2pdf().set({margin:[6,0,6,0],filename:fname('pdf'),image:{type:'jpeg',quality:.95},html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['tr','.sign','.ft']}}).from(cl).outputPdf('blob')
 }
 async function savePdf(){histSave('PDF');var b=await pdfBlob();if(b)dl(b,fname('pdf'))}
 async function shareOr(b,fallback){
