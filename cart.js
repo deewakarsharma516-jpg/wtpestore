@@ -22,11 +22,11 @@
     return { name: ld.name || (h1 && h1.textContent.trim()) || document.title, model: ld.model || '', brand: (ld.brand && ld.brand.name) || '',
       img: (function(u){ try{ if(!u) return ''; var x = new URL(u, location.href); return x.hostname === location.hostname ? x.pathname : x.href; }catch(e){ return u || ''; } })(ld.image && (Array.isArray(ld.image) ? ld.image[0] : ld.image)), url: location.href.split('?')[0], rate: rate, qty: 1, unit: 'Nos', spec: rows.join('\n') };
   }
-  function add(open){
+  function add(open, pi){
     var L = []; try{ L = JSON.parse(localStorage.getItem('wtpe_pq') || '[]') || []; }catch(e){}
     var p = grab(); if(!L.some(function(x){ return x.url === p.url; })) L.push(p);
     try{ localStorage.setItem('wtpe_pq', JSON.stringify(L)); }catch(e){}
-    if(open){ var w = window.open('/admin-product-quote.html', 'wtpe_pq'); try{ if(w) w.focus(); }catch(e){} }
+    if(open){ var w = window.open('/admin-product-quote.html' + (pi ? '?pi=1' : ''), 'wtpe_pq'); try{ if(w) w.focus(); }catch(e){} }
     else alert('✅ Quotation me jud gaya (' + L.length + ' product). Aur products jodiye, phir "📄 Quotation" dabaiye.');
   }
   function init(){
@@ -35,8 +35,9 @@
     var w = document.createElement('div'); w.id = 'wtpePQ'; w.style.cssText = 'margin:10px 0;display:flex;gap:8px;flex-wrap:wrap';
     w.innerHTML = '<button type="button" style="background:#f39c12;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 14px Arial;cursor:pointer">📄 Quotation</button>' +
       '<button type="button" style="background:#fff;color:#1f3a68;border:1px solid #1f3a68;border-radius:8px;padding:10px 16px;font:700 14px Arial;cursor:pointer">➕ Quotation me jodo</button>' +
+      '<button type="button" style="background:#2e7d32;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 14px Arial;cursor:pointer">🧾 Proforma Invoice</button>' +
       '<span style="font:12px Arial;color:#888;align-self:center">(sirf admin ko dikhta hai)</span>';
-    var b = w.querySelectorAll('button'); b[0].onclick = function(){ add(true); }; b[1].onclick = function(){ add(false); };
+    var b = w.querySelectorAll('button'); b[0].onclick = function(){ add(true); }; b[1].onclick = function(){ add(false); }; b[2].onclick = function(){ add(true, true); };
     cta.parentNode.insertBefore(w, cta.nextSibling);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
