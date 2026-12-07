@@ -190,7 +190,7 @@ function render(){try{$('bank').value=bankTxt()}catch(e){}
   '<td>'+(p.img&&!p.noimg?'<img class="pimg" src="'+esc(p.img)+'" width="70" height="70" referrerpolicy="no-referrer">':'')+'</td>'+
   '<td><b>'+esc(p.name)+'</b>'+(p.model?'<br>Model: '+esc(p.model):'')+(p.brand?' &nbsp;|&nbsp; Make: '+esc(p.brand):'')+
   (sp.length?'<table class="sp" border="1" cellspacing="0" cellpadding="3" width="100%">'+sp.map(function(s){var j=s.indexOf(':');return j>0?'<tr><td class="sk">'+esc(s.slice(0,j).trim())+'</td><td>'+esc(s.slice(j+1).trim())+'</td></tr>':'<tr><td colspan="2">'+esc(s)+'</td></tr>'}).join('')+'</table>':'')+'</td>'+
-  '<td class="c"><span data-i="'+i+'" data-f="qty" title="Qty badlo">'+esc(p.qty||1)+'</span> '+esc(p.unit||'Nos')+'</td><td class="r"><span data-i="'+i+'" data-f="rate" title="Rate badlo">'+inr(p.rate)+'</span>'+(n(p.disc)>0?'<br><small style="color:#b12704">Less '+n(p.disc)+'%</small>':'')+'</td><td class="r">'+inr(lineAmt(p))+'</td></tr>'}).join('');
+  '<td class="c" data-i="'+i+'" data-f="qty" title="Qty badlo">'+esc(p.qty||1)+' '+esc(p.unit||'Nos')+'</td><td class="r" data-i="'+i+'" data-f="rate" title="Rate badlo">'+inr(p.rate)+(n(p.disc)>0?'<br><small style="color:#b12704">Less '+n(p.disc)+'%</small>':'')+'</td><td class="r" data-amt="'+i+'">'+inr(lineAmt(p))+'</td></tr>'}).join('');
  var tl=[['Sub Total',c.sub]];if(c.d)tl.push([v('discType')==='amt'?'Less Discount':'Less Discount ('+n(v('disc'))+'%)',-c.d]);
  tl.push(['Freight',c.frt]);if(c.pk)tl.push(['Packing',c.pk]);tl.push(['GST @ '+n(v('gst'))+'%'+(c.frt&&!c.fg?' (excl. freight)':''),c.tax]);
  try{$('liveTot').innerHTML=tl.map(function(r){return '<div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><span>'+(r[0]==='Freight'&&!c.frt?'Extra':inr(r[1]))+'</span></div>'}).join('')+'<div style="display:flex;justify-content:space-between;border-top:1px solid #9fb3c8;margin-top:4px;padding-top:4px;font-size:16px;font-weight:800;color:#0B2A4A"><span>Grand Total</span><span>'+inr(c.tot)+'</span></div>'}catch(e){}
@@ -358,9 +358,14 @@ function newQuote(){if(L.length&&!confirm('Nayi quotation shuru karein? (Abhi wa
  $('qno').value=nextNo();$('qdt').value=new Date().toISOString().slice(0,10);['mSub','mMail','mWA'].forEach(function(k){$(k).dataset.ed=''});$('saved').textContent='';itemsUI();render();pqNextSync()}
 
 /* quotation (right side) par Qty / Rate badlo -> Amount, GST, Total apne aap */
-function docSync(){var ch=0;document.querySelectorAll('#doc [data-f]').forEach(function(el){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f'),x=parseFloat(String(el.textContent).replace(/,/g,'').replace(/[^\d.]/g,''));if(!L[i]||!isFinite(x))return;if(f==='qty'&&x<=0)x=1;if(n(L[i][f]||(f==='qty'?1:0))!==x){L[i][f]=x;ch=1}});if(ch){save();itemsUI();render()}}
-document.addEventListener('focusout',function(e){if(e.target&&e.target.closest&&e.target.closest('#doc'))setTimeout(docSync,0)},true);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#doc tbody')){var s=window.getSelection(),nd=s&&s.anchorNode,el=nd&&(nd.nodeType===1?nd:nd.parentElement);if(el&&el.closest('[data-f]')){e.preventDefault();docSync()}}},true);
+function cellNum(el){var t=String(el.textContent);if(el.getAttribute('data-f')==='rate')t=t.split(/Less/i)[0];var m=t.replace(/,/g,'').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN}
+function docLive(){document.querySelectorAll('#doc [data-f]').forEach(function(el){var i=+el.getAttribute('data-i'),f=el.getAttribute('data-f'),x=cellNum(el);if(!L[i]||!isFinite(x))return;if(f==='qty'&&x<=0)return;L[i][f]=x});save();
+ L.forEach(function(p,i){var a=document.querySelector('#doc [data-amt="'+i+'"]');if(a)a.textContent=inr(lineAmt(p));try{$('amt'+i).value=inr(lineAmt(p))}catch(e){}});
+ var c=calc(),r=document.querySelectorAll('#doc table.tot tr');try{var g=r[r.length-1].lastElementChild;g.textContent=inr(c.tot)}catch(e){}}
+function docSync(){docLive();itemsUI();render()}
+document.addEventListener('input',function(e){if(e.target&&e.target.closest&&e.target.closest('#doc tbody'))docLive()},true);
+document.addEventListener('focusout',function(e){if(e.target&&e.target.closest&&e.target.closest('#doc tbody'))setTimeout(docSync,0)},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#doc tbody')){var s=window.getSelection(),nd=s&&s.anchorNode,el=nd&&(nd.nodeType===1?nd:nd.parentElement);if(el&&el.closest('[data-f]')){e.preventDefault();e.target.blur&&e.target.blur();docSync()}}},true);
 /* ek hi quotation window: nayi khulte hi purani band */
 try{var BC=new BroadcastChannel('wtpe_pq_win'),ME=Date.now()+Math.random();BC.onmessage=function(e){if(e.data&&e.data.t==='new'&&e.data.id!==ME){try{window.close()}catch(x){}}};BC.postMessage({t:'new',id:ME})}catch(e){}
 /* purane items jinki photo ka link toota hai (bahar ki site ka sirf path bacha) — product page se sahi link lao */
