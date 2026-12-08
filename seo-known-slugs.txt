@@ -714,6 +714,7 @@ uf-plant-30-kld
 uf-plant-40-kld
 uf-plant-50-kld
 ufmatic-controller
+ukl-4-inch-end-cap-end-port-300-psi
 ukl-8-inch-end-cap-end-port-300-psi
 ukl-8-inch-end-cap-end-port-450-psi
 ukl-8-inch-end-cap-side-port-300-psi
