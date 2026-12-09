@@ -703,6 +703,13 @@ stp-plant-40-kld
 stp-plant-50-kld
 tds-meter-ti-350-with-sensor-and-tee-fitting-15nb-3mtr-cable-range-2-999
 telemetry-modem
+thermax-tulsion-a-23-anion-exchange-resin-type-i
+thermax-tulsion-a-27-anion-exchange-resin-type-i
+thermax-tulsion-a-32-anion-exchange-resin-type-ii
+thermax-tulsion-a-36-anion-exchange-resin-type-ii
+thermax-tulsion-mb-106-supercharge-mixed-bed-resin
+thermax-tulsion-t-40-cation-exchange-resin-softening
+thermax-tulsion-t-42-cation-exchange-resin-softening-dm
 tiens-fruit-and-vegetable-purifier-tq-d41
 tiens-fruit-and-vegetable-purifier-tq-d41-hydroxyl-ion-pesticide-remover
 tube-deck-settler-media
