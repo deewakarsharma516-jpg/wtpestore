@@ -309,7 +309,15 @@ function shortTitle(name, maxLen) {
   if (n.length <= maxLen) return n;
   const cut = n.slice(0, maxLen);
   const sp = cut.lastIndexOf(' ');
-  return (sp > 20 ? cut.slice(0, sp) : cut).trim();
+  let t = (sp > 20 ? cut.slice(0, sp) : cut).trim();
+  /* adhoora bracket ya beech ka shabd na chhode (jaise "(Flow Range ... I/O") */
+  const ob = t.lastIndexOf('('), cb = t.lastIndexOf(')');
+  if (ob > cb) {
+    const inner = t.slice(ob + 1).replace(/,.*$/, '').trim();
+    t = (ob > 15 && inner.length < 6 ? t.slice(0, ob).trim() : t.slice(0, ob).trim() + (inner ? ', ' + inner : '')).trim();
+  }
+  t = t.replace(/,\s*\S{1,2}$/, '').replace(/[\s,;:\-–\/&]+$/, '').replace(/\b(with|and|for|of|to|I\/O|in|at)$/i, '').replace(/[\s,;:\-–\/&]+$/, '').trim();
+  return t || n.slice(0, maxLen);
 }
 
 
@@ -1495,7 +1503,7 @@ function productPage(p, related, blurb) {
 <button class="sh cp" onclick="ppCopy(this)" data-u="${esc(pageUrl)}">Copy link</button></div>`;
 
   const pdfLink = p.pdf && /^https?:\/\//i.test(p.pdf)
-    ? `<p><a class="pp-pdf" href="${esc(p.pdf)}" target="_blank" rel="noopener">Download catalogue (PDF)</a></p>` : '';
+    ? `<p><a class="pp-pdf" href="${esc(p.pdf)}" target="_blank" rel="noopener">${/\.pdf(\?|$)/i.test(p.pdf) ? 'Download catalogue (PDF)' : 'View catalogue'}</a></p>` : '';
 
   /* --- category-specific content: applications, compatibility, selection, guides --- */
   const G = guideFor(p.c);
@@ -1552,7 +1560,6 @@ ${relBlock}
       "offers": {
         "@type": "Offer", "price": inclGst(p), "priceCurrency": "INR",
         "availability": "https://schema.org/InStock",
-        "priceValidUntil": PRICE_VALID_UNTIL,
         "url": pageUrl,
         "seller": { "@type": "Organization", "name": "Aqua Filtration System" },
         "itemCondition": "https://schema.org/NewCondition",
@@ -1800,6 +1807,8 @@ function buildProductPages(qualityList) {
   const byCat = {};
   qualityList.forEach(p => { (byCat[p.c] = byCat[p.c] || []).push(p); });
 
+  /* sab product pages pehle register — taaki "Related" cards seedhe product page par link karein */
+  qualityList.forEach(p => STATIC_SLUGS.add(p.slug));
   let n = 0;
   for (const p of qualityList) {
     const blurb = catBlurb(p.c);
@@ -1809,6 +1818,11 @@ function buildProductPages(qualityList) {
     STATIC_SLUGS.add(p.slug);
     n++;
   }
+  try {
+    const map = {};
+    qualityList.forEach(p => { map[slug(p.n)] = '/products/' + p.slug + '.html'; });
+    fs.writeFileSync(path.join(PRODUCTS_DIR, 'map.json'), JSON.stringify(map));
+  } catch (e) { console.log('map.json failed: ' + e.message); }
   return n;
 }
 
@@ -2109,6 +2123,8 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   const BLOG_FILES = new Set(BLOG_PAGES.filter(u => u.startsWith('/blog/')).map(u => u.split('/').pop()));
   const staticUrls = (sm.match(/<loc>[^<]*<\/loc>/g) || []).map(x => x.replace(/<\/?loc>/g, ''))
     .filter(u => !/\?p=/.test(u) && !/\/products\//.test(u))
+    /* robots.txt me blocked pages sitemap me nahi */
+    .filter(u => !/\/(payment|quotation|proforma-invoice|admin[\w-]*)\.html$/.test(u))
     /* drop /slug.html when the real page is /blog/slug.html  */
     .filter(u => {
       const path = u.replace(SITE, '');

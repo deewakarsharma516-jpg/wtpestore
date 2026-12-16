@@ -93,3 +93,10 @@
     return r;
   };
 })();
+
+/* ===== Product cards: naam ko seedha product page ka link banao (Google/AI ke liye crawlable) ===== */
+(function(){
+  var MAP=null;
+  function fix(root){ if(!MAP) return; [].forEach.call((root||document).querySelectorAll('a[data-ps]'), function(a){ var u=MAP[a.getAttribute('data-ps')]; if(u){ a.href=u; a.removeAttribute('onclick'); a.onclick=function(e){ e.stopPropagation(); }; } a.removeAttribute('data-ps'); }); }
+  try{ fetch('/products/map.json').then(function(r){ return r.ok ? r.json() : {}; }).then(function(m){ MAP=m||{}; fix(); new MutationObserver(function(){ fix(); }).observe(document.body,{childList:true,subtree:true}); }).catch(function(){}); }catch(e){}
+})();

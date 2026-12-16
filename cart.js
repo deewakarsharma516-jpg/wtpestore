@@ -52,7 +52,10 @@
   function region(){
     var r = ''; try{ r = localStorage.getItem(RK) || ''; }catch(e){}
     if(r === 'in' || r === 'intl') return r;
+    /* Search engine / AI crawlers ko hamesha India (₹ INR) view — page price aur schema ek jaise rahein */
+    try{ if(/bot|crawl|spider|slurp|lighthouse|headless|google|bing|chatgpt|oai-search|perplexity|inspectiontool/i.test(navigator.userAgent || '')) return 'in'; }catch(e){}
     var tz = ''; try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
+    if(/^(UTC|Etc\/|GMT)/i.test(tz)) return 'in';
     return (!tz || /^Asia\/(Kolkata|Calcutta)$/.test(tz)) ? 'in' : 'intl';
   }
   var MODE = region();
