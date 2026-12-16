@@ -1822,7 +1822,10 @@ function buildProductPages(qualityList) {
     const map = {};
     const bad = new Set();
     qualityList.forEach(p => { const u = '/products/' + p.slug + '.html';
-      [slug(p.n), p.nOrig ? slug(p.nOrig) : null].forEach(k => { if (!k) return; if (map[k] && map[k] !== u) bad.add(k); else map[k] = u; }); });
+      const ks = [slug(p.n), p.slugOrig, p.nOrig ? slug(p.nOrig) : null].filter(Boolean);
+      const b = p.make ? slug(p.make) + '-' : '';
+      if (b) ks.slice().forEach(k => { if (k.indexOf(b) === 0) ks.push(k.slice(b.length)); });
+      ks.forEach(k => { if (!k) return; if (map[k] && map[k] !== u) bad.add(k); else map[k] = u; }); });
     bad.forEach(k => delete map[k]);   /* ek naam ke kai product — galat page par na bheje */
     fs.writeFileSync(path.join(PRODUCTS_DIR, 'map.json'), JSON.stringify(map));
   } catch (e) { console.log('map.json failed: ' + e.message); }
