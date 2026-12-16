@@ -1747,6 +1747,33 @@ async function mirrorImages(list) {
   console.log(`image mirror: ${neu} naye copy, ${kept} pehle se, ${fail} nahi mili (purana link rakha)`);
 }
 
+
+/* ---------------------------------------------------------------
+   ChatGPT (OpenAI) product feed - products/chatgpt-feed.jsonl
+   Wahi products jo Google feed mein hain (price + photo + courier/freight).
+   Brand na ho to item nahi bhejte (OpenAI mein brand zaroori hai).
+--------------------------------------------------------------- */
+function writeOpenAIFeed(list) {
+  const lines = [], seen = new Set();
+  const money = n => (Math.round(n * 100) / 100).toFixed(2) + ' INR';
+  const one = (p, link, id) => {
+    if (!(p.p > 0) || (p.ship == null && p.freight == null) || !/^https?:\/\//.test(p.img || '') || !p.make) return;
+    if (seen.has(id)) return; seen.add(id);
+    const model = p.model || extractModel(p.n);
+    const desc = (p.spec ? p.spec + '. ' : '') + p.n + ' by ' + p.make + '. Price includes GST; courier/freight extra as shown on the product page. Genuine product with GST invoice, dispatched pan-India from Faridabad.';
+    const r = { item_id: String(id).slice(0, 100), title: p.n.slice(0, 150), description: desc.slice(0, 5000), url: link,
+      brand: p.make, seller_name: 'WTPESTORE (Aqua Filtration System)', image_url: p.feedImg || p.img,
+      price: money(inclGst(p)), availability: 'in_stock', condition: 'new', target_countries: ['IN'], store_country: 'IN',
+      product_category: titleCaseCat(p.c) };
+    if (model) r.mpn = model;
+    lines.push(JSON.stringify(r));
+  };
+  for (const p of list) { if (fs.existsSync(path.join('products', p.slug + '.html'))) one(p, SITE + '/products/' + p.slug + '.html', p.slug); }
+  for (const c of CHEM_FEED) one(c.p, c.link, 'zs-' + String(c.p.slug || slug(c.p.n)));
+  fs.writeFileSync(path.join('products', 'chatgpt-feed.jsonl'), lines.join('\n') + '\n');
+  console.log('ChatGPT feed:', lines.length, 'products (products/chatgpt-feed.jsonl)');
+}
+
 function writeMerchantFeed(list) {
   const x = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   const money = n => (Math.round(n * 100) / 100).toFixed(2) + ' INR';
@@ -2081,6 +2108,7 @@ function writeChemPrices(rows) {
   const madeCount = buildProductPages(QP);
   await prepFeedImages(QP);
   writeMerchantFeed(QP);
+  try { writeOpenAIFeed(QP); } catch (e) { console.log('ChatGPT feed skip: ' + e.message); }
   console.log('Product pages built:', madeCount, '(skipped as thin/junk:', skipped, ')');
   writeOldSharedSlugPages(P);
   writeRetiredSlugPages();
