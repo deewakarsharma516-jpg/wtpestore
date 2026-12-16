@@ -1,7 +1,7 @@
-Last build: 2026-12-16T05:55:59.063Z
+Last build: 2026-12-16T07:54:03.500Z
 Products: 652
 Categories: 54
 Product pages built: 632
 Skipped (thin/junk/duplicate-name): 20
 Duplicate names to fix in Sheet: 2
-Sitemap URLs: 862
+Sitemap URLs: 861
