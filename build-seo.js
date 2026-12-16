@@ -870,7 +870,8 @@ const CAT_NOUN = [
   [/bag filter|filters bag|filter bag/, 'bag filter'],
   [/cartridge|gopani|clarywound|ro protect/, 'cartridge filter'],
   [/soft[ei]n/, 'water softener'],
-  [/chemical|antiscalant|resin|carbon/, 'treatment chemical'],
+  [/resin/, 'ion exchange resin'],
+  [/chemical|antiscalant|carbon/, 'treatment chemical'],
   [/industrial ro plant|ro plant\b/, 'RO plant'],
   [/dm plant/, 'DM plant'],
   [/uf plant/, 'UF plant'],
@@ -1087,7 +1088,13 @@ const CATEGORY_GUIDE = [
     select: 'Size on flow and inlet turbidity. Above about 5 NTU a media filter is needed before cartridges, otherwise cartridge cost becomes very high.',
     guides: [['turbidity-meter-ntu-kitna-hona-chahiye', 'Turbidity and NTU levels'], ['ro-plant-pretreatment-design', 'Pre-treatment design']]
   }],
-  [/chemical|antiscalant|resin|carbon/, {
+  [/resin/, {
+    apps: ['Water softeners (cation resin, sodium form)', 'DM plants (cation and anion beds)', 'Mixed-bed polishing after RO or DM', 'Replacement of exhausted resin in existing vessels'],
+    compat: 'Loaded into an FRP or MS vessel with a distribution system and an automatic or manual valve. Needs salt (softener) or acid/caustic (DM) for regeneration.',
+    select: 'Choose the resin type from the job (softening, DM cation, DM anion, mixed bed) and the quantity from vessel size and treated water per cycle. Send us your water analysis and vessel size.',
+    guides: [['softener-sizing-hardness-resin', 'Softener sizing'], ['softener-regeneration-process', 'Regeneration explained']]
+  }],
+  [/chemical|antiscalant|carbon/, {
     apps: ['RO membrane scale and fouling control', 'Boiler scale and corrosion protection', 'Cooling tower biocide and inhibitor programmes', 'CIP cleaning of membranes'],
     compat: 'Dosed with a metering pump into the feed line. Keep each chemical in its own tank with its own pump.',
     select: 'Dose on feed flow, not plant output. Match the product to your water analysis; send us the analysis and we will confirm the dosage.',
@@ -1469,7 +1476,7 @@ function productPage(p, related, blurb) {
   const catSlug = slug(p.c);
   const off = p.mrp && p.mrp > p.p ? Math.round((p.mrp - p.p) * 100 / p.mrp) : 0;
   const priceBlock = p.p > 0
-    ? `<div class="pp-price">${off ? `<span class="old">${rupee(inclGst(p, p.mrp))}</span>` : ''}${rupee(inclGst(p))}<small> incl. GST</small>${off ? `<span class="off">${off}% OFF</span>` : ''}</div><div style="font-size:13px;color:#565959;margin-top:-4px">${rupee(p.p)} + ${gstOf(p)}% GST${p.ship != null ? ` · Courier ${rupee(p.ship)} + GST` : ''}</div>`
+    ? `<div class="pp-price">${off ? `<span class="old">${rupee(inclGst(p, p.mrp))}</span>` : ''}${rupee(inclGst(p))}<small>${priceUnit(p) ? ' per ' + priceUnit(p) : ''} incl. GST</small>${off ? `<span class="off">${off}% OFF</span>` : ''}</div><div style="font-size:13px;color:#565959;margin-top:-4px">${rupee(p.p)}${priceUnit(p) ? ' per ' + priceUnit(p) : ''} + ${gstOf(p)}% GST${p.ship != null ? ` · Courier ${rupee(p.ship)} + GST` : ''}</div>`
     : `<div class="pp-price" style="color:#565959;font-size:16px">Price on request — ask on WhatsApp</div>`;
   const wa = `https://wa.me/919899193589?text=${encodeURIComponent('Hi WTPESTORE, I want a quotation for: ' + p.n + (p.model ? ' (Model ' + p.model + ')' : '') + '. Please share best price.')}`;
   const imgBlock = p.img
@@ -1521,7 +1528,7 @@ function productPage(p, related, blurb) {
     ? `<h2>Related ${esc(blurb.label)}</h2><div class="pgrid">${related.map(card).join('')}</div>` : '';
 
   const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html#${catSlug}">${esc(titleCaseCat(p.c))}</a> › ${esc(p.n)}</nav>
-<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(inclGst(p)) + '<small> incl. GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
+<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(inclGst(p)) + '<small>' + (priceUnit(p) ? ' per ' + priceUnit(p) : '') + ' incl. GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
 <div class="pp-top">
   ${imgBlock}
   <div class="pp-info">
@@ -1559,6 +1566,8 @@ ${relBlock}
     ...(p.p > 0 && p.img ? {
       "offers": {
         "@type": "Offer", "price": inclGst(p), "priceCurrency": "INR",
+        ...(priceUnit(p) ? { "priceSpecification": { "@type": "UnitPriceSpecification", "price": inclGst(p), "priceCurrency": "INR",
+          "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": ({ kg: 'KGM', litre: 'LTR', metre: 'MTR' })[priceUnit(p)], "unitText": priceUnit(p) } } } : {}),
         "availability": "https://schema.org/InStock",
         "url": pageUrl,
         "seller": { "@type": "Organization", "name": "Aqua Filtration System" },
@@ -1753,6 +1762,16 @@ async function mirrorImages(list) {
    Wahi products jo Google feed mein hain (price + photo + courier/freight).
    Brand na ho to item nahi bhejte (OpenAI mein brand zaroori hai).
 --------------------------------------------------------------- */
+
+/* Price kis unit ka hai (Sheet ke naam/spec se): kg, litre, metre ... warna '' (per piece) */
+function priceUnit(p) {
+  const t = String(p.n || '') + ' ' + String(p.spec || '');
+  const m = t.match(/price\s*(?:per|\/)\s*(kg|kgs|ltr|litre|liter|metre|meter|mtr|rmt)\b/i) || t.match(/\bunit\s*:\s*(?:price\s*)?per\s*(kg|ltr|litre|liter|metre|meter|mtr)\b/i);
+  if (!m) return '';
+  const u = m[1].toLowerCase();
+  return /^k/.test(u) ? 'kg' : /^(l)/.test(u) ? 'litre' : 'metre';
+}
+
 function writeOpenAIFeed(list) {
   const lines = [], seen = new Set();
   const money = n => (Math.round(n * 100) / 100).toFixed(2) + ' INR';
@@ -1760,10 +1779,10 @@ function writeOpenAIFeed(list) {
     if (!(p.p > 0) || (p.ship == null && p.freight == null) || !/^https?:\/\//.test(p.img || '') || !p.make) return;
     if (seen.has(id)) return; seen.add(id);
     const model = p.model || extractModel(p.n);
-    const desc = (p.spec ? p.spec + '. ' : '') + p.n + ' by ' + p.make + '. Price includes GST; courier/freight extra as shown on the product page. Genuine product with GST invoice, dispatched pan-India from Faridabad.';
+    const desc = (p.spec ? p.spec + '. ' : '') + p.n + ' by ' + p.make + '. ' + (priceUnit(p) ? 'Price is per ' + priceUnit(p) + ' and includes GST;' : 'Price includes GST;') + ' Courier/freight extra as shown on the product page. Genuine product with GST invoice, dispatched pan-India from Faridabad.';
     const r = { item_id: String(id).slice(0, 100), title: p.n.slice(0, 150), description: desc.slice(0, 5000), url: link,
       brand: p.make, seller_name: 'WTPESTORE (Aqua Filtration System)', image_url: p.feedImg || p.img,
-      price: money(inclGst(p)), availability: 'in_stock', condition: 'new', target_countries: ['IN'], store_country: 'IN',
+      price: money(inclGst(p)), availability: 'in_stock', ...(priceUnit(p) ? { unit_pricing_measure: '1 ' + priceUnit(p) } : {}), condition: 'new', target_countries: ['IN'], store_country: 'IN',
       product_category: titleCaseCat(p.c) };
     if (model) r.mpn = model;
     lines.push(JSON.stringify(r));
@@ -1772,6 +1791,8 @@ function writeOpenAIFeed(list) {
   for (const c of CHEM_FEED) one(c.p, c.link, 'zs-' + String(c.p.slug || slug(c.p.n)));
   fs.writeFileSync(path.join('products', 'chatgpt-feed.jsonl'), lines.join('\n') + '\n');
   console.log('ChatGPT feed:', lines.length, 'products (products/chatgpt-feed.jsonl)');
+  console.log('NO-BRAND (priced, not in ChatGPT feed): ' + list.filter(p => p.p > 0 && !p.make).map(p => p.n).join(' | '));
+  console.log('PER-UNIT priced: ' + list.filter(p => priceUnit(p)).map(p => p.n + ' [' + priceUnit(p) + ']').join(' | '));
 }
 
 function writeMerchantFeed(list) {
@@ -1804,7 +1825,7 @@ function writeMerchantFeed(list) {
 <g:image_link>${x(p.feedImg || p.img)}</g:image_link>
 <g:availability>in_stock</g:availability>
 <g:condition>new</g:condition>
-<g:price>${money(inclGst(p))}</g:price>
+<g:price>${money(inclGst(p))}</g:price>${priceUnit(p) ? `<g:unit_pricing_measure>1 ${({ kg: 'kg', litre: 'l', metre: 'm' })[priceUnit(p)]}</g:unit_pricing_measure><g:unit_pricing_base_measure>1 ${({ kg: 'kg', litre: 'l', metre: 'm' })[priceUnit(p)]}</g:unit_pricing_base_measure>` : ''}
 ${p.make ? `<g:brand>${x(p.make)}</g:brand>\n` : ''}${model ? `<g:mpn>${x(model)}</g:mpn>\n` : ''}<g:identifier_exists>${p.make && model ? 'yes' : 'no'}</g:identifier_exists>
 <g:product_type>${x(titleCaseCat(p.c))}</g:product_type>
 <g:shipping><g:country>IN</g:country><g:service>Courier</g:service><g:price>${money(inclGst(p, p.ship != null ? p.ship : p.freight))}</g:price><g:min_transit_time>2</g:min_transit_time><g:max_transit_time>7</g:max_transit_time></g:shipping>
