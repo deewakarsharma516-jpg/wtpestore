@@ -1820,7 +1820,10 @@ function buildProductPages(qualityList) {
   }
   try {
     const map = {};
-    qualityList.forEach(p => { map[slug(p.n)] = '/products/' + p.slug + '.html'; });
+    const bad = new Set();
+    qualityList.forEach(p => { const u = '/products/' + p.slug + '.html';
+      [slug(p.n), p.nOrig ? slug(p.nOrig) : null].forEach(k => { if (!k) return; if (map[k] && map[k] !== u) bad.add(k); else map[k] = u; }); });
+    bad.forEach(k => delete map[k]);   /* ek naam ke kai product — galat page par na bheje */
     fs.writeFileSync(path.join(PRODUCTS_DIR, 'map.json'), JSON.stringify(map));
   } catch (e) { console.log('map.json failed: ' + e.message); }
   return n;
