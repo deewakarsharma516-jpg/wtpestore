@@ -347,10 +347,10 @@ function productTitle(p) {
 
 /* ---- Price List 2026 pages — Sheet se apne aap banti hain (har 2 ghante) ---- */
 const PRICE_LISTS = [
-  { file: 'ro-plant-price-list.html', h: 'Industrial RO Plant Price List', short: 'RO plant',
+  { file: 'ro-plant-price-list.html', h: 'Industrial RO Plant Price List', short: 'RO plant', perItemFaq: true,
     test: p => /RO PLANT/i.test(p.c) && !/ACCESSOR/i.test(p.c),
     intro: 'Latest prices of industrial and commercial RO (reverse osmosis) plants from 100 LPH upwards, supplied, installed and commissioned by Aqua Filtration System, Faridabad.' },
-  { file: 'water-softener-price-list.html', h: 'Water Softener Price List', short: 'water softener',
+  { file: 'water-softener-price-list.html', h: 'Water Softener Price List', short: 'water softener', perItemFaq: true,
     test: p => /SOFTENER/i.test(p.c),
     intro: 'Latest prices of domestic, commercial and industrial water softeners — ZeroScale and Eureka Forbes (authorised distributor) — with GST invoice.' },
   { file: 'flow-meter-price-list.html', h: 'Flow Meter & Rotameter Price List', short: 'flow meter',
@@ -361,7 +361,19 @@ const PRICE_LISTS = [
     intro: 'Latest prices of PP spun, string wound and pleated cartridge filters, bag filters and filter housings (slim, jumbo, SS304).' },
   { file: 'dosing-pump-price-list.html', h: 'Dosing Pump Price List', short: 'dosing pump',
     test: p => /METERING PUMP|DOSING PUMP/i.test(p.c) || (/dosing pump|metering pump/i.test(p.n) && !/tank|vessel/i.test(p.n)),
-    intro: 'Latest prices of electronic and motorised dosing / metering pumps (eDose and others) for antiscalant, chlorine and pH dosing.' }
+    intro: 'Latest prices of electronic and motorised dosing / metering pumps (eDose and others) for antiscalant, chlorine and pH dosing.' },
+  { file: 'stp-plant-price-list.html', h: 'STP Plant Price List', short: 'STP plant', perItemFaq: true,
+    test: p => /STP PLANT/i.test(p.c),
+    intro: 'Latest prices of packaged sewage treatment plants (STP, MBBR / SBR) from 10 KLD upwards, designed, supplied and commissioned by Aqua Filtration System, Faridabad. Civil work, if needed, is quoted separately.' },
+  { file: 'ro-antiscalant-chemicals-price-list.html', h: 'RO Antiscalant, Chemicals & Resin Price List', short: 'RO antiscalant or chemical', perItemFaq: true,
+    test: p => /CHEMICAL|ANTISCAL|RESIN/i.test(p.c) || /antiscal|ion exchange resin/i.test(p.n),
+    intro: 'Latest prices of RO antiscalants, membrane cleaning chemicals, dechlorination chemicals and ion exchange resins (ZeroScale, Thermax Tulsion and others). Pack size and price unit are shown in each product name.' },
+  { file: 'multiport-valve-price-list.html', h: 'Multiport Valve (MPV) Price List', short: 'multiport valve',
+    test: p => /MULTIPORT|MPV/i.test(p.c) || /multiport valve|\bmpv\b/i.test(p.n),
+    intro: 'Latest prices of manual and automatic multiport valves (Initiative, QFLO and others) for sand / multigrade filters, carbon filters and softeners, from 20NB to 65NB, top and side mounted.' },
+  { file: 'ro-spare-parts-price-list.html', h: 'RO Plant Spare Parts Price List', short: 'RO spare part',
+    test: p => /HOUSING|COUPLING|MULTIPORT|MPV|FRP VESSEL|PENTAIR|DISTRIBUTION|PRESSURE|SOLENOID|ROTAMETER|RO PLANT ACCESSOR|CARTRIDGE|GOPANI|METERING PUMP|DOSING PUMP/i.test(p.c),
+    intro: 'Buy RO plant spare parts online: membrane housings and end caps, FRP vessels, multiport valves, distribution systems, cartridge filters and housings, rotameters, dosing pumps, pressure switches and solenoid valves. Genuine brands, GST invoice and pan-India dispatch from Faridabad.' }
 ];
 function buildPriceLists(P) {
   const yr = new Date().getFullYear();
@@ -372,7 +384,7 @@ function buildPriceLists(P) {
     const row = p => {
       const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
       const mk = [p.make, p.model].filter(Boolean).join(' / ');
-      return `<tr><td>${nm}</td><td>${esc(mk || '—')}</td><td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${p.gst === 0 ? '' : ' + GST'}</td></tr>`;
+      return `<tr><td>${nm}</td><td>${esc(mk || '—')}</td><td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td></tr>`;
     };
     const title = `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
     const desc = `${L.h} ${yr}: ${items.length} models from ${rupee(lo)} to ${rupee(hi)} + GST. Updated ${upd}. Aqua Filtration System, Faridabad. Call / WhatsApp +91 99106 46957.`;
@@ -382,6 +394,12 @@ function buildPriceLists(P) {
       [`Where can I buy a ${L.short} in Faridabad / Delhi NCR?`, `Aqua Filtration System (WTPESTORE), B-198, Royal Plaza, Near Domino's, Green Field, Sector 43, Faridabad, Haryana 121003. Phone +91 99106 46950, +91 99106 46957, WhatsApp +91 98991 93589. We deliver across India.`],
       [`Do you supply outside India?`, `Yes. Export enquiries are welcome — see our export page or WhatsApp us for a quotation in USD.`]
     ];
+    /* Har model ka seedha sawaal-jawab ("1000 LPH RO plant ka price?") — AI aur Google ke liye */
+    if (L.perItemFaq) items.slice(0, 14).forEach(p => {
+      const u = priceUnit(p);
+      faq.splice(faq.length - 2, 0, [`What is the price of ${p.n}?`,
+        `${p.n}${p.make ? ' (' + p.make + ')' : ''} costs ${rupee(p.p)}${u ? ' per ' + u : ''} + ${p.gst == null ? 18 : p.gst}% GST (${rupee(inclGst(p))}${u ? ' per ' + u : ''} including GST) at WTPESTORE, Aqua Filtration System, Faridabad. Freight extra. Price updated ${upd}.`]);
+    });
     const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html">All Products</a> › ${esc(L.h)} ${yr}</nav>
 <h1>${esc(L.h)} ${yr}</h1>
 <p class="lede">${esc(L.intro)} <b>${items.length} models</b>, from <b>${rupee(lo)}</b> to <b>${rupee(hi)}</b> + GST. <span style="color:#565959">Last updated: ${upd}.</span></p>
@@ -2197,7 +2215,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   /* category + landing pages jo pehle sitemap me chhoot gaye the */
   ['/pumps.html','/alfa-uv-systems.html','/contact-us.html','/plant-calculators.html','/water-treatment-solutions.html','/about-wtpestore.html',
    '/water-treatment-plant-faridabad.html','/water-treatment-plant-gurgaon.html','/water-treatment-plant-noida.html','/water-treatment-plant-delhi.html','/water-treatment-plant-ghaziabad.html',
-   '/water-treatment-for-hotels.html','/water-treatment-for-hospitals.html','/water-treatment-for-pharma.html','/water-treatment-for-food-dairy.html','/water-treatment-for-housing-societies.html','/export-spare-parts.html','/ro-plant-price-list.html','/water-softener-price-list.html','/flow-meter-price-list.html','/cartridge-filter-price-list.html','/dosing-pump-price-list.html'
+   '/water-treatment-for-hotels.html','/water-treatment-for-hospitals.html','/water-treatment-for-pharma.html','/water-treatment-for-food-dairy.html','/water-treatment-for-housing-societies.html','/export-spare-parts.html','/ro-plant-price-list.html','/water-softener-price-list.html','/flow-meter-price-list.html','/cartridge-filter-price-list.html','/dosing-pump-price-list.html','/stp-plant-price-list.html','/ro-antiscalant-chemicals-price-list.html','/multiport-valve-price-list.html','/ro-spare-parts-price-list.html'
   ].forEach(u => all.add(SITE + u));
   BLOG_PAGES.forEach(u => all.add(SITE + u));
   PL_AUTO_URLS.forEach(u => all.add(SITE + u));
