@@ -546,6 +546,13 @@ hardness-test-kit-4-bottle-100-ml
 hardness-test-kit-4-bottle-30-ml
 high-pressure-switch-2-to-25-kg-cm2
 hps-nxt-metal-body-adjustable-set-point-2-to-25-kg-cm2
+hydraulic-filter-press-12-x-12-inch-300-x-300-mm-pp-recessed-plates
+hydraulic-filter-press-18-x-18-inch-450-x-450-mm-pp-recessed-plates
+hydraulic-filter-press-24-x-24-inch-600-x-600-mm-pp-recessed-plates
+hydraulic-filter-press-30-x-30-inch-750-x-750-mm-pp-recessed-plates
+hydraulic-filter-press-32-x-32-inch-800-x-800-mm-pp-recessed-plates
+hydraulic-filter-press-36-x-36-inch-900-x-900-mm-pp-recessed-plates
+hydraulic-filter-press-48-x-48-inch-1200-x-1200-mm-pp-recessed-plates
 in-out-adaptor-with-inlet-outlet-20nb
 l-e-d-under-water-light-14-4-watts-blue
 l-e-d-under-water-light-14-4-watts-cool-white
@@ -567,6 +574,9 @@ low-pressure-switch-0-5-to-5-0-kg-cm2
 lps-nxt-metal-body-adjustable-set-point-0-5-to-5-0-kg-cm2
 lt-650-level-indicator-with-transmitter-and-10-mtr-cable-4-20ma-rs485-output
 m-u-l-t-i-g-r-a-d-e-f-i-l-t-e-r
+manual-filter-press-12-x-12-inch-300-x-300-mm-pp-recessed-plates
+manual-filter-press-18-x-18-inch-450-x-450-mm-pp-recessed-plates
+manual-filter-press-24-x-24-inch-600-x-600-mm-pp-recessed-plates
 mbn203-15nb-brass-semi-lift-diaphragm-operated-solenoid-valve-nc
 mcn302-20nb-ss304-semi-lift-diaphragm-operated-solenoid-valve-nc-for-dispenser
 milton-roy-dosing-pump
