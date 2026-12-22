@@ -324,7 +324,7 @@ function loadProducts(){
     var ni=ix('product','name'),pi=ix('price'),mi=ix('mrp','list price','old price'),di=ix('discount','disc','off'),imi=ix('image','photo','img','image url');
     if(ni<0)return; var out=[];
     for(var i=1;i<rows.length;i++){var r=rows[i];var nm=(r[ni]||'').trim();if(nm.length<2)continue;
-      var o={name:nm,price:parseInt((r[pi]||'').replace(/[^0-9]/g,''))||0,mrp:(mi>-1?parseInt(String(r[mi]||'').replace(/[^0-9]/g,''))||0:0),img:(imi>-1?String(r[imi]||'').trim():'')};
+      var o={name:nm,price:parseFloat((r[pi]||'').replace(/[^0-9.]/g,''))||0,mrp:(mi>-1?parseFloat(String(r[mi]||'').replace(/[^0-9.]/g,''))||0:0),img:(imi>-1?String(r[imi]||'').trim():'')};
       if(o.mrp&&o.mrp<=o.price)o.mrp=0;
       if(!o.mrp&&di>-1&&r[di]){var d=parseFloat(String(r[di]||'').replace(/[^0-9.]/g,''))||0;if(d>0&&d<95&&o.price>0){o.mrp=o.price;o.price=Math.round(o.price*(100-d)/100);}}
       out.push(o);}

@@ -157,7 +157,7 @@ function build(){
   var P=[];
   for(var i=1;i<rows.length;i++){
    var r=rows[i],n=cl(r[ni]);if(n.length<2)continue;
-   var o={c:cl(r[ci])||'General',n:n,p:parseInt(String(r[pi]||'').replace(/[^0-9]/g,''))||0,
+   var o={c:cl(r[ci])||'General',n:n,p:parseFloat(String(r[pi]||'').replace(/[^0-9.]/g,''))||0,
      make:mi>-1?cl(r[mi]):'',model:mo>-1?cl(r[mo]):'',spec:sp>-1?cl(r[sp]):'',mrp:0};
    if(mrp>-1){var m=parseInt(String(r[mrp]||'').replace(/[^0-9]/g,''))||0;if(m>o.p)o.mrp=m;}
    if(!o.mrp&&dsc>-1){var d=parseFloat(String(r[dsc]||'').replace(/[^0-9.]/g,''))||0;
