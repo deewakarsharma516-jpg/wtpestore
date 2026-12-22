@@ -327,6 +327,25 @@ function shortTitle(name, maxLen) {
 
 /* Product <title>: chhota, lekin har product ka ALAG (duplicate title Google ko pasand nahi) */
 const _TITLE_SEEN = {};
+/* Google result ki 2 line: naam + model + price (incl. GST) + 1-2 khaas specs + bharosa. Max ~158 akshar. */
+function productMetaDesc(p) {
+  const md = p.model || extractModel(p.n) || '';
+  const head = 'Buy ' + p.n + (md && p.n.toUpperCase().indexOf(md.toUpperCase()) === -1 ? ' (' + md + ')' : '') +
+    (p.p > 0 ? ' at ' + rupee(Math.round(inclGst(p))) + (priceUnit(p) ? ' per ' + priceUnit(p) : '') + ' incl. GST.' : ' at best price.');
+  const tail = ' GST invoice, pan-India dispatch from Faridabad.';
+  const skip = /^(type|brand|make|model|material code|supplied by|price|warranty|carton size|applications?)$/i;
+  const nameU = p.n.toUpperCase();
+  const bits = String(p.spec || '').split(/\n|\s\|\s|;\s/).map(x => x.trim()).filter(Boolean).map(x => {
+    const m = x.match(/^([^:]{2,30}):\s*(.+)$/); if (m && skip.test(m[1].trim())) return '';
+    return (m ? m[1].trim() + ' ' + m[2].trim() : x).replace(/\s+/g, ' ');
+  }).filter(x => x && x.length < 70 && nameU.indexOf(x.toUpperCase()) === -1);
+  let mid = '';
+  for (const b of bits) { const add = (mid ? mid + ', ' : ' ') + b; if ((head + add + '.' + tail).length > 158) break; mid = add; }
+  let d = head + (mid ? mid + '.' : '') + tail;
+  if (d.length > 158) d = head.length <= 158 ? head : clampDesc(head);
+  return d;
+}
+
 function productTitle(p) {
   const tail = p.model && p.n.toUpperCase().indexOf(p.model.toUpperCase()) === -1 ? ' - ' + p.model : '';
   const taken = x => _TITLE_SEEN[x] !== undefined && _TITLE_SEEN[x].slug !== p.slug;
@@ -344,7 +363,7 @@ function productTitle(p) {
   let k = 2; const base = t;
   while (taken(t)) t = base + ' (' + (k++) + ')';
   if (_TITLE_SEEN[t] === undefined) _TITLE_SEEN[t] = { slug: p.slug, n: p.n };
-  return t + ' | WTPESTORE';
+  return (t + ' | WTPESTORE').length > 65 ? t : t + ' | WTPESTORE';
 }
 
 /* ---------- page shell ---------- */
@@ -1673,7 +1692,7 @@ else{var i=document.createElement('input');i.value=u;document.body.appendChild(i
 
   return shell(
     productTitle(p),
-    `${p.n}${p.spec ? ' — ' + p.spec.slice(0, 120) : ''}. Genuine product, GST invoice, best price. WTPESTORE — powered by Aqua Filtration System, Faridabad.`,
+    productMetaDesc(p),
     SITE + '/products/' + p.slug + '.html',
     body, extraLd
   );
