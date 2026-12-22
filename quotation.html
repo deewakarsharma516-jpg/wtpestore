@@ -391,7 +391,7 @@ function loadCat(){
     if(ni<0)return;
     CAT=[];
     for(var i=1;i<rows.length;i++){var r=rows[i];var nm=(r[ni]||'').trim();if(nm.length<2)continue;
-      CAT.push({n:nm,c:(ci>-1?(r[ci]||'').trim():''),p:parseInt((r[pi]||'').replace(/[^0-9]/g,''))||0,hsn:(hi>-1?(r[hi]||'').trim():'')});}
+      CAT.push({n:nm,c:(ci>-1?(r[ci]||'').trim():''),p:parseFloat((r[pi]||'').replace(/[^0-9.]/g,''))||0,hsn:(hi>-1?(r[hi]||'').trim():'')});}
     document.getElementById('sres').innerHTML='<div style="padding:10px;color:#888;font-size:12px">Type to search '+CAT.length+' products…</div>';
   }).catch(function(){document.getElementById('sres').innerHTML='<div style="padding:10px;color:#c0392b;font-size:12px">Catalogue load failed — aap manually rows add kar sakte ho.</div>';});
 }

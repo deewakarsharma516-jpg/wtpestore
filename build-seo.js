@@ -258,7 +258,7 @@ async function load() {
     if (n.length < 2) continue;
     const o = {
       c: fixCat(clean(r[ci])) || 'General', n,
-      p: parseInt(String(r[pi] || '').replace(/[^0-9]/g, '')) || 0,
+      p: parseFloat(String(r[pi] || '').replace(/[^0-9.]/g, '')) || 0,
       make: mi > -1 ? clean(r[mi]) : '', model: mo > -1 ? clean(r[mo]) : '',
       spec: sp > -1 ? String(r[sp] || '').replace(/\r/g, '').split('\n').map(clean).filter(Boolean).join('\n') : '', img: ii > -1 ? clean(r[ii]) : '', mrp: 0,
       pdf: pdfi > -1 ? clean(r[pdfi]) : '',
@@ -268,7 +268,7 @@ async function load() {
       gst: gsi > -1 ? numOr(r[gsi]) : null,
       disp: dti > -1 ? numOr(r[dti]) : null
     };
-    if (mrp > -1) { const m = parseInt(String(r[mrp] || '').replace(/[^0-9]/g, '')) || 0; if (m > o.p) o.mrp = m; }
+    if (mrp > -1) { const m = parseFloat(String(r[mrp] || '').replace(/[^0-9.]/g, '')) || 0; if (m > o.p) o.mrp = m; }
     if (!o.mrp && dsc > -1) {
       const d = parseFloat(String(r[dsc] || '').replace(/[^0-9.]/g, '')) || 0;
       if (d > 0 && d < 95 && o.p > 0) { o.mrp = o.p; o.p = Math.round(o.p * (100 - d) / 100); }

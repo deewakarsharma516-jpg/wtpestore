@@ -214,7 +214,7 @@ fetch(SHEET).then(function(r){return r.text();}).then(function(t){
   for(var i=1;i<rows.length;i++){var r=rows[i];
     var nm=(r[ni]||'').trim();if(nm.length<2)continue;
     var cat=(ci>-1?String(r[ci]||'').replace(/^\uFEFF/,'').replace(/\s+/g,' ').trim():'');
-    var o={id:out.length,c:cat,n:nm,p:parseInt((r[pi]||'').replace(/[^0-9]/g,''))||0,img:(ii>-1?(r[ii]||'').trim():''),spec:(sp>-1?(r[sp]||'').trim():''),model:(mo>-1?(r[mo]||'').trim():''),mrp:(mrpi>-1?(parseInt(String(r[mrpi]||'').replace(/[^0-9]/g,''))||0):0)};
+    var o={id:out.length,c:cat,n:nm,p:parseFloat((r[pi]||'').replace(/[^0-9.]/g,''))||0,img:(ii>-1?(r[ii]||'').trim():''),spec:(sp>-1?(r[sp]||'').trim():''),model:(mo>-1?(r[mo]||'').trim():''),mrp:(mrpi>-1?(parseInt(String(r[mrpi]||'').replace(/[^0-9]/g,''))||0):0)};
     if(o.mrp&&o.mrp<=o.p)o.mrp=0;
     if(!o.mrp&&disci>-1&&r[disci]){var d=parseFloat(String(r[disci]||'').replace(/[^0-9.]/g,''))||0;if(d>0&&d<95&&o.p>0){o.mrp=o.p;o.p=Math.round(o.p*(100-d)/100);}}
     out.push(o);
