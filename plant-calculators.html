@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Free Plant Design Calculators — RO, Softener, DM | WTPESTORE</title>
+<title>RO, Softener, DM, ETP, STP Plant Calculator — Free | WTPESTORE</title>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3XGD177T0C"></script>
 <script>
@@ -12,7 +12,7 @@ gtag('js', new Date());
 gtag('config', 'G-3XGD177T0C');
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Free water treatment plant design calculators — RO plant sizing (LPH), water softener resin, DM plant, ETP aeration, STP capacity & UF membrane calculator.">
+<meta name="description" content="Free water treatment plant calculators: RO membranes and pump HP, softener resin and salt, DM resin, ETP and STP tanks and blower, UF modules, dosing pump setting.">
 <link rel="canonical" href="https://www.wtpestore.co.in/plant-calculators.html">
 <meta property="og:title" content="Free Plant Design Calculators | WTPESTORE">
 <meta property="og:description" content="RO, Softener, DM, ETP, STP, UF — instant sizing calculators for engineers & contractors. Free.">
@@ -22,38 +22,50 @@ gtag('config', 'G-3XGD177T0C');
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--navy:#0b2545;--orange:#f97316;--border:#e5e7eb;--green:#0e7a3d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,Arial,sans-serif;background:#f6f7f9;color:#0f1111}
+:root{--navy:#0b2545;--orange:#f97316;--line:#d9e0e7;--green:#0e7a3d;--mute:#54616e}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:Inter,system-ui,Arial,sans-serif;background:#f6f7f9;color:#0f1111;line-height:1.5}
 header{background:var(--navy);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header a.logo{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
-header a.logo small{display:block;font-size:11px;font-weight:500;color:#9fb3c8}
-header .back{margin-left:auto;font-size:13.5px;font-weight:600;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:8px;color:#fff;text-decoration:none}
-.wrap{max-width:1050px;margin:0 auto;padding:26px 16px 60px}
-h1{font-size:25px;color:var(--navy)}
-.sub{color:#555;font-size:14px;margin:6px 0 8px}
-.disc{background:#fff8ee;border:1px solid #ffd9a8;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#7a4a00;margin:12px 0 22px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{padding:10px 16px;border-radius:999px;border:1.5px solid var(--border);background:#fff;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+header .back{margin-left:auto;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);padding:10px 14px;border-radius:8px;color:#fff;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 16px 60px}
+h1{font-size:27px;color:var(--navy);line-height:1.25}
+.sub{color:var(--mute);font-size:15px;margin:6px 0 18px;max-width:68ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:11px 16px;min-height:44px;border-radius:9px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;color:var(--navy)}
 .tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.calc{display:none;background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
-.calc.on{display:block}
-.calc h2{font-size:18px;color:var(--navy);margin-bottom:4px}
-.calc .ch{font-size:12.5px;color:#666;margin-bottom:14px}
-.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
-label{font-size:12.5px;font-weight:600;color:#333;display:block;margin-bottom:4px}
-input,select{width:100%;padding:10px 12px;border:1.5px solid #d5d9d9;border-radius:9px;font-size:14px;font-family:inherit}
-.btn{background:var(--orange);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-weight:800;font-size:14.5px;cursor:pointer;font-family:inherit}
-.res{display:none;margin-top:16px;background:#f0f7ff;border:1.5px solid #bcd9f5;border-radius:12px;padding:16px}
-.res.on{display:block}
-.res h3{font-size:15px;color:var(--navy);margin-bottom:8px}
-.rrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #cfe0f0;font-size:13.5px}
-.rrow:last-of-type{border:none}
-.rrow b{color:var(--navy)}
-.wa{display:inline-flex;align-items:center;gap:8px;margin-top:12px;background:#25d366;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;font-size:13.5px;text-decoration:none}
-.note{font-size:12px;color:#777;margin-top:8px}
-footer{max-width:1050px;margin:0 auto;padding:18px 16px;color:#777;font-size:13px;text-align:center}
-footer a{color:var(--navy)}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.in,.res{padding:20px}.res{background:#eef4fa;border-left:1px solid var(--line)}
+.calc h2{font-size:19px;color:var(--navy)}.ch{font-size:14px;color:var(--mute);margin:2px 0 14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px;align-items:end}
+.g label{font-size:13px;font-weight:600;color:#26323d;display:block}.g .w{grid-column:1/-1}
+.g small{font-weight:400;color:var(--mute)}
+input,select{width:100%;margin-top:4px;padding:10px 11px;min-height:44px;border:1px solid #b9c3cd;border-radius:8px;font-size:16px;font-family:inherit;background:#fff;color:#0f1111}
+input:disabled,select:disabled{background:#eceff2;color:#79838d}
+.ck{display:flex!important;gap:9px;align-items:center;min-height:44px}.ck input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+:focus-visible{outline:3px solid #f9a765;outline-offset:2px}
+.adv{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);padding:8px 0}
+.res h3{font-size:21px;color:var(--navy);line-height:1.25;margin-bottom:8px}.eg{font-size:13px;color:var(--mute)}
+dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid #d3dfea;font-size:14px}
+dt{color:#35424e;flex:1 1 40%}dd{flex:0 0 auto;max-width:62%;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}
+dl .key{background:#fff;margin:0 -10px;padding:9px 10px;border-radius:6px;border-bottom-color:transparent}dl .key dd{font-size:15.5px}
+.warn{list-style:none;margin:14px 0 4px}.warn li{background:#fff6e5;border:1px solid #f1cf94;border-radius:8px;padding:9px 12px;font-size:13.5px;color:#6b4200;margin-top:8px}
+.res details ul{padding-left:18px;font-size:13.5px;color:#35424e}.res details li{margin:5px 0}
+.err{background:#fdecea;border:1px solid #f0b4ad;color:#8a1f14;border-radius:8px;padding:12px;font-size:14.5px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.acts a,.acts button{min-height:44px;padding:11px 14px;border-radius:8px;font:700 14px Inter,system-ui,Arial,sans-serif;cursor:pointer;text-decoration:none;border:1px solid #b9c3cd;background:#fff;color:var(--navy)}
+.acts .go{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lead{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}
+.lead h2,.info h2{font-size:19px;color:var(--navy)}.lead form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.lead label{font-size:13px;font-weight:600}.lead .b{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.lead button,.lead .b a{min-height:46px;padding:12px 20px;border-radius:8px;border:0;font:800 15px Inter,system-ui,Arial,sans-serif;cursor:pointer;text-decoration:none}
+.lead button{background:#ff9900;color:#1c1300}.lead .b a{background:#128c4a;color:#fff}
+#leadMsg{color:#a3271a;font-size:14px;margin-top:8px}#leadOk{color:#0b5d3b;font-weight:700;margin-top:8px}
+.wtp-share-fab{left:auto!important;right:16px;bottom:16px!important}.wtp-share-menu{left:auto!important;right:16px;bottom:78px!important}
+.info{margin-top:26px;max-width:75ch}.info h2{margin:22px 0 6px}.info p,.info li{font-size:15px;color:#303b45;margin:6px 0}.info ul{padding-left:20px}.info a{color:#0b4f8a}
+.info details{border-bottom:1px solid var(--line);padding:4px 0}
+footer{max-width:1100px;margin:0 auto;padding:18px 16px 90px;color:var(--mute);font-size:14px;text-align:center}footer a{color:var(--navy)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.res{border-left:0;border-top:1px solid var(--line)}.lead form{grid-template-columns:1fr}h1{font-size:23px}}
+@media(max-width:380px){.g{grid-template-columns:1fr}}
+@media print{header .back,.tabs,.lead,.info,.acts,footer,.wtp-share-fab,.wtp-share-menu,.sub,#wtpInstallBtn{display:none!important}body{background:#fff}.calc{grid-template-columns:1fr;border:0}.res{background:#fff;border:0}details>*{display:block!important}}
 </style>
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B2A4A">
@@ -63,6 +75,7 @@ footer a{color:var(--navy)}
 <meta name="apple-mobile-web-app-title" content="WTPeSTORE">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Water treatment plant calculators", "url": "https://www.wtpestore.co.in/plant-calculators.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "provider": {"@type": "Organization", "name": "WTPESTORE — powered by Aqua Filtration System", "url": "https://www.wtpestore.co.in/"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How accurate are these calculators?", "acceptedAnswer": {"@type": "Answer", "text": "They use the same steps an engineer uses for a first design: design flux and osmotic pressure for RO, resin capacity at the chosen salt level for softeners, and BOD loading and oxygen transfer for ETP and STP. They are meant for budgeting and comparing options. The final design needs a water analysis report."}}, {"@type": "Question", "name": "What size of RO plant do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Divide the daily requirement in litres by the running hours, then add 10 to 20 percent margin. For example, 10,000 litres a day in 10 hours needs 1,000 LPH, so with 10 percent margin you need 1,100 LPH."}}, {"@type": "Question", "name": "How do I calculate the resin quantity for a water softener?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply hardness in ppm by the litres treated between two regenerations and divide by 1,000 to get grams of hardness. Divide that by the resin capacity, about 50 grams per litre with 150 grams of salt per litre and a 10 percent margin. For 400 ppm and 5,000 litres this gives about 41 litres, rounded up to 45 litres."}}, {"@type": "Question", "name": "How much sewage does one person generate?", "acceptedAnswer": {"@type": "Answer", "text": "For homes, water supply is normally taken as 135 litres per person per day and about 80 percent of it reaches the sewer. That is about 108 litres of sewage per person per day."}}, {"@type": "Question", "name": "Why does feed water TDS change the RO pump size?", "acceptedAnswer": {"@type": "Answer", "text": "Higher TDS raises the osmotic pressure the pump has to overcome, and it also limits the recovery. Both increase the pump power for the same product flow."}}]}]}</script>
 </head>
 <body>
 <header>
@@ -70,94 +83,23 @@ footer a{color:var(--navy)}
   <a class="back" href="/">← Store</a>
 </header>
 <div class="wrap">
-<h1>🧮 Free Plant Design Calculators</h1>
-<p class="sub">Instant sizing for engineers and contractors. No login, completely free.</p>
-<div class="disc">⚠️ Yeh calculators <b>approximate/preliminary sizing</b> (based on standard thumb rules). A water analysis is required for the final design — <b>free consultation: WhatsApp 9899193589</b></div>
-
-<div class="tabs">
-  <button class="tab on" onclick="show('ro',this)">RO Plant</button>
-  <button class="tab" onclick="show('soft',this)">Softener</button>
-  <button class="tab" onclick="show('dm',this)">DM Plant</button>
-  <button class="tab" onclick="show('etp',this)">ETP</button>
-  <button class="tab" onclick="show('stp',this)">STP</button>
-  <button class="tab" onclick="show('uf',this)">UF Plant</button>
-</div>
-
-<!-- ============ RO ============ -->
-<div class="calc on" id="c-ro">
-<h2>RO Plant Sizing Calculator</h2>
-<div class="ch">Plant capacity (LPH), feed water and model suggestion from your daily requirement</div>
-<div class="frow">
-  <div><label>Daily treated water requirement (Litre/din)</label><input type="number" id="ro_d" placeholder="e.g. 5000"></div>
-  <div><label>Plant running hours per day</label><input type="number" id="ro_h" value="10"></div>
-  <div><label>Feed water TDS (ppm)</label><input type="number" id="ro_tds" placeholder="e.g. 1200"></div>
-</div>
-<button class="btn" onclick="calcRO()">Calculate</button>
-<div class="res" id="r-ro"></div>
-</div>
-
-<!-- ============ SOFTENER ============ -->
-<div class="calc" id="c-soft">
-<h2>Water Softener Sizing Calculator</h2>
-<div class="ch">Resin quantity, salt and vessel suggestion from hardness and daily use</div>
-<div class="frow">
-  <div><label>Raw water hardness (ppm as CaCO₃)</label><input type="number" id="s_h" placeholder="e.g. 400"></div>
-  <div><label>Daily water use (Litre/din)</label><input type="number" id="s_d" placeholder="e.g. 5000"></div>
-  <div><label>Regeneration har kitne din me</label><input type="number" id="s_r" value="1"></div>
-</div>
-<button class="btn" onclick="calcSoft()">Calculate</button>
-<div class="res" id="r-soft"></div>
-</div>
-
-<!-- ============ DM ============ -->
-<div class="calc" id="c-dm">
-<h2>DM Plant Sizing Calculator (SAC + SBA)</h2>
-<div class="ch">Resin quantities (two-bed) from feed TDS and daily volume</div>
-<div class="frow">
-  <div><label>Feed water TDS (ppm)</label><input type="number" id="dm_tds" placeholder="e.g. 800"></div>
-  <div><label>Daily DM water requirement (Litre/din)</label><input type="number" id="dm_d" placeholder="e.g. 3000"></div>
-  <div><label>Regeneration har kitne din me</label><input type="number" id="dm_r" value="1"></div>
-</div>
-<button class="btn" onclick="calcDM()">Calculate</button>
-<div class="res" id="r-dm"></div>
-</div>
-
-<!-- ============ ETP ============ -->
-<div class="calc" id="c-etp">
-<h2>ETP Sizing Calculator (Basic)</h2>
-<div class="ch">Tank sizing (equalization, aeration, settling) from effluent flow and BOD</div>
-<div class="frow">
-  <div><label>Effluent flow (KLD = m³/din)</label><input type="number" id="e_f" placeholder="e.g. 20"></div>
-  <div><label>Inlet BOD (mg/L)</label><input type="number" id="e_bod" placeholder="e.g. 350"></div>
-</div>
-<button class="btn" onclick="calcETP()">Calculate</button>
-<div class="res" id="r-etp"></div>
-</div>
-
-<!-- ============ STP ============ -->
-<div class="calc" id="c-stp">
-<h2>STP Sizing Calculator (MBBR basis)</h2>
-<div class="ch">STP capacity from number of people or direct flow</div>
-<div class="frow">
-  <div><label>Kitne log (residents/staff)</label><input type="number" id="st_p" placeholder="e.g. 200"></div>
-  <div><label>YA seedha flow (KLD) — bharo to yahi chalega</label><input type="number" id="st_f" placeholder="optional"></div>
-</div>
-<button class="btn" onclick="calcSTP()">Calculate</button>
-<div class="res" id="r-stp"></div>
-</div>
-
-<!-- ============ UF ============ -->
-<div class="calc" id="c-uf">
-<h2>UF Plant Sizing Calculator</h2>
-<div class="ch">UF membrane modules and pump sizing from required flow</div>
-<div class="frow">
-  <div><label>Required UF output (LPH)</label><input type="number" id="u_f" placeholder="e.g. 2000"></div>
-  <div><label>Membrane size</label><select id="u_m"><option value="300">4046 (~300 LPH/module)</option><option value="2000">8060 (~2000 LPH/module)</option></select></div>
-</div>
-<button class="btn" onclick="calcUF()">Calculate</button>
-<div class="res" id="r-uf"></div>
-</div>
-
+<h1>Water treatment plant calculators</h1>
+<p class="sub">Size an RO, softener, DM, ETP, STP or UF plant, or set a dosing pump. Results update as you type and show how each figure was worked out. Free, no login.</p>
+<div class="tabs" role="tablist" aria-label="Choose a calculator"><button type="button" class="tab on" role="tab" id="t-ro" data-t="ro" aria-controls="c-ro">RO plant</button><button type="button" class="tab" role="tab" id="t-soft" data-t="soft" aria-controls="c-soft">Softener</button><button type="button" class="tab" role="tab" id="t-dm" data-t="dm" aria-controls="c-dm">DM plant</button><button type="button" class="tab" role="tab" id="t-etp" data-t="etp" aria-controls="c-etp">ETP</button><button type="button" class="tab" role="tab" id="t-stp" data-t="stp" aria-controls="c-stp">STP</button><button type="button" class="tab" role="tab" id="t-uf" data-t="uf" aria-controls="c-uf">UF plant</button><button type="button" class="tab" role="tab" id="t-dose" data-t="dose" aria-controls="c-dose">Dosing pump</button></div>
+<form class="calc" id="c-ro" role="tabpanel" aria-labelledby="t-ro" novalidate><div class="in"><h2>RO plant</h2><p class="ch">Capacity, membranes, pump, pressure and reject water.</p><div class="g"><label>Treated water needed <small>(litres/day)</small><input type="number" inputmode="decimal" data-k="litres" min="0" step="any" value="10000" required></label><label>Running hours <small>(per day)</small><input type="number" inputmode="decimal" data-k="hours" min="0" step="any" value="10" required></label><label>Feed water TDS <small>(ppm)</small><input type="number" inputmode="decimal" data-k="tds" min="0" step="any" value="1200" required></label><label>Feed water source<select data-k="source"><option value="bore" selected>Borewell</option><option value="surface">Municipal or surface</option><option value="waste">Treated waste water</option></select></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label>Coldest water temperature <small>(°C)</small><input type="number" inputmode="decimal" data-k="temp" min="0" step="any" value="20" required></label><label>Safety margin <small>(%)</small><input type="number" inputmode="decimal" data-k="margin" min="0" step="any" value="10" required></label><label class=w>Recovery <small>(%, blank = automatic)</small><input type="number" inputmode="decimal" data-k="recovery" min="0" step="any" value=""></label></div></details></div><div class="res" id="r-ro" aria-live="polite"></div></form>
+<form class="calc" id="c-soft" role="tabpanel" aria-labelledby="t-soft" hidden novalidate><div class="in"><h2>Water softener</h2><p class="ch">Resin, vessel, salt and regeneration interval.</p><div class="g"><label>Raw water hardness <small>(ppm as CaCO₃)</small><input type="number" inputmode="decimal" data-k="hard" min="0" step="any" value="400" required></label><label>Soft water needed <small>(litres/day)</small><input type="number" inputmode="decimal" data-k="litres" min="0" step="any" value="5000" required></label><label>Peak flow <small>(LPH)</small><input type="number" inputmode="decimal" data-k="flow" min="0" step="any" value="1000" required></label><label>Regenerate every <small>(days)</small><input type="number" inputmode="decimal" data-k="days" min="0" step="any" value="1" required></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label>Hardness wanted at outlet <small>(ppm)</small><input type="number" inputmode="decimal" data-k="out" min="0" step="any" value="5" required></label><label>Salt used per litre of resin<select data-k="salt" data-num=1><option value="100">100 g (economy)</option><option value="150" selected>150 g (standard)</option><option value="200">200 g (high capacity)</option></select></label></div></details></div><div class="res" id="r-soft" aria-live="polite"></div></form>
+<form class="calc" id="c-dm" role="tabpanel" aria-labelledby="t-dm" hidden novalidate><div class="in"><h2>DM plant</h2><p class="ch">Two-bed cation and anion resin, acid and caustic.</p><div class="g"><label>Feed water TDS <small>(ppm)</small><input type="number" inputmode="decimal" data-k="tds" min="0" step="any" value="300" required></label><label>DM water needed <small>(litres/day)</small><input type="number" inputmode="decimal" data-k="litres" min="0" step="any" value="3000" required></label><label>Running hours <small>(per day)</small><input type="number" inputmode="decimal" data-k="hours" min="0" step="any" value="10" required></label><label>Regenerate every <small>(days)</small><input type="number" inputmode="decimal" data-k="days" min="0" step="any" value="1" required></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label>Total alkalinity <small>(ppm as CaCO₃)</small><input type="number" inputmode="decimal" data-k="alk" min="0" step="any" value=""></label><label>Silica <small>(ppm)</small><input type="number" inputmode="decimal" data-k="sio2" min="0" step="any" value="20" required></label><label>Anion resin<select data-k="type" data-num=1><option value="2" selected>Type II (higher capacity)</option><option value="1">Type I (lower silica)</option></select></label><label class="ck"><input type="checkbox" data-k="degas"> Degasser fitted</label></div></details></div><div class="res" id="r-dm" aria-live="polite"></div></form>
+<form class="calc" id="c-etp" role="tabpanel" aria-labelledby="t-etp" hidden novalidate><div class="in"><h2>ETP</h2><p class="ch">Biological section: tanks, air, blower and sludge.</p><div class="g"><label>Effluent flow <small>(KLD = m³/day)</small><input type="number" inputmode="decimal" data-k="kld" min="0" step="any" value="20" required></label><label>Inlet BOD <small>(mg/L)</small><input type="number" inputmode="decimal" data-k="bod" min="0" step="any" value="350" required></label><label>Inlet COD <small>(mg/L, optional)</small><input type="number" inputmode="decimal" data-k="cod" min="0" step="any" value="700"></label><label>Process<select data-k="tech"><option value="mbbr" selected>MBBR (compact)</option><option value="ea">Extended aeration</option></select></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label class=w>Outlet BOD wanted <small>(mg/L)</small><input type="number" inputmode="decimal" data-k="out" min="0" step="any" value="30" required></label><label>Water depth <small>(m)</small><input type="number" inputmode="decimal" data-k="depth" min="0" step="any" value="3.5" required></label><label>Media surface area <small>(m²/m³, MBBR)</small><input type="number" inputmode="decimal" data-k="psa" min="0" step="any" value="400" required></label></div></details></div><div class="res" id="r-etp" aria-live="polite"></div></form>
+<form class="calc" id="c-stp" role="tabpanel" aria-labelledby="t-stp" hidden novalidate><div class="in"><h2>STP</h2><p class="ch">Plant size from people or flow, with tanks, air and sludge.</p><div class="g"><label>Building type<select data-k="use"><option value="flat" selected>Homes / flats</option><option value="hotel">Hotel</option><option value="hosp">Hospital, up to 100 beds</option><option value="hospb">Hospital, above 100 beds</option><option value="office">Office / factory staff</option><option value="school">Day school</option><option value="hostel">Hostel</option><option value="rest">Restaurant</option></select></label><label>People, beds or seats<input type="number" inputmode="decimal" data-k="people" min="0" step="any" value="200" required></label><label>Or sewage flow, if known <small>(KLD)</small><input type="number" inputmode="decimal" data-k="kld" min="0" step="any" value=""></label><label>Process<select data-k="tech"><option value="mbbr" selected>MBBR (compact)</option><option value="ea">Extended aeration</option></select></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label>Inlet BOD <small>(mg/L)</small><input type="number" inputmode="decimal" data-k="bod" min="0" step="any" value="250" required></label><label>Outlet BOD wanted <small>(mg/L)</small><input type="number" inputmode="decimal" data-k="out" min="0" step="any" value="20" required></label><label>Safety margin <small>(%)</small><input type="number" inputmode="decimal" data-k="margin" min="0" step="any" value="10" required></label><label class="ck"><input type="checkbox" data-k="nit" checked> Remove ammonia</label><label>Water depth <small>(m)</small><input type="number" inputmode="decimal" data-k="depth" min="0" step="any" value="3.5" required></label><label>Media surface area <small>(m²/m³, MBBR)</small><input type="number" inputmode="decimal" data-k="psa" min="0" step="any" value="400" required></label></div></details></div><div class="res" id="r-stp" aria-live="polite"></div></form>
+<form class="calc" id="c-uf" role="tabpanel" aria-labelledby="t-uf" hidden novalidate><div class="in"><h2>UF plant</h2><p class="ch">Modules, feed pump and backwash.</p><div class="g"><label>UF water needed <small>(LPH)</small><input type="number" inputmode="decimal" data-k="lph" min="0" step="any" value="2000" required></label><label>Running hours <small>(per day)</small><input type="number" inputmode="decimal" data-k="hours" min="0" step="any" value="20" required></label><label>Feed water source<select data-k="source"><option value="bore" selected>Borewell</option><option value="surface">Municipal or surface</option><option value="waste">Treated waste water</option></select></label><label>Membrane area per module <small>(m²)</small><input type="number" inputmode="decimal" data-k="area" min="0" step="any" value="45" required></label></div><details class="adv"><summary>More inputs for better accuracy</summary><div class="g"><label class=w>Coldest water temperature <small>(°C)</small><input type="number" inputmode="decimal" data-k="temp" min="0" step="any" value="20" required></label></div></details></div><div class="res" id="r-uf" aria-live="polite"></div></form>
+<form class="calc" id="c-dose" role="tabpanel" aria-labelledby="t-dose" hidden novalidate><div class="in"><h2>Dosing pump</h2><p class="ch">Pump setting, solution and monthly chemical use.</p><div class="g"><label>Water flow <small>(LPH)</small><input type="number" inputmode="decimal" data-k="lph" min="0" step="any" value="1500" required></label><label>Dose <small>(ppm)</small><input type="number" inputmode="decimal" data-k="ppm" min="0" step="any" value="4" required></label><label>Solution strength <small>(%)</small><input type="number" inputmode="decimal" data-k="pct" min="0" step="any" value="2" required></label><label>Pump capacity at 100% <small>(LPH)</small><input type="number" inputmode="decimal" data-k="pump" min="0" step="any" value="1" required></label><label>Dosing tank <small>(litres)</small><input type="number" inputmode="decimal" data-k="tank" min="0" step="any" value="50" required></label><label>Running hours <small>(per day)</small><input type="number" inputmode="decimal" data-k="hours" min="0" step="any" value="10" required></label></div></div><div class="res" id="r-dose" aria-live="polite"></div></form>
+<section class="lead"><h2>Get a price for this plant</h2><p class="ch">Your calculation goes with the request: <b id="leadFor"></b></p>
+<form id="lead" novalidate><label>Name<input name="nm" autocomplete="name"></label><label>Mobile number *<input name="mb" type="tel" autocomplete="tel"></label><label>Email <small>(optional)</small><input name="em" type="email" autocomplete="email"></label>
+<div class="b"><button type="submit">Send my requirement</button><a id="wa" href="https://wa.me/919899193589" target="_blank" rel="noopener">WhatsApp this result</a></div></form>
+<p id="leadMsg" role="alert" hidden></p><p id="leadOk" role="status" hidden>Thank you. We will contact you with the price.</p></section>
+<section class="info"><h2>Before you finalise a design</h2><p>These are preliminary sizes. Please get a water analysis done first. The values that change a design most are:</p>
+<ul><li><b>RO:</b> TDS, hardness, silica, iron, SDI and the lowest water temperature. See <a href="/ro-plant.html">RO plants</a> and the <a href="/blog/antiscalant-dosing-calculation.html">antiscalant dosing guide</a>.</li><li><b>Softener and DM:</b> hardness, alkalinity, chloride, sulphate, silica and peak flow. See <a href="/pentair-frp-vessels.html">FRP vessels</a> and the <a href="/blog/frp-vessel-size-chart.html">vessel size chart</a>.</li><li><b>ETP and STP:</b> BOD, COD, TSS, oil and grease, pH and how the flow varies through the day. See <a href="/etp-plant.html">ETP plants</a> and <a href="/stp-plant.html">STP plants</a>.</li></ul>
+<h2>Common questions</h2><details><summary>How accurate are these calculators?</summary><p>They use the same steps an engineer uses for a first design: design flux and osmotic pressure for RO, resin capacity at the chosen salt level for softeners, and BOD loading and oxygen transfer for ETP and STP. They are meant for budgeting and comparing options. The final design needs a water analysis report.</p></details><details><summary>What size of RO plant do I need?</summary><p>Divide the daily requirement in litres by the running hours, then add 10 to 20 percent margin. For example, 10,000 litres a day in 10 hours needs 1,000 LPH, so with 10 percent margin you need 1,100 LPH.</p></details><details><summary>How do I calculate the resin quantity for a water softener?</summary><p>Multiply hardness in ppm by the litres treated between two regenerations and divide by 1,000 to get grams of hardness. Divide that by the resin capacity, about 50 grams per litre with 150 grams of salt per litre and a 10 percent margin. For 400 ppm and 5,000 litres this gives about 41 litres, rounded up to 45 litres.</p></details><details><summary>How much sewage does one person generate?</summary><p>For homes, water supply is normally taken as 135 litres per person per day and about 80 percent of it reaches the sewer. That is about 108 litres of sewage per person per day.</p></details><details><summary>Why does feed water TDS change the RO pump size?</summary><p>Higher TDS raises the osmotic pressure the pump has to overcome, and it also limits the recovery. Both increase the pump power for the same product flow.</p></details></section>
 </div>
 <footer>© Aqua Filtration System · WTPESTORE · <a href="/">wtpestore.co.in</a> · <a href="/catalogues.html">Catalogues</a></footer>
 
@@ -165,144 +107,9 @@ footer a{color:var(--navy)}
 (function(){try{var k='wtpe_src',s=JSON.parse(localStorage.getItem(k)||'null');if(!s||Date.now()-s.t>2592e6){var q=new URLSearchParams(location.search),r=document.referrer||'',h='';try{h=new URL(r).hostname}catch(e){}
 var v=q.get('utm_source')||(q.get('gclid')?'Google Ads':'')||(/wtpestore\.co\.in$/.test(h)?'':(/google\./.test(h)?'Google':/bing\./.test(h)?'Bing':/instagram/.test(h)?'Instagram':/facebook|fb\./.test(h)?'Facebook':/youtube/.test(h)?'YouTube':/indiamart/.test(h)?'IndiaMART':h?h:'Direct'));
 if(v)localStorage.setItem(k,JSON.stringify({v:v,t:Date.now(),l:location.pathname}))}}catch(e){}})();
-function wtpeSrc(){try{var s=JSON.parse(localStorage.getItem('wtpe_src')||'null');return s?s.v+(s.l?' → '+s.l:''):'Direct'}catch(e){return ''}}
-function show(id,btn){
-  document.querySelectorAll('.calc').forEach(function(c){c.classList.remove('on');});
-  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
-  document.getElementById('c-'+id).classList.add('on'); btn.classList.add('on');
-}
-function fmt(n){return Number(n).toLocaleString('en-IN',{maximumFractionDigits:1});}
-function row(k,v){return '<div class="rrow"><span>'+k+'</span><b>'+v+'</b></div>';}
-function waBtn(txt){
-  var msg='Hello WTPESTORE, I used your calculator. Sizing result:\n'+txt+'\nPlease send me a quotation.';
-  return '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/919899193589?text='+encodeURIComponent(msg)+'">📱 WhatsApp par Quotation lein</a>';
-}
-function leadBox(id,txt){
-  return '<div class="clead" style="margin-top:12px;background:#fff8e6;border:1px solid #ffd27a;border-radius:10px;padding:12px">'+
-   '<b style="color:#0B2A4A">📄 Is size ka price / quotation paayein</b>'+
-   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">'+
-   '<input id="'+id+'_nm" placeholder="Naam" style="padding:10px;border:1px solid #ccc;border-radius:8px">'+
-   '<input id="'+id+'_mb" type="tel" maxlength="10" placeholder="Mobile number*" style="padding:10px;border:1px solid #ccc;border-radius:8px">'+
-   '<input id="'+id+'_em" type="email" placeholder="Email (optional)" style="grid-column:1/-1;padding:10px;border:1px solid #ccc;border-radius:8px">'+
-   '<button onclick="calcLead(\''+id+'\')" style="grid-column:1/-1;background:#ff9900;border:0;border-radius:20px;padding:11px;font-weight:800;cursor:pointer">Quotation bhejo →</button></div>'+
-   '<div id="'+id+'_ok" style="display:none;margin-top:8px;color:#0b5d3b;font-weight:700">✓ Thank you! We will contact you shortly with the price.</div></div>';
-}
-var LAST_CALC={};
-function calcLead(id){
-  var no=(document.getElementById(id+'_mb').value||'').replace(/\D/g,'').slice(-10);
-  if(!/^[6-9]\d{9}$/.test(no)){alert('Sahi 10-digit mobile number daalein');return;}
-  var em=(document.getElementById(id+'_em').value||'').trim();
-  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){alert('Please enter a valid email address');return;}
-  var p={action:'lead',phone:no,name:document.getElementById(id+'_nm').value||'',email:em,interest:(LAST_CALC[id]||'Plant calculator').slice(0,200),source:'Calculator',page:location.href,via:wtpeSrc()};
-  var q=Object.keys(p).map(function(k){return k+'='+encodeURIComponent(p[k])}).join('&');
-  try{fetch('https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50ir3KD8WX66mNJTn4dhzOKYr1zkAv5w9aYlXD2dG/exec?'+q,{mode:'no-cors'})}catch(e){}
-  try{gtag('event','generate_lead',{page:'calculator'})}catch(e){}
-  document.getElementById(id+'_ok').style.display='block';
-}
-function out(id,title,rows,wa,note){
-  var el=document.getElementById(id); LAST_CALC[id]=wa;
-  el.innerHTML='<h3>'+title+'</h3>'+rows+leadBox(id,wa)+waBtn(wa)+(note?'<div class="note">'+note+'</div>':'');
-  el.classList.add('on');
-}
-
-/* ===== RO ===== */
-function calcRO(){
-  var d=+document.getElementById('ro_d').value||0,h=+document.getElementById('ro_h').value||10,tds=+document.getElementById('ro_tds').value||0;
-  if(!d){alert('Please enter the daily requirement');return;}
-  var lph=Math.ceil(d/h*1.2);   /* 20% margin */
-  var rec=tds>2000?0.6:(tds>1000?0.65:0.7);
-  var feed=Math.ceil(lph/rec), rej=feed-lph;
-  var models=[100,200,250,500,1000,2000,3000,5000,10000],m=models.find(function(x){return x>=lph;})||'10000+ (custom)';
-  var rows=row('Required plant capacity (20% margin)',fmt(lph)+' LPH')
-    +row('Suggested model','ZS-RO'+(typeof m==='number'?m:' Custom')+' ('+(typeof m==='number'?m+' LPH':m)+')')
-    +row('Expected recovery @ '+fmt(tds)+' TDS',Math.round(rec*100)+'%')
-    +row('Feed water needed',fmt(feed)+' LPH')
-    +row('Reject water (~)',fmt(rej)+' LPH');
-  out('r-ro','RO Plant Sizing Result',rows,'RO Plant: '+d+' L/day, '+h+' hrs, TDS '+tds+' → '+lph+' LPH (Model ZS-RO'+m+')','Antiscalant dosing (~3.5 ppm) and pre-treatment (MGF + ACF) recommended. High TDS par recovery kam hoti hai.');
-}
-
-/* ===== SOFTENER ===== */
-function calcSoft(){
-  var hd=+document.getElementById('s_h').value||0,d=+document.getElementById('s_d').value||0,r=+document.getElementById('s_r').value||1;
-  if(!hd||!d){alert('Please enter hardness and daily use');return;}
-  var resin=Math.max(25,Math.ceil(hd*d*r/55000));  /* 55 g CaCO3 per L resin */
-  var salt=Math.ceil(resin*0.15*10)/10;             /* ~150 g/L */
-  var VES=[['0844',8,44],['1054',10,54],['1354',13,54],['1465',14,65],['1665',16,65],['1865',18,65],['2160',21,60],['2469',24,69],['3072',30,72]];
-  var vessel='3072+',vvol=0,vfill=0;
-  for(var vi=0;vi<VES.length;vi++){
-    var vv=Math.PI*Math.pow(VES[vi][1]*2.54/2,2)*(VES[vi][2]*2.54)/1000;  /* litre */
-    if(resin<=vv*0.6){vessel=VES[vi][0];vvol=Math.round(vv);vfill=Math.round(resin/vv*100);break;}
-  }
-  var obr=Math.round(resin*55000/hd);
-  var rows=row('Resin required',fmt(resin)+' Litre')
-    +row('Suggested FRP vessel',vessel+(vvol?' ('+vvol+' L vessel, '+vfill+'% resin fill)':''))
-    +row('Salt per regeneration (~)',fmt(salt)+' kg')
-    +row('Output between regenerations (OBR)',fmt(obr)+' Litre')
-    +row('Regeneration cycle','Har '+r+' din');
-  out('r-soft','Softener Sizing Result',rows,'Softener: hardness '+hd+' ppm, '+d+' L/day → '+resin+'L resin, vessel '+vessel,'Vessel selection: resin volume ≤60% of vessel volume (40% freeboard backwash ke liye). Output hardness <5 ppm maani gayi hai.');
-}
-
-/* ===== DM ===== */
-function calcDM(){
-  var tds=+document.getElementById('dm_tds').value||0,d=+document.getElementById('dm_d').value||0,r=+document.getElementById('dm_r').value||1;
-  if(!tds||!d){alert('TDS aur daily requirement bharein');return;}
-  var load=tds*d*r/1000; /* g/cycle approx as CaCO3 */
-  var sac=Math.max(25,Math.ceil(load/50)); /* 50 g/L SAC */
-  var sba=Math.max(25,Math.ceil(load/35)); /* 35 g/L SBA */
-  var rows=row('Ionic load per cycle (~)',fmt(load)+' g as CaCO₃')
-    +row('SAC (Cation) resin',fmt(sac)+' Litre')
-    +row('SBA (Anion) resin',fmt(sba)+' Litre')
-    +row('Regenerants','HCl (~'+fmt(sac*0.08)+' kg) + NaOH (~'+fmt(sba*0.06)+' kg) per regen')
-    +row('Expected output quality','<10 µS/cm (two-bed); MB polisher se <1 µS/cm');
-  out('r-dm','DM Plant Sizing Result',rows,'DM Plant: TDS '+tds+', '+d+' L/day → SAC '+sac+'L + SBA '+sba+'L','Boiler/process grade ke liye MB (Mixed Bed) polisher add karein.');
-}
-
-/* ===== ETP ===== */
-function calcETP(){
-  var f=+document.getElementById('e_f').value||0,bod=+document.getElementById('e_bod').value||0;
-  if(!f||!bod){alert('Flow aur BOD bharein');return;}
-  var bodkg=f*bod/1000;
-  var eq=Math.ceil(f*10/24*10)/10;       /* 10 hr */
-  var aer=Math.ceil(bodkg/0.4*10)/10;    /* 0.4 kg BOD/m3/day loading */
-  var set=Math.ceil(f/24*2.5*10)/10;     /* 2.5 hr settling */
-  var rows=row('BOD load','~'+fmt(bodkg)+' kg/din')
-    +row('Equalization tank (10 hr)',fmt(eq)+' m³')
-    +row('Aeration tank (@0.4 kg BOD/m³/d)',fmt(aer)+' m³')
-    +row('Settling/clarifier (2.5 hr)',fmt(set)+' m³')
-    +row('Air blower (thumb)','~'+fmt(bodkg*60)+' m³/hr air');
-  out('r-etp','ETP Basic Sizing Result',rows,'ETP: '+f+' KLD, BOD '+bod+' → Aeration '+aer+' m3, EQ '+eq+' m3','COD/oil/pH ke hisab se primary treatment (screening, oil trap, flash mixer) alag se. Yeh sirf biological section ka basic size hai.');
-}
-
-/* ===== STP ===== */
-function calcSTP(){
-  var p=+document.getElementById('st_p').value||0,fd=+document.getElementById('st_f').value||0;
-  var f=fd||Math.ceil(p*135/1000*10)/10;
-  if(!f){alert('Log ya flow bharein');return;}
-  var eq=Math.ceil(f*8/24*10)/10;
-  var aer=Math.ceil(f*7/24*10)/10;   /* 7 hr HRT MBBR */
-  var set=Math.ceil(f/24*2.5*10)/10;
-  var models=[5,10,15,20,25,30,50,75,100,150,200],m=models.find(function(x){return x>=f;})||Math.ceil(f);
-  var rows=row('Design flow',fmt(f)+' KLD'+(p&&!fd?' ('+p+' log × 135 LPD)':''))
-    +row('Suggested STP capacity',fmt(m)+' KLD')
-    +row('Equalization tank (8 hr)',fmt(eq)+' m³')
-    +row('MBBR aeration tank (7 hr HRT)',fmt(aer)+' m³ (media 40–50% fill)')
-    +row('Settling tank (2.5 hr)',fmt(set)+' m³');
-  out('r-stp','STP Sizing Result',rows,'STP: '+(p?p+' persons, ':'')+f+' KLD → '+m+' KLD MBBR plant','To meet NGT norms for treated water, a pressure sand filter + ACF + chlorination is added.');
-}
-
-/* ===== UF ===== */
-function calcUF(){
-  var f=+document.getElementById('u_f').value||0,per=+document.getElementById('u_m').value;
-  if(!f){alert('Please enter the required LPH');return;}
-  var n=Math.ceil(f/per);
-  var pump=Math.ceil(f*1.25);
-  var rows=row('Membrane modules required',n+' × '+(per==300?'4046':'8060'))
-    +row('Feed pump capacity (25% margin)',fmt(pump)+' LPH')
-    +row('Backwash provision','~2× filtration flux (auto/manual valve)')
-    +row('CIP tank','200–500 L (citric/NaOCl cleaning)');
-  out('r-uf','UF Plant Sizing Result',rows,'UF: '+f+' LPH → '+n+' modules '+(per==300?'4046':'8060'),'Feed turbidity <5 NTU chahiye — zyada ho to pre-filter (MGF/disc filter) lagayein.');
-}
 </script>
+<script src="/plant-calc.js?v=1"></script>
+<script src="/plant-calc-ui.js?v=1"></script>
 <script>
 /* PWA: service worker + install button */
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});});}
