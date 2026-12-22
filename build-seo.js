@@ -1817,10 +1817,11 @@ function writeOpenAIFeed(list) {
   const lines = [], seen = new Set();
   const money = n => (Math.round(n * 100) / 100).toFixed(2) + ' INR';
   const one = (p, link, id) => {
-    if (!(p.p > 0) || (p.ship == null && p.freight == null) || !/^https?:\/\//.test(p.img || '') || !p.make) return;
+    /* shipping OpenAI feed mein optional hai - freight-extra wale products bhi jayenge */
+    if (!(p.p > 0) || !/^https?:\/\//.test(p.img || '') || !p.make) return;
     if (seen.has(id)) return; seen.add(id);
     const model = p.model || extractModel(p.n);
-    const desc = (p.spec ? p.spec + '. ' : '') + p.n + ' by ' + p.make + '. ' + (priceUnit(p) ? 'Price is per ' + priceUnit(p) + ' and includes GST;' : 'Price includes GST;') + ' Courier/freight extra as shown on the product page. Genuine product with GST invoice, dispatched pan-India from Faridabad.';
+    const desc = (p.spec ? p.spec + '. ' : '') + p.n + ' by ' + p.make + '. ' + (priceUnit(p) ? 'Price is per ' + priceUnit(p) + ' and includes GST;' : 'Price includes GST;') + ((p.ship == null && p.freight == null) ? ' Freight extra at actual, quoted on enquiry.' : ' Courier/freight extra as shown on the product page.') + ' Genuine product with GST invoice, dispatched pan-India from Faridabad.';
     const r = { item_id: String(id).slice(0, 100), title: p.n.slice(0, 150), description: desc.slice(0, 5000), url: link,
       brand: p.make, seller_name: 'WTPESTORE (Aqua Filtration System)', image_url: p.feedImg || p.img,
       price: money(inclGst(p)), availability: 'in_stock', ...(priceUnit(p) ? { unit_pricing_measure: '1 ' + priceUnit(p) } : {}), condition: 'new', target_countries: ['IN'], store_country: 'IN',
