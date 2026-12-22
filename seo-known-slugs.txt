@@ -81,6 +81,10 @@
 activated-carbon-i-v-550-600-packing-25kgs
 activated-carbon-i-v-850-900-packing-25kgs
 adaptor-2-5-x-4-for-top-mounted-mpv
+agitator-0-5-hp-with-gear-motor-1-m-shaft-for-chemical-tank
+agitator-1-5-hp-with-gear-motor-2-m-shaft-for-chemical-tank
+agitator-1-hp-with-gear-motor-1-m-shaft-for-chemical-tank
+agitator-2-hp-with-gear-motor-2-m-shaft-for-chemical-tank
 air-release-valve-25nb-for-mag-flowmeters
 alfa-u-v-purifiers
 alfa-u-v-purifiers-ecs04l
@@ -169,6 +173,14 @@ astero-uf-nxt-i
 astero-uf-nxt-i-plus-with-4-contactors
 astero-wastewater-nxt-2-0-with-energy-meter
 bag-filter-filtrouno-nylon-mesh-100-micron-size-2-long
+basket-centrifuge-12-inch-top-discharge-for-solid-liquid-separation
+basket-centrifuge-15-inch-top-discharge-for-solid-liquid-separation
+basket-centrifuge-18-inch-top-discharge-for-solid-liquid-separation
+basket-centrifuge-24-inch-top-discharge-for-solid-liquid-separation
+basket-centrifuge-30-inch-top-discharge-for-solid-liquid-separation
+basket-centrifuge-36-inch-top-discharge-for-solid-liquid-separation
+belt-oil-skimmer-0-5-hp-for-etp-oil-and-grease-removal
+belt-oil-skimmer-1-hp-for-etp-oil-and-grease-removal
 black-level-switch-n-c-type-with-2-mtr-wire
 blind-cond-transmitter-smart-series-24v-dc-4-20-ma-o-p-with-sensor
 blind-orp-transmitter-smart-series-24v-dc-4-20-ma-o-p-with-sensor
@@ -706,6 +718,7 @@ rotameter-f600sa-flow-range-100-to-600-lph-i-o-15nb-m
 rotameter-f7500-flow-range-500-to-7-500-lph-i-o-40nb-m
 s-d-i-kit-with-50-filter-papers
 s-d-i-papers-price-per-50-papers
+screw-pump-1-m3-hr-1000-lph-progressive-cavity-for-sludge-transfer
 sensor-for-ci-350-ci-550-with-3mtr-cable
 sensor-for-ct650-with-5mtr-cable
 side-mounted-6-port-multiport-valves-blue-color
