@@ -39,7 +39,7 @@
 <url><loc>https://www.wtpestore.co.in/blog-industrial-ro-plant-guide.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog-borewell-water-tds-guide.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/products.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/zeroscale-chemicals.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/zeroscale-chemicals.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/ro-antiscalant.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/ro-membrane-cleaner-acidic.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/ro-membrane-cleaner-alkaline.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
@@ -54,11 +54,11 @@
 <url><loc>https://www.wtpestore.co.in/cooling-tower-oxidizing-biocide.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/cooling-tower-non-oxidizing-biocide.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/cooling-tower-algaecide.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/ro-chemicals.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/boiler-chemicals.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/cooling-tower-chemicals.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/ro-chemicals.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/boiler-chemicals.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/cooling-tower-chemicals.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/absolute-vs-nominal-micron.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/blog/antiscalant-dosing-calculation.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/blog/antiscalant-dosing-calculation.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/astero-11nxt-vs-13nxt-vs-33nxt.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/bag-filter-kab-behtar-hai.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/boiler-oxygen-scavenger-kyun.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -99,7 +99,7 @@
 <url><loc>https://www.wtpestore.co.in/blog/housing-se-leakage-o-ring.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/level-switch-dosing-pump-mein-kyun-zaroori.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/manual-vs-automatic-mpv.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
-<url><loc>https://www.wtpestore.co.in/blog/membrane-cip-cleaning.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.wtpestore.co.in/blog/membrane-cip-cleaning.html</loc><lastmod>2026-12-22</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/membrane-life-kaise-badhayein.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/motorised-vs-solenoid-dosing-pump.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.wtpestore.co.in/blog/mpv-backwash-troubleshooting.html</loc><lastmod>2026-12-02</lastmod><priority>0.8</priority></url>
@@ -847,7 +847,6 @@
 <url><loc>https://www.wtpestore.co.in/products/everest-tds-meter-panel-mounted-esi-tdm-204.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/everest/everest-tds-meter.jpg</image:loc></image:image></url>
 <url><loc>https://www.wtpestore.co.in/products/everest-do-meter-do-130-dissolved-oxygen.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/everest/everest-do-meter.jpg</image:loc></image:image></url>
 <url><loc>https://www.wtpestore.co.in/products/everest-digital-conductivity-meter-esi-dcm-502.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/everest/everest-conductivity-meter.jpg</image:loc></image:image></url>
-<url><loc>https://www.wtpestore.co.in/products/filter-press-10-x-10-inch-10-chambers-pp-recessed-plates-with-hydraulic-power-pa.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/filter-press/filter-press-10x10-pp-plates.jpg</image:loc></image:image></url>
 <url><loc>https://www.wtpestore.co.in/products/tiens-fruit-and-vegetable-purifier-tq-d41.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/img/tiens-fruit-vegetable-purifier-tq-d41.jpg</image:loc></image:image></url>
 <url><loc>https://www.wtpestore.co.in/products/aquaguard-select-asf-3000-sediment-filter.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/img/m/xeacb46aab9c7.jpg</image:loc></image:image></url>
 <url><loc>https://www.wtpestore.co.in/products/aquaguard-asf-3000-plus-sediment-filter.html</loc><lastmod>2026-12-22</lastmod><priority>0.6</priority><image:image><image:loc>https://www.wtpestore.co.in/img/m/x45b8824ab63a.jpg</image:loc></image:image></url>
