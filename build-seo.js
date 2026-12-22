@@ -2069,6 +2069,7 @@ function writeChemPrices(rows) {
     (byCode[String(ch.code).toUpperCase()] || []).forEach(p => { CHEM_MAP[p.slug] = '/' + f; });
     const packs = (byCode[String(ch.code).toUpperCase()] || []).filter(p => p.p > 0);
     const kg = n => { const m = String(n).match(/(\d+(?:\.\d+)?)\s*(kg|ltr|l|litre)\b/i); return m ? m[1] + ' ' + m[2].toLowerCase() : n; };
+    const perKg = p => { const m = String(kg(p.n)).match(/^([\d.]+) kg$/); return m && +m[1] > 0 ? '<br><small>' + rupee(Math.round(p.p / +m[1] * 100) / 100) + ' per kg</small>' : ''; };
     packs.sort((a, b) => (parseFloat(kg(a.n)) || 0) - (parseFloat(kg(b.n)) || 0));
     packs.forEach(p => CHEM_FEED.push({ p: p, link: SITE + '/' + f }));
     let box = '', ld = '';
@@ -2078,8 +2079,8 @@ function writeChemPrices(rows) {
         const gst = p.gst != null ? p.gst : 18, disp = p.disp != null ? p.disp : null;
         const btn = sell(p)
           ? `<button class="zc-add" data-k="${esc(p.k)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${gst}" data-disp="${disp == null ? '' : disp}" data-img="${esc(p.img || '')}" onclick="if(window.wtpeAddFromBtn)wtpeAddFromBtn(this)">🛒 Add to Cart</button>`
-          : `<a class="zc-add" href="https://wa.me/919899193589?text=${encodeURIComponent('Namaste WTPESTORE, mujhe ' + p.n + ' chahiye.')}" target="_blank" rel="noopener">💬 Order</a>`;
-        return `<tr><td><b>${esc(kg(p.n))}</b></td><td>${rupee(p.p)} <small>+ ${gst}% GST</small></td><td>${disp != null ? 'Dispatch in ' + disp + ' day' + (disp == 1 ? '' : 's') : ''}</td><td>${btn}</td></tr>`;
+          : `<a class="zc-add" href="https://wa.me/919899193589?text=${encodeURIComponent('Hello WTPESTORE, I would like to order ' + p.n + '.')}" target="_blank" rel="noopener">💬 Order</a>`;
+        return `<tr><td><b>${esc(kg(p.n))}</b></td><td>${rupee(p.p)} <small>+ ${gst}% GST</small>${perKg(p)}</td><td>${disp != null ? 'Dispatch in ' + disp + ' day' + (disp == 1 ? '' : 's') : ''}</td><td>${btn}</td></tr>`;
       }).join('');
       box = `<div class="zc-price"><div class="zc-h">Price &amp; pack size</div><table>${rowsH}</table><div class="zc-n">Prices exclude GST. GST invoice with every order · pan-India dispatch from Faridabad.</div></div>
 <style>.zc-price{margin:16px 0;border:1px solid #d5d9d9;border-radius:10px;padding:12px 14px;background:#fff}.zc-h{font-weight:700;color:#0B2A4A;margin-bottom:6px}.zc-price table{width:100%;border-collapse:collapse}.zc-price td{padding:8px 6px;border-top:1px solid #eee;font-size:14px;vertical-align:middle}.zc-price small{color:#565959}.zc-add{background:#ff9900;color:#111;border:0;border-radius:20px;padding:7px 12px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-block}.zc-n{font-size:12px;color:#565959;margin-top:6px}@media(max-width:560px){.zc-price td{display:block;border:0;padding:3px 0}.zc-price tr{display:block;border-top:1px solid #eee;padding:6px 0}}</style>`;
