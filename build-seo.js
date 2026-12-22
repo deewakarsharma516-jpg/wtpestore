@@ -194,7 +194,11 @@ const slug = n => String(n || '').toLowerCase().replace(/&/g, ' and ').replace(/
 const rupee = n => { n = Number(n || 0); return '₹' + n.toLocaleString('en-IN', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
 /* GST-inclusive price — Google Merchant Center (India) ko GST sahit price chahiye, aur page par bhi wahi dikhna chahiye */
 const gstOf = p => (p.gst == null ? 18 : p.gst);
-const inclGst = (p, amt) => Math.round((amt == null ? p.p : amt) * (100 + gstOf(p))) / 100;
+const inclGst = (p, amt) => {
+  const v = Math.round((amt == null ? p.p : amt) * (100 + gstOf(p))) / 100;
+  /* MOP (GST sahit) se nikale price: ₹59,990.02 jaisa paise ka farak poore rupaye par */
+  return Math.abs(v - Math.round(v)) < 0.05 ? Math.round(v) : v;
+};
 
 /* ---------- Sheet ki aam galtiyan apne aap sudhaaro (Sheet nahi badalti) ----------
    CAT_FIXES  : ek hi category do tarah likhi ho -> ek naam
