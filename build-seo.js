@@ -375,6 +375,11 @@ const PRICE_LISTS = [
     intro: 'Latest prices of industrial and commercial RO (reverse osmosis) plants from 100 LPH upwards, supplied, installed and commissioned by Aqua Filtration System, Faridabad.' },
   { file: 'water-softener-price-list.html', h: 'Water Softener Price List', short: 'water softener', perItemFaq: true,
     test: p => /SOFTENER/i.test(p.c),
+    acc: p => /\bsalt\b|relay module|pre-?filter|booster pump|\bkit\b|spare/i.test(p.n), accH: 'Softener accessories and spares', useCol: true,
+    title: (yr, lo) => `Water Softener Price in India ${yr}: Models from ${rupee(Math.round(lo))} | WTPESTORE`,
+    desc: (yr, n, lo, hi) => `Water softener price list ${yr}: ${n} models for homes, buildings and industry, ${rupee(Math.round(lo))} to ${rupee(Math.round(hi))} + GST. Compare flow and use, get the best price.`,
+    extraFaq: [['Which water softener size do I need?', 'It depends on your daily water use, hardness (ppm) and peak flow. As a guide, check the maximum flow and suggested use shown for each model in the list, or enter your water hardness and daily use in our free softener calculator. You can also send us your water report and we will suggest a model.'],
+      ['Which water softener is suitable for a building or society?', 'Multi-storey buildings, hotels and societies need a higher flow and more resin than a home. See the higher flow models in the list, and share the number of flats, water hardness and tank size so we can size it correctly.']],
     intro: 'Latest prices of domestic, commercial and industrial water softeners — ZeroScale and Eureka Forbes (authorised distributor) — with GST invoice.' },
   { file: 'flow-meter-price-list.html', h: 'Flow Meter & Rotameter Price List', short: 'flow meter',
     test: p => /FLOW ?METER|ROTAMETER/i.test(p.c) || (/flow meter|rotameter/i.test(p.n) && !/sensor only|spare/i.test(p.n)),
@@ -402,21 +407,28 @@ function buildPriceLists(P) {
   const yr = new Date().getFullYear();
   const upd = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
   const made = [];
-  const renderPL = (L, items, othersHtml) => {
+  const renderPL = (L, all, othersHtml) => {
+    /* accessories (salt, kit, pre-filter) alag table mein — warna "₹296 se" jaisa galat daam dikhta hai */
+    const accs = L.acc ? all.filter(L.acc) : [], items = accs.length && accs.length < all.length - 1 ? all.filter(p => !L.acc(p)) : all;
+    const accItems = items === all ? [] : accs;
+    const specOf = (p, re) => { const l = String(p.spec || '').split('\n').find(x => re.test(x)); return l ? l.replace(/^[^:]*:\s*/, '') : ''; };
+    const useCell = p => { const fl = specOf(p, /^(max\.? input )?flow( rate)?\s*:/i), us = specOf(p, /^application\s*:/i); return `<td>${esc([fl ? 'Up to ' + fl.replace(/^up to /i, '') : '', us].filter(Boolean).join(' · ') || '—')}</td>`; };
     const lo = items[0].p, hi = items[items.length - 1].p;
     const row = p => {
       const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
       const mk = [p.make, p.model].filter(Boolean).join(' / ');
-      return `<tr><td>${nm}</td><td>${esc(mk || '—')}</td><td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td></tr>`;
+      return `<tr><td>${nm}</td>${L.useCol ? '' : `<td>${esc(mk || '—')}</td>`}<td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td>${L.useCol ? useCell(p) : ''}</tr>`;
     };
-    const title = `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
-    const desc = `${L.h} ${yr}: ${items.length} models from ${rupee(lo)} to ${rupee(hi)} + GST. Updated ${upd}. Aqua Filtration System, Faridabad. Call / WhatsApp +91 99106 46957.`;
+    const rowsHtml = a => a.map(row).join('\n').replace(/<td>/g, '<td style="padding:9px 10px;border-top:1px solid #eef1f3">').replace(/<td class="pr" style="white/g, '<td class="pr" style="padding:9px 10px;border-top:1px solid #eef1f3;white');
+    const title = L.title ? L.title(yr, lo) : `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
+    const desc = L.desc ? L.desc(yr, items.length, lo, hi) : `${L.h} ${yr}: ${items.length} models from ${rupee(lo)} to ${rupee(hi)} + GST. Updated ${upd}. Aqua Filtration System, Faridabad. Call / WhatsApp +91 99106 46957.`;
     const faq = [
       [`What is the price of a ${L.short} in ${yr}?`, `${L.h.replace(' Price List', '')} prices at WTPESTORE currently range from ${rupee(lo)} to ${rupee(hi)} plus GST, depending on model and capacity. This list was last updated on ${upd}.`],
       [`Are these prices inclusive of GST?`, `No. Prices are exclusive of GST (usually 18%). Freight / courier charges are extra and depend on your location.`],
       [`Where can I buy a ${L.short} in Faridabad / Delhi NCR?`, `Aqua Filtration System (WTPESTORE), B-198, Royal Plaza, Near Domino's, Green Field, Sector 43, Faridabad, Haryana 121003. Phone +91 99106 46950, +91 99106 46957, WhatsApp +91 98991 93589. We deliver across India.`],
       [`Do you supply outside India?`, `Yes. Export enquiries are welcome — see our export page or WhatsApp us for a quotation in USD.`]
     ];
+    if (L.extraFaq) faq.splice(2, 0, ...L.extraFaq);
     /* Har model ka seedha sawaal-jawab ("1000 LPH RO plant ka price?") — AI aur Google ke liye */
     if (L.perItemFaq) items.slice(0, 14).forEach(p => {
       const u = priceUnit(p);
@@ -427,18 +439,22 @@ function buildPriceLists(P) {
 <h1>${esc(L.h)} ${yr}</h1>
 <p class="lede">${esc(L.intro)} <b>${items.length} models</b>, from <b>${rupee(lo)}</b> to <b>${rupee(hi)}</b> + GST. <span style="color:#565959">Last updated: ${upd}.</span></p>
 <div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
-<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th><th style="padding:10px">Make / Model</th><th style="padding:10px">Price</th></tr></thead>
-<tbody>${items.map(row).join('\n').replace(/<td>/g, '<td style="padding:9px 10px;border-top:1px solid #eef1f3">').replace(/<td class="pr" style="white/g, '<td class="pr" style="padding:9px 10px;border-top:1px solid #eef1f3;white')}</tbody></table></div>
+<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th style="padding:10px">Flow and use</th>' : ''}</tr></thead>
+<tbody>${rowsHtml(items)}</tbody></table></div>
+${accItems.length ? `<h2 style="font-size:18px;color:#0B2A4A">${esc(L.accH)}</h2>
+<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
+<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th style="padding:10px">Use</th>' : ''}</tr></thead>
+<tbody>${rowsHtml(accItems)}</tbody></table></div>` : ''}${L.useCol ? '<p>Not sure which size you need? <a href="/plant-calculators.html"><b>Use the free softener calculator</b></a>.</p>' : ''}
 <p style="font-size:13px;color:#565959">Prices are exclusive of GST and freight, and are subject to change. Please confirm the final price on WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> before ordering.</p>
 <section style="background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:16px 18px;margin:18px 0"><h2 style="font-size:18px;color:#0B2A4A;margin-bottom:8px">Frequently Asked Questions</h2>
 ${faq.map(([q, a]) => `<details style="border-bottom:1px solid #eef1f3;padding:9px 0"><summary style="font-weight:600;cursor:pointer">${esc(q)}</summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</section>
 <p>${othersHtml}</p>`;
     const ld = `<script type="application/ld+json">${JSON.stringify([
-      { "@context": "https://schema.org", "@type": "ItemList", "name": `${L.h} ${yr}`, "numberOfItems": items.length,
-        "itemListElement": items.filter(p => STATIC_SLUGS.has(p.slug)).slice(0, 100).map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/products/" + p.slug + ".html" })) },
+      { "@context": "https://schema.org", "@type": "ItemList", "name": `${L.h} ${yr}`, "numberOfItems": all.length,
+        "itemListElement": items.concat(accItems).filter(p => STATIC_SLUGS.has(p.slug)).slice(0, 100).map((p, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/products/" + p.slug + ".html" })) },
       { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) }
     ])}</script>`;
-    fs.writeFileSync(L.file, shell(title, desc, SITE + '/' + L.file, body.replace('<nav class="bc">', '<!-- wtpe-pl-auto --><nav class="bc">'), ld));
+    fs.writeFileSync(L.file, shell(title, desc, SITE + '/' + L.file, body.replace('<nav class="bc">', '<!-- wtpe-pl-auto --><nav class="bc">'), ld + '<script src="/lead-form.js" defer></script>'));
     made.push(L.file + ' (' + items.length + ')');
   };
   const hubLink = `<a href="/price-list.html"><b>All price lists (${yr})</b></a>`;

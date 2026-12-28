@@ -234,6 +234,7 @@
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null; if(!a) return;
     var h = a.getAttribute('href') || '';
     if(/^tel:/i.test(h) || /wa\.me|api\.whatsapp\.com|whatsapp:\/\//i.test(h)) wtpeConv('contact');
+    if(!window.WTPE_CLICKS){ var k = /^tel:/i.test(h) ? 'call_click' : /wa\.me\/\d|api\.whatsapp\.com\/send\/?\?phone/i.test(h) ? 'whatsapp_click' : ''; if(k) try{ gtag('event', k, { page_path: location.pathname }); }catch(e){} }
   }, true);
 })();
 
