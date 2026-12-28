@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex"><title>Pay Aqua Filtration System | WTPESTORE</title>
+<link rel="canonical" href="https://www.wtpestore.co.in/payment.html">
+<script>
+/* Short payment link: /pay?10000  or  /pay?10000/PI-101  or  /pay?amt=10000&ref=PI-101  ->  payment.html */
+(function(){
+  var s=location.search.slice(1),q=new URLSearchParams(location.search),a=q.get('amt')||'',r=q.get('ref')||'';
+  if(!a&&s){var m;try{m=decodeURIComponent(s.split('&')[0].replace(/=$/,''));}catch(e){m='';}m=/^([\d,]+(?:\.\d{1,2})?)(?:\/(.*))?$/.exec(m);if(m){a=m[1];r=m[2]||'';}}
+  a=a.replace(/,/g,'');if(!/^\d+(\.\d{1,2})?$/.test(a))a='';
+  var p=[];if(a)p.push('amt='+a);if(r)p.push('ref='+encodeURIComponent(r.slice(0,60)));
+  location.replace('/payment.html'+(p.length?'?'+p.join('&'):''));
+})();
+</script></head><body><p><a href="/payment.html">Continue to secure payment</a></p></body></html>
