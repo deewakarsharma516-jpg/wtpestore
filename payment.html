@@ -89,9 +89,9 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
         <div class="rzgrid">
           <input id="rzName" placeholder="Your name*" autocomplete="name">
           <input id="rzPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="Mobile number*" autocomplete="tel">
-          <input id="rzEmail" type="email" placeholder="Email (receipt ke liye)" autocomplete="email">
+          <input id="rzEmail" type="email" placeholder="Email (for receipt)" autocomplete="email">
         </div>
-        <div class="rzsum" id="rzSum">Upar amount daalein</div>
+        <div class="rzsum" id="rzSum">Enter the amount above</div>
         <button class="rzbtn" id="rzBtn" onclick="rzPay()">🔒 Pay securely</button>
         <div class="rzmsg" id="rzMsg" hidden></div>
       </div>
@@ -118,7 +118,7 @@ body{font-family:'Inter',Arial,sans-serif;background:#eef1f3;color:#0f1111;min-h
 
     <!-- Confirm -->
     <div class="sec">
-      <h2>✅ Payment ke baad</h2>
+      <h2>✅ After payment</h2>
       <div class="sub">After paying, please send us a screenshot so we can confirm.</div>
       <a class="btn wa" id="walink" href="#" target="_blank" rel="noopener">💬 Paid — Send Screenshot on WhatsApp</a>
       <div class="note">⚠️ Before paying, please check that the payee name is <b>"Aqua Filtration System"</b>. Do not send money to anyone else.</div>
@@ -226,11 +226,13 @@ function wtpSendTo(title,url){
   d.innerHTML='<div style="background:#fff;border-radius:14px;max-width:390px;width:100%;padding:20px;font-family:Inter,system-ui,Arial,sans-serif">'
    +'<div style="font-size:16px;font-weight:800;color:#0b2545;margin-bottom:4px">📤 Share payment link</div>'
    +'<div style="font-size:12.5px;color:#666;margin-bottom:12px;line-height:1.4">'+String(title||'').replace(/[<>]/g,'').slice(0,90)+'</div>'
-   +'<label style="font-size:12.5px;font-weight:600;color:#333">Customer ka WhatsApp number</label>'
+   +'<label style="font-size:12.5px;font-weight:600;color:#333">Customer WhatsApp number</label>'
    +'<div style="display:flex;gap:8px;margin:6px 0 14px"><span style="padding:11px 10px;background:#f1f5f9;border-radius:9px;font-size:14px;font-weight:700">+91</span>'
    +'<input id="wtpSendNo" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit number" style="flex:1;padding:11px;border:1.5px solid #d5d9d9;border-radius:9px;font-size:15px;font-family:inherit"></div>'
    +'<div style="display:flex;gap:8px"><button onclick="wtpSendGo()" style="flex:1;background:#25d366;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">💬 Send on WhatsApp</button>'
-   +'<button onclick="document.getElementById(\'wtpSendOv\').remove()" style="background:#f1f5f9;border:none;border-radius:10px;padding:12px 14px;cursor:pointer;font-family:inherit">✖</button></div></div>';
+   +'<button onclick="document.getElementById(\'wtpSendOv\').remove()" style="background:#f1f5f9;border:none;border-radius:10px;padding:12px 14px;cursor:pointer;font-family:inherit">✖</button></div>'
+   +'<div style="display:flex;gap:8px;margin-top:8px"><button onclick="wtpSendAny()" style="flex:1;background:#0b2545;color:#fff;border:none;border-radius:10px;padding:12px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit">Share on any app</button>'
+   +'<button onclick="wtpCopyShort(this)" style="flex:1;background:#fff;color:#0b2545;border:1.5px solid #0b2545;border-radius:10px;padding:12px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit">Copy short link</button></div></div>';
   d.onclick=function(e){if(e.target===d)d.remove();};
   document.body.appendChild(d);
   window._wtpSendMsg=String(title||'')+'\n'+url;
@@ -240,22 +242,27 @@ function wtpSendTo(title,url){
 function wtpSendGo(){
   var v=(document.getElementById('wtpSendNo')||{}).value||'';
   var n=v.replace(/[^0-9]/g,''); if(n.length===12&&n.indexOf('91')===0)n=n.slice(2);
-  if(!/^[6-9][0-9]{9}$/.test(n)){alert('Sahi 10-digit number daalein');return;}
+  if(!/^[6-9][0-9]{9}$/.test(n)){alert('Please enter a valid 10 digit number.');return;}
   window.open('https://wa.me/91'+n+'?text='+encodeURIComponent(window._wtpSendMsg),'_blank');
   var o=document.getElementById('wtpSendOv'); if(o)o.remove();
 }
+/* Chhota link: /pay?10000/PI-101 */
+function payShort(){
+  var a=parseFloat((document.getElementById('amt')||{}).value||0)||0, ref=((document.getElementById('payref')||{}).value||'').trim();
+  return 'https://www.wtpestore.co.in/pay'+(a>0?'?'+(Math.round(a*100)/100)+(ref?'/'+encodeURIComponent(ref).replace(/%2F/g,'/'):''):(ref?'?ref='+encodeURIComponent(ref):''));
+}
+function wtpSendAny(){ var m=window._wtpSendMsg; if(navigator.share)navigator.share({text:m}).catch(function(){}); else window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank'); }
+function wtpCopyShort(b){ var u=payShort(),ok=function(){b.textContent='Copied';}; if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok).catch(function(){prompt('Copy this link:',u);}); else prompt('Copy this link:',u); }
 /* Payment ka poora message banao (amount ho to uske saath) */
 function payMsg(){
   var a=parseFloat((document.getElementById('amt')||{}).value||0)||0;
   var ref=((document.getElementById('payref')||{}).value||'').trim();
-  var m='Namaste! 🙏\nWTPESTORE — powered by Aqua Filtration System\n\n';
-  if(ref)m+='Ref: '+ref+'\n';
-  if(a>0)m+='Payable Amount: ₹'+a.toLocaleString('en-IN')+'\n';
-  m+='\n💳 Online payment link (UPI / Card / NetBanking):\n'
-   +'https://www.wtpestore.co.in/payment.html'+(a>0?('?amt='+a):'')+(ref?('&ref='+encodeURIComponent(ref)):'')
-   +'\n\n🏦 Bank: Axis Bank · IFSC UTIB0002693'
-   +'\n\nPayment ke baad screenshot bhej dein — hum turant confirm kar denge.'
-   +'\nQuery: 9899193589';
+  var m='Dear Sir/Madam,\n\nPlease use the secure link below to make your payment to Aqua Filtration System (WTPESTORE).\n\n';
+  if(ref)m+='Reference: '+ref+'\n';
+  if(a>0)m+='Amount: ₹'+a.toLocaleString('en-IN')+'\n';
+  m+='\nPay here (Card / Net Banking / UPI):\n'+payShort()
+   +'\n\nOnline payment charges of 2.36% apply. Bank transfer and UPI QR are available on the same page without this charge.'
+   +'\n\nPlease share the payment reference after paying.\nWhatsApp: +91 98991 93589';
   return m;
 }
 function copyPayMsg(){
@@ -265,7 +272,7 @@ function copyPayMsg(){
 }
 function sendPayLink(){
   window._wtpSendMsg=payMsg();
-  wtpSendTo('Payment link + UPI details','');
+  wtpSendTo(payShort(),'');
   window._wtpSendMsg=payMsg();
 }
 /* URL se amount/ref auto-fill (customer ko bheja hua link) */
@@ -297,7 +304,7 @@ var RZ_URL='https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50
 function rzInr(n){return '₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function rzCalc(){var a=Math.round((parseFloat((document.getElementById('amt')||{}).value)||0)*100);if(!(a>=100))return null;var t=Math.round(a/(1-RZ_FEE/100));return {a:a/100,f:(t-a)/100,t:t/100};}
 function rzSummary(){var c=rzCalc(),el=document.getElementById('rzSum'),b=document.getElementById('rzBtn');if(!el)return;
-  if(!c){el.innerHTML='Upar amount daalein (kam se kam ₹1)';b.textContent='🔒 Pay securely';return;}
+  if(!c){el.innerHTML='Enter the amount above (minimum ₹1)';b.textContent='🔒 Pay securely';return;}
   el.innerHTML='Amount: '+rzInr(c.a)+'<br>Online payment charges ('+RZ_FEE+'%): '+rzInr(c.f)+'<br>Total: <b>'+rzInr(c.t)+'</b>';b.textContent='🔒 Pay '+rzInr(c.t)+' securely';}
 function rzMsg(t,ok){var m=document.getElementById('rzMsg');m.hidden=false;m.className='rzmsg '+(ok?'ok':'err');m.innerHTML=t;}
 function rzJsonp(params,cb){var n='rzcb'+Date.now()+Math.floor(Math.random()*1e4),s=document.createElement('script'),done=false;
@@ -309,20 +316,20 @@ function rzLoad(cb){if(window.Razorpay)return cb();var s=document.createElement(
 function rzBusy(b){var x=document.getElementById('rzBtn');x.disabled=b;if(!b)rzSummary();else x.textContent='Please wait…';}
 function rzPay(){
   var c=rzCalc(),nm=document.getElementById('rzName').value.trim(),ph=document.getElementById('rzPhone').value.replace(/\D/g,'').slice(-10),em=document.getElementById('rzEmail').value.trim(),ref=(document.getElementById('payref')||{}).value||'';
-  if(!c){rzMsg('Pehle upar amount daalein.',false);document.getElementById('amt').focus();return;}
-  if(nm.length<2){rzMsg('Apna naam daalein.',false);return;}
-  if(!/^[6-9]\d{9}$/.test(ph)){rzMsg('Sahi 10-digit mobile number daalein.',false);return;}
-  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){rzMsg('Email sahi nahi lag raha.',false);return;}
+  if(!c){rzMsg('Please enter the amount first.',false);document.getElementById('amt').focus();return;}
+  if(nm.length<2){rzMsg('Please enter your name.',false);return;}
+  if(!/^[6-9]\d{9}$/.test(ph)){rzMsg('Please enter a valid 10 digit mobile number.',false);return;}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){rzMsg('Please enter a valid email address.',false);return;}
   document.getElementById('rzMsg').hidden=true;rzBusy(true);
   rzJsonp({action:'invoicePay',amt:c.a,name:nm,phone:ph,email:em,ref:ref.trim()},function(r){
-    if(!r||!r.ok){rzMsg(r&&r.error?r.error:'Payment shuru nahi ho paya.',false);rzBusy(false);return;}
+    if(!r||!r.ok){rzMsg(r&&r.error?r.error:'Payment could not start. Please try again.',false);rzBusy(false);return;}
     rzLoad(function(){
       var opt={key:r.rzp.key,order_id:r.rzp.order_id,amount:r.rzp.amount,currency:'INR',name:'WTPESTORE',description:(ref?ref+' · ':'')+'Aqua Filtration System',
         prefill:{name:nm,contact:'+91'+ph,email:em},theme:{color:'#0b2545'},
-        handler:function(res){rzMsg('Payment confirm ho raha hai…',true);
+        handler:function(res){rzMsg('Confirming your payment…',true);
           rzJsonp({action:'invoiceVerify',payId:r.payId,rzp_order_id:res.razorpay_order_id,rzp_payment_id:res.razorpay_payment_id,rzp_signature:res.razorpay_signature},function(v){
-            if(v&&v.ok)rzMsg('✅ Payment successful! '+rzInr(r.total)+' mil gaye.<br>Reference: <b>'+r.payId+'</b>'+(em?'<br>Receipt '+em.replace(/</g,'')+' par email ho rahi hai.':''),true);
-            else rzMsg('Payment ho gaya hai, confirmation thodi der me aayega. Reference: <b>'+r.payId+'</b>. If you face any issue, please WhatsApp us.',true);
+            if(v&&v.ok)rzMsg('✅ Payment successful! '+rzInr(r.total)+' received.<br>Reference: <b>'+r.payId+'</b>'+(em?'<br>A receipt is being emailed to '+em.replace(/</g,'')+'.':''),true);
+            else rzMsg('Your payment has been made. Confirmation will follow shortly. Reference: <b>'+r.payId+'</b>. If you face any issue, please WhatsApp us.',true);
             rzBusy(false);});},
         modal:{ondismiss:function(){rzMsg('Payment was not completed. Please try again or use the UPI QR.',false);rzBusy(false);}}};
       try{new Razorpay(opt).open();}catch(e){rzMsg('Payment window did not open. Please use the UPI QR.',false);rzBusy(false);}
