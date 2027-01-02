@@ -435,6 +435,14 @@ const PRICE_LISTS = [
     test: p => /HOUSING|COUPLING|MULTIPORT|MPV|FRP VESSEL|PENTAIR|DISTRIBUTION|PRESSURE|SOLENOID|ROTAMETER|RO PLANT ACCESSOR|CARTRIDGE|GOPANI|METERING PUMP|DOSING PUMP/i.test(p.c),
     intro: 'Buy RO plant spare parts online: membrane housings and end caps, FRP vessels, multiport valves, distribution systems, cartridge filters and housings, rotameters, dosing pumps, pressure switches and solenoid valves. Genuine brands, GST invoice and pan-India dispatch from Faridabad.' }
 ];
+/* Google me title ~60 akshar tak dikhta hai: lambe naam par chhota roop */
+function plTitle(h, yr) {
+  const c = [`${h} ${yr} — Latest Prices in India | WTPESTORE`, `${h} ${yr} | Latest Prices | WTPESTORE`, `${h} ${yr} | WTPESTORE`, `${h} ${yr}`];
+  return c.find(x => x.length <= 65) || c[3];
+}
+/* "a STP plant" / "a valves" jaisi galti na ho */
+function plWhat(L) { return L.many ? L.short : (/^(RO|STP|MPV|ETP|UF|[aeiou])/i.test(L.short) && !/^(UF|uv)/i.test(L.short) ? 'an ' : 'a ') + L.short; }
+
 function buildPriceLists(P) {
   const yr = new Date().getFullYear();
   const upd = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
@@ -452,12 +460,12 @@ function buildPriceLists(P) {
       return `<tr><td class="im">${thumb(p, 'tim')}</td><td class="nm" style="padding:9px 10px;border-top:1px solid #eef1f3">${nm}</td>${L.useCol ? '' : `<td class="mk" style="padding:9px 10px;border-top:1px solid #eef1f3">${esc(mk || '—')}</td>`}<td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td>${L.useCol ? useCell(p) : ''}<td class="by">${atcBtn(p)}</td></tr>`;
     };
     const rowsHtml = a => a.map(row).join('\n').replace(/<td>/g, '<td style="padding:9px 10px;border-top:1px solid #eef1f3">').replace(/<td class="pr" style="white/g, '<td class="pr" style="padding:9px 10px;border-top:1px solid #eef1f3;white');
-    const title = L.title ? L.title(yr, lo) : `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
+    const title = L.title ? L.title(yr, lo) : plTitle(L.h, yr);
     const desc = L.desc ? L.desc(yr, items.length, lo, hi) : `${L.h} ${yr}: ${items.length} models from ${rupee(lo)} to ${rupee(hi)} + GST. Updated ${upd}. Aqua Filtration System, Faridabad. Call / WhatsApp +91 99106 46957.`;
     const faq = [
-      [`What is the price of a ${L.short} in ${yr}?`, `${L.h.replace(' Price List', '')} prices at WTPESTORE currently range from ${rupee(lo)} to ${rupee(hi)} plus GST, depending on model and capacity. This list was last updated on ${upd}.`],
+      [`What is the price of ${plWhat(L)} in ${yr}?`, `${L.h.replace(' Price List', '')} prices at WTPESTORE currently range from ${rupee(lo)} to ${rupee(hi)} plus GST, depending on model and capacity. This list was last updated on ${upd}.`],
       [`Are these prices inclusive of GST?`, `No. Prices are exclusive of GST (usually 18%). Freight / courier charges are extra and depend on your location.`],
-      [`Where can I buy a ${L.short} in Faridabad / Delhi NCR?`, `Aqua Filtration System (WTPESTORE), B-198, Royal Plaza, Near Domino's, Green Field, Sector 43, Faridabad, Haryana 121003. Phone +91 99106 46950, +91 99106 46957, WhatsApp +91 98991 93589. We deliver across India.`],
+      [`Where can I buy ${plWhat(L)} in Faridabad / Delhi NCR?`, `Aqua Filtration System (WTPESTORE), B-198, Royal Plaza, Near Domino's, Green Field, Sector 43, Faridabad, Haryana 121003. Phone +91 99106 46950, +91 99106 46957, WhatsApp +91 98991 93589. We deliver across India.`],
       [`Do you supply outside India?`, `Yes. Export enquiries are welcome — see our export page or WhatsApp us for a quotation in USD.`]
     ];
     if (L.extraFaq) faq.splice(2, 0, ...L.extraFaq);
@@ -518,13 +526,17 @@ ${faq.map(([q, a]) => `<details style="border-bottom:1px solid #eef1f3;padding:9
   const cats = [];
   Object.keys(groups).sort().forEach(c => {
     const items = groups[c].sort((a, b) => a.p - b.p);
-    if (items.length < 3) return;                                   /* chhoti category — alag page nahi */
     const file = slug(c) + '-price-list.html';
+    if (items.length < 3 && !(items.length && fs.existsSync(file))) return;   /* chhoti category — alag page nahi (purana page ho to taaza rakho) */
+    if (c === 'INDUSTRIAL RO PLANT') {   /* yahi list ro-plant-price-list.html par hai: Google ko ek hi page */
+      fs.writeFileSync(file, '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><!-- wtpe-pl-auto --><meta name="robots" content="noindex,follow"><link rel="canonical" href="' + SITE + '/ro-plant-price-list.html"><meta http-equiv="refresh" content="0; url=/ro-plant-price-list.html"><title>RO plant price list | WTPESTORE</title></head><body><p><a href="/ro-plant-price-list.html">RO plant price list</a></p></body></html>\n');
+      return;
+    }
     if (fixedFiles.has(file)) return;
     try { if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').indexOf('wtpe-pl-auto') < 0) { console.log('  skipped (hand-made file exists): ' + file); return; } } catch (e) { }
     const nice = titleCase(c);
     cats.push({ c, nice, file, n: items.length, lo: items[0].p, hi: items[items.length - 1].p });
-    renderPL({ file, h: nice + ' Price List', short: nice.toLowerCase(),
+    renderPL({ file, h: nice + ' Price List', short: nice, many: true,
       intro: `Latest prices of ${nice} available at WTPESTORE — genuine products with GST invoice and pan-India delivery.` },
       items, `See also: ${hubLink} · <a href="/products.html#${slug(c)}">${esc(nice)} — all products</a>`);
   });
@@ -550,9 +562,10 @@ ${all.map(card).join('\n')}
 <p style="font-size:13px;color:#565959">Can't find what you need? See <a href="/products.html">all ${P.length}+ products</a>, WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> for a quotation.</p>`;
   const hubLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", "name": `Water Treatment Price Lists ${yr}`, "numberOfItems": all.length,
     "itemListElement": all.map((x, i) => ({ "@type": "ListItem", "position": i + 1, "url": SITE + "/" + x.file, "name": x.nice + " Price List" })) })}</script>`;
+  const hubFaq = faqBlock(SITE_FAQ.price);
   fs.writeFileSync('price-list.html', shell(`Water Treatment Price List ${yr} — ${all.length} Categories | WTPESTORE`,
     `Latest ${yr} prices of ${P.length}+ water treatment products in ${all.length} categories — RO plants, softeners, flow meters, dosing pumps, spares. Updated ${upd}. WTPESTORE, Faridabad.`,
-    SITE + '/price-list.html', hubBody, hubLd));
+    SITE + '/price-list.html', hubBody + hubFaq.html, hubLd + hubFaq.ld));
   PL_AUTO_URLS = ['/price-list.html'].concat(cats.map(x => '/' + x.file));
   console.log('price lists ✓ ' + made.length + ' pages + hub (' + all.length + ' categories, ' + total + ' priced items)');
 }
@@ -1396,7 +1409,9 @@ function faqsFor(p, blurb) {
     _sr.map(([k, v]) => `${k}: ${v}`).join('; ') + '. Full details are in the specification table on this page.']);
   if (p.p > 0 && p.ship != null) f.push([`How soon is ${nm} dispatched?`,
     `It is usually dispatched from Faridabad within ${p.disp == null ? 3 : p.disp} working day(s) after payment. Delivery normally takes 2 to 7 working days depending on your location.`]);
-  if (p.make) f.splice(1, 0, [`Is this a genuine ${p.make} product?`,
+  const own = /^(wtpestore|afs|zero\s*scale)$/i.test(String(p.make || '').trim());
+  if (own) f.splice(1, 0, [`Who supplies ${nm}?`, `It is supplied by Aqua Filtration System, Faridabad, which runs WTPESTORE and has worked in water treatment since 2017. You can call +91 99106 46957 for technical help before and after you buy.`]);
+  else if (p.make) f.splice(1, 0, [`Is this a genuine ${p.make} product?`,
     `Yes. We supply only authentic ${p.make} products sourced through proper channels — no local duplicates or refurbished units.`]);
   return f;
 }
@@ -2165,6 +2180,25 @@ function injectStatic(P) {
 --------------------------------------------------------------- */
 const CHEM_MAP = {};
 const CHEM_FEED = [];   /* chemical packs -> Google Merchant feed (link = chemical page) */   /* chemical row slug -> uska page (homepage click ke liye) */
+/* Aam sawaal (products.html + price-list.html) */
+const SITE_FAQ = {
+  products: [
+    ['How do I order online?', 'Press Add to Cart on any product, enter your delivery details and pay by UPI, card or net banking. No sign-up is needed.'],
+    ['Why do some products show Get quote?', 'Their delivery cost or final price depends on size and location, for example treatment plants. Press Get quote and we will email you the price.'],
+    ['Do I get a GST invoice?', 'Yes. Every order has a GST invoice. Add your GSTIN at checkout to claim input credit.'],
+    ['How long does dispatch take?', 'The usual dispatch time is shown on each product page. You can track the order with your order ID and mobile number.']],
+  price: [
+    ['Do these prices include GST?', 'The price lists show prices without GST. Each product page shows the price with GST, and the courier charge.'],
+    ['How often are the prices updated?', 'The lists are rebuilt from our current rate sheet several times a day. The date of the last update is at the top of each list.'],
+    ['Can I get a quotation for many items together?', 'Yes. Send the list with quantities on WhatsApp +91 98991 93589 or use the Enquiry button, and we will email one quotation.']]
+};
+function faqBlock(list) {
+  return {
+    html: `<section style="background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:16px 18px;margin:18px 0"><h2 style="font-size:18px;color:#0B2A4A;margin-bottom:8px">Frequently Asked Questions</h2>${list.map(([q, a]) => `<details style="border-bottom:1px solid #eef1f3;padding:9px 0"><summary style="font-weight:600;cursor:pointer">${esc(q)}</summary><p style="margin-top:6px">${esc(a)}</p></details>`).join('')}</section>`,
+    ld: `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) })}</script>`
+  };
+}
+
 /* Har category page aur home ki "shuruaati list" (SEED) hamesha Sheet se — purane/hataye gaye products kabhi na dikhein */
 function syncSeeds(all) {
   const nz = x => String(x || '').replace(/\s+/g, ' ').trim().toUpperCase(), RE = /^(\s*var SEED\s*=\s*)\[.*\];[ \t]*$/m;
@@ -2182,6 +2216,11 @@ function syncSeeds(all) {
     o = o.replace(/\b\d{3,4}\+ water treatment products/g, all.length + ' water treatment products');
     /* jo catalogue PDF site par hai hi nahi, uska link mat dikhao */
     o = o.replace(/"[^"]+"\s*:\s*"([\w.-]+\.pdf)"\s*,?\s*/g, (x, pdf) => fs.existsSync(path.join('catalogues', pdf)) ? x : '');
+    const pz = list.filter(p => p.p > 0 && !/extra price|renewal|media|salt|test kit|modem|accessor|sim card|release valve|converter|extra|sensor/i.test(p.k)).map(p => p.p);
+    if (f !== 'index.html' && f !== 'more-products.html' && pz.length) {
+      const rg = pz.length > 1 ? `Current range: ₹${Math.round(Math.min(...pz)).toLocaleString('en-IN')} to ₹${Math.round(Math.max(...pz)).toLocaleString('en-IN')} + GST.` : `Current price: ₹${Math.round(pz[0]).toLocaleString('en-IN')} + GST.`;
+      o = o.replace(/((?:best price|a quotation|for the best price and correct model)\.(?: Prices exclude GST\.)?)(?: Current (?:range|price): [^.<"]*GST\.)?(?=<\/p>|")/g, (x, a) => a + ' ' + rg);
+    }
     if (f !== 'index.html' && list.length) {
       o = o.replace(/✓ \d+ Models/g, '✓ ' + list.length + ' Models');
       /* Google ko bheji list (ItemList) bhi Sheet se */
@@ -2356,7 +2395,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   fs.writeFileSync('products.html', shell(
     `All Products & Price List (${PX.length} items) | WTPESTORE`,
     `Complete price list of ${PX.length} water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
-    SITE + '/products.html', body, ld));
+    SITE + '/products.html', body + faqBlock(SITE_FAQ.products).html, ld + faqBlock(SITE_FAQ.products).ld));
   console.log('products.html ✓');
   try { setTimeout(applyCommonHeader, 0); } catch (e) { }
   try { buildPriceLists(PX); } catch (e) { console.log('price lists failed (ignored): ' + e.message); }
