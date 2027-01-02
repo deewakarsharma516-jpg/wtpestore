@@ -1,0 +1,434 @@
+{
+ "adani": {
+  "tried": [
+   [
+    "https://www.adanigas.com/",
+    200,
+    "Piped Natural Gas | Compressed Natural Gas | Adani Total Gas Limited"
+   ]
+  ],
+  "files": [
+   [
+    "client-adani-1.svg",
+    "https://www.adanigas.com/-/media/Project/Common-Header-Design/logos/adani_gas.svg",
+    19348
+   ]
+  ]
+ },
+ "ester": {
+  "tried": [
+   [
+    "https://www.ester.in/",
+    200,
+    "ester Industries &#8211; Your Polyester Film Partner"
+   ]
+  ],
+  "files": [
+   [
+    "client-ester-1.svg",
+    "https://www.esterindustries.com/wp-content/themes/esterindustries/assets/images/ester-logo.svg",
+    19408
+   ],
+   [
+    "client-ester-2.png",
+    "https://www.esterindustries.com/wp-content/themes/esterindustries/assets/images/home-logo-1.png",
+    8420
+   ],
+   [
+    "client-ester-3.png",
+    "https://www.esterindustries.com/wp-content/themes/esterindustries/assets/images/home-logo-2.png",
+    36519
+   ],
+   [
+    "client-ester-4.png",
+    "https://www.esterindustries.com/wp-content/themes/esterindustries/assets/images/home-logo-3.png",
+    35211
+   ],
+   [
+    "client-ester-5.png",
+    "https://www.esterindustries.com/wp-content/themes/esterindustries/assets/images/home-logo-6.png",
+    27522
+   ]
+  ]
+ },
+ "jiva": {
+  "tried": [
+   [
+    "https://www.jiva.com/",
+    200,
+    "Ayurvedic Treatment That Works | Free Consultation, Trusted by Millions"
+   ]
+  ],
+  "files": [
+   [
+    "client-jiva-1.png",
+    "https://www.jiva.com/jiva/img/logo1.png",
+    2157
+   ],
+   [
+    "client-jiva-2.png",
+    "https://www.jiva.com/img/trusted-logo/times-of-india.png",
+    10111
+   ],
+   [
+    "client-jiva-3.png",
+    "https://www.jiva.com/img/trusted-logo/busniess-standard.png",
+    11131
+   ],
+   [
+    "client-jiva-4.png",
+    "https://www.jiva.com/img/trusted-logo/news18.png",
+    19232
+   ],
+   [
+    "client-jiva-5.png",
+    "https://www.jiva.com/img/trusted-logo/hindustan-times.png",
+    11120
+   ]
+  ]
+ },
+ "metropolis": {
+  "tried": [
+   [
+    "https://www.metropolisindia.com/",
+    403,
+    "ERROR: The request could not be satisfied"
+   ]
+  ],
+  "files": []
+ },
+ "manavrachna": {
+  "tried": [
+   [
+    "https://manavrachna.edu.in/",
+    200,
+    "Manav Rachna Vidyanatariksha: Best Private University in Delhi NCR"
+   ]
+  ],
+  "files": [
+   [
+    "client-manavrachna-1.webp",
+    "https://manavrachna.edu.in/assets/new_home_page/mr30-logo-white.webp",
+    19570
+   ],
+   [
+    "client-manavrachna-2.webp",
+    "https://manavrachna.edu.in/assets/new_home_page/mr30-logo-color.webp",
+    19372
+   ],
+   [
+    "client-manavrachna-3.webp",
+    "https://manavrachna.edu.in/assets/new_home_page/rank-nirf-logo.webp",
+    2436
+   ],
+   [
+    "client-manavrachna-4.webp",
+    "https://manavrachna.edu.in/assets/new_home_page/rank-the-rankings-logo.webp",
+    4450
+   ],
+   [
+    "client-manavrachna-5.webp",
+    "https://manavrachna.edu.in/assets/new_home_page/rank-the-sustainability-rankings-logo.webp",
+    4228
+   ]
+  ]
+ },
+ "veegee": {
+  "tried": [
+   [
+    "https://www.veegeeindustrial.com/",
+    "fetch failed"
+   ],
+   [
+    "https://www.veegeeindustries.com/",
+    200,
+    "VG Automotive"
+   ]
+  ],
+  "files": [
+   [
+    "client-veegee-1.png",
+    "https://www.veegeeindustries.com/assets/images/vg-automotive-logo.png",
+    11052
+   ],
+   [
+    "client-veegee-2.png",
+    "https://www.veegeeindustries.com/assets/images/footer-logo.png",
+    11052
+   ]
+  ]
+ },
+ "vamani": {
+  "tried": [
+   [
+    "https://www.vamanioverseas.com/",
+    200,
+    "Vamani Overseas Pvt Ltd || Home"
+   ]
+  ],
+  "files": [
+   [
+    "client-vamani-1.jpeg",
+    "https://www.vamanioverseas.com/images/vamani.jpg",
+    18381
+   ]
+  ]
+ },
+ "uflex": {
+  "tried": [
+   [
+    "https://www.uflexltd.com/",
+    200,
+    "UFlex - India&#x27;s largest Flexible Packaging solutions provider."
+   ]
+  ],
+  "files": [
+   [
+    "client-uflex-1.png",
+    "https://www.uflexltd.com/images/new/logo.png",
+    79844
+   ]
+  ]
+ },
+ "ajit": {
+  "tried": [
+   [
+    "https://www.ajitindustries.com/",
+    200,
+    "Adhesive Tape Manufacturers in India - Ajit Industries"
+   ]
+  ],
+  "files": [
+   [
+    "client-ajit-1.png",
+    "https://www.ajitindustries.com/images/aipl.png",
+    47585
+   ]
+  ]
+ },
+ "marathon": {
+  "tried": [
+   [
+    "https://www.marathonelectric.com/",
+    403,
+    "Access Denied"
+   ],
+   [
+    "https://www.marathonelectricindia.com/",
+    "fetch failed"
+   ]
+  ],
+  "files": []
+ },
+ "uttam": {
+  "tried": [
+   [
+    "https://www.uttamstrips.com/",
+    200,
+    "Steel Manufacturer in India - Uttam Strips Limited"
+   ]
+  ],
+  "files": [
+   [
+    "client-uttam-1.svg",
+    "https://www.uttamstrips.com/public/main-logo.svg",
+    4053
+   ],
+   [
+    "client-uttam-2.svg",
+    "https://www.uttamstrips.com/public/uttam-logoW.svg",
+    3976
+   ],
+   [
+    "client-uttam-3.svg",
+    "https://www.uttamstrips.com/public/upload/logo/20240319150533.svg",
+    3969
+   ]
+  ]
+ },
+ "danisco": {
+  "tried": [
+   [
+    "https://www.danisco.com/",
+    "fetch failed"
+   ],
+   [
+    "https://www.iff.com/",
+    403,
+    "Attention Required! | Cloudflare"
+   ]
+  ],
+  "files": []
+ },
+ "vishal": {
+  "tried": [
+   [
+    "https://www.vishalnirmiti.com/",
+    200,
+    "HOME | VNL"
+   ]
+  ],
+  "files": [
+   [
+    "client-vishal-1.png",
+    "https://static.wixstatic.com/media/047730_21a5df91f8cb4d54a19935f073d09ccb~mv2.png/v1/crop/x_259,y_731,w_2975,h_1171/fill/w_49,h_19,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Logo%20-Vishal%20Nirmiti%20Ltd.png",
+    3137
+   ],
+   [
+    "client-vishal-2.png",
+    "https://static.wixstatic.com/media/047730_21a5df91f8cb4d54a19935f073d09ccb~mv2.png/v1/crop/x_363,y_682,w_2887,h_1297/fill/w_49,h_22,al_c,q_85,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/Logo%20-Vishal%20Nirmiti%20Ltd.png",
+    3346
+   ]
+  ]
+ },
+ "hamdard": {
+  "tried": [
+   [
+    "https://www.himsr.co.in/",
+    200,
+    "Home - Hamdard Institute of Medical Sciences &amp; Research (HIMSR)"
+   ]
+  ],
+  "files": [
+   [
+    "client-hamdard-1.jpeg",
+    "https://www.himsr.co.in/wp-content/uploads/2025/09/himsr-logo1.jpg",
+    9119
+   ],
+   [
+    "client-hamdard-2.png",
+    "https://www.himsr.co.in/wp-content/uploads/2022/10/JH-logo-removebg-preview.png",
+    120073
+   ]
+  ]
+ },
+ "fortis": {
+  "tried": [
+   [
+    "https://www.fortishealthcare.com/",
+    403,
+    "Just a moment..."
+   ]
+  ],
+  "files": []
+ },
+ "thermax": {
+  "tried": [
+   [
+    "https://www.thermaxglobal.com/",
+    403,
+    "Attention Required! | Cloudflare"
+   ]
+  ],
+  "files": []
+ },
+ "flowmore": {
+  "tried": [
+   [
+    "https://www.flowmorepumps.com/",
+    200,
+    "Industrial pumps manufacturer India | Intake Water Pump | Pumps manufacturer India - Flowm"
+   ]
+  ],
+  "files": [
+   [
+    "client-flowmore-1.png",
+    "https://www.flowmorepumps.com/assets/img/logo.png",
+    13489
+   ]
+  ]
+ },
+ "nkg": {
+  "tried": [
+   [
+    "https://www.nkginfra.com/",
+    200,
+    "NKG Infra Ltd - India Most Trusted Construction Company"
+   ]
+  ],
+  "files": [
+   [
+    "client-nkg-1.png",
+    "https://nkginfra.com/wp-content/themes/nkginfra/images/logo-temp.png",
+    4389
+   ],
+   [
+    "client-nkg-2.png",
+    "https://nkginfra.com/wp-content/uploads/2019/09/1200px-REC_logo.svg_.png",
+    15238
+   ],
+   [
+    "client-nkg-3.png",
+    "https://nkginfra.com/wp-content/uploads/2019/04/upptcl-logo-1.png",
+    10175
+   ]
+  ]
+ },
+ "metro": {
+  "tried": [
+   [
+    "https://www.metrohospitals.com/",
+    200,
+    "Best Hospital in Noida | #1 Heart Hospital in Delhi NCR, India | 24x7 Emergency"
+   ]
+  ],
+  "files": [
+   [
+    "client-metro-1.png",
+    "https://metrohospitals.com/wp-content/themes/metro-group-of-hospitals/assets/images/metro-logo.png",
+    13048
+   ]
+  ]
+ },
+ "cantabil": {
+  "tried": [
+   [
+    "https://www.cantabilinternational.com/",
+    200,
+    "Cantabil International"
+   ]
+  ],
+  "files": [
+   [
+    "client-cantabil-1.png",
+    "https://www.cantabilinternational.com/assets/binary/sitesetting/logo/Cantabil%20logo.png",
+    70341
+   ]
+  ]
+ },
+ "kcl": {
+  "tried": [
+   [
+    "https://www.kclltd.com/",
+    "fetch failed"
+   ],
+   [
+    "https://www.kcl.co.in/",
+    200,
+    "KCLLimited"
+   ]
+  ],
+  "files": [
+   [
+    "client-kcl-1.png",
+    "https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_143,h_100/https://www.kcl.co.in/wp-content/uploads/2020/05/logo.png",
+    5846
+   ],
+   [
+    "client-kcl-2.png",
+    "https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,w_114,h_80/https://www.kcl.co.in/wp-content/uploads/2020/05/mbl.png",
+    5558
+   ]
+  ]
+ },
+ "gemco": {
+  "tried": [
+   [
+    "https://www.gemcoenergy.com/",
+    403,
+    "Just a moment..."
+   ]
+  ],
+  "files": []
+ }
+}
