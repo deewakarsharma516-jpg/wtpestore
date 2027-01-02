@@ -1,6 +1,6 @@
-Last build: 2027-01-02T18:10:09.299Z
+Last build: 2027-01-02T18:21:20.716Z
 Products: 685
-Categories: 55
+Categories: 56
 Product pages built: 665
 Skipped (thin/junk/duplicate-name): 20
 Duplicate names to fix in Sheet: 2
