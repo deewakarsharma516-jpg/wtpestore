@@ -35,7 +35,6 @@ Not related to wtpstore or the WP eStore WordPress plugin.
 - [RO Membrane Housings](https://www.wtpestore.co.in/ro-membrane-housing.html)
 - [Edose Dosing & Metering Pumps](https://www.wtpestore.co.in/edose-dosing-metering-pumps.html)
 - [Pentair FRP Vessels](https://www.wtpestore.co.in/pentair-frp-vessels.html)
-- [Qflo FRP Vessels](https://www.wtpestore.co.in/qflo-frp-vessels.html)
 - [Multiport Valves](https://www.wtpestore.co.in/initiative-multiport-valves-mpv.html)
 - [Aster Flow Meters & Rotameters](https://www.wtpestore.co.in/aster-flow-meters-rotameter.html)
 - [pH / TDS / Conductivity Meters](https://www.wtpestore.co.in/aster-ph-conductivity-tds-meter.html)

@@ -447,7 +447,7 @@ function buildPriceLists(P) {
     const useCell = p => { const fl = specOf(p, /^(max\.? input )?flow( rate)?\s*:/i), us = specOf(p, /^application\s*:/i); return `<td class="mk" style="padding:9px 10px;border-top:1px solid #eef1f3">${esc([fl ? 'Up to ' + fl.replace(/^up to /i, '') : '', us].filter(Boolean).join(' · ') || '—')}</td>`; };
     const lo = items[0].p, hi = items[items.length - 1].p;
     const row = p => {
-      const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
+      const nm = p.link ? `<a href="${p.link}">${esc(p.n)}</a>` : STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
       const mk = [p.make, p.model].filter(Boolean).join(' / ');
       return `<tr><td class="im">${thumb(p, 'tim')}</td><td class="nm" style="padding:9px 10px;border-top:1px solid #eef1f3">${nm}</td>${L.useCol ? '' : `<td class="mk" style="padding:9px 10px;border-top:1px solid #eef1f3">${esc(mk || '—')}</td>`}<td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td>${L.useCol ? useCell(p) : ''}<td class="by">${atcBtn(p)}</td></tr>`;
     };
@@ -809,7 +809,8 @@ function atcBtn(p) {
 /* product ki photo (list aur card dono ke liye); photo na ho to halka sa khaali dabba */
 function thumb(p, cls) {
   const src = String(p.img || '').replace(SITE + '/', '/'), pic = src ? `<img loading="lazy" decoding="async" src="${esc(src)}" alt="${esc(p.n)}" onerror="this.parentNode.classList.add('no');this.remove()">` : '';
-  return STATIC_SLUGS.has(p.slug) ? `<a class="${cls}${src ? '' : ' no'}" href="/products/${p.slug}.html">${pic}</a>` : `<span class="${cls}${src ? '' : ' no'}">${pic}</span>`;
+  const to = p.link || (STATIC_SLUGS.has(p.slug) ? '/products/' + p.slug + '.html' : '');
+  return to ? `<a class="${cls}${src ? '' : ' no'}" href="${to}">${pic}</a>` : `<span class="${cls}${src ? '' : ' no'}">${pic}</span>`;
 }
 
 function card(p) {
@@ -820,7 +821,7 @@ function card(p) {
   const wa = `https://wa.me/919899193589?text=${encodeURIComponent('Hi WTPESTORE, I want a quotation for: ' + p.n + (p.model ? ' (Model ' + p.model + ')' : '') + '. Please share best price.')}`;
   /* Static page hai to wahan; warna category page ke us section par
      (?p= par nahi bhejte — duplicate naam wale slug galat product khol dete hain) */
-  const viewHref = STATIC_SLUGS.has(p.slug)
+  const viewHref = p.link ? p.link : STATIC_SLUGS.has(p.slug)
     ? `/products/${p.slug}.html`
     : `/products.html#${slug(p.c)}`;
   return `<article class="pc" id="${p.slug}">
@@ -2164,6 +2165,38 @@ function injectStatic(P) {
 --------------------------------------------------------------- */
 const CHEM_MAP = {};
 const CHEM_FEED = [];   /* chemical packs -> Google Merchant feed (link = chemical page) */   /* chemical row slug -> uska page (homepage click ke liye) */
+/* Har category page aur home ki "shuruaati list" (SEED) hamesha Sheet se — purane/hataye gaye products kabhi na dikhein */
+function syncSeeds(all) {
+  const nz = x => String(x || '').replace(/\s+/g, ' ').trim().toUpperCase(), RE = /^(\s*var SEED\s*=\s*)\[.*\];[ \t]*$/m;
+  let n = 0;
+  fs.readdirSync('.').filter(f => /\.html$/.test(f)).forEach(f => {
+    const h = fs.readFileSync(f, 'utf8'); if (!RE.test(h)) return;
+    let list = all;
+    if (f !== 'index.html') {
+      const m = h.match(/^\s*var CATS\s*=\s*(\[.*?\]);/m); if (!m) return;
+      let cs; try { cs = JSON.parse(m[1]).map(nz); } catch (e) { return; }
+      list = all.filter(p => cs.includes(nz(p.c)));
+    }
+    const js = JSON.stringify(list.map(p => f === 'index.html' ? { c: p.c, n: p.k, p: p.p } : { c: p.c, n: p.k, p: p.p, img: p.imgOrig || p.img || '', model: p.model || '' })).replace(/</g, '\\u003c');
+    let o = h.replace(RE, (x, a) => a + js + ';');
+    /* jo catalogue PDF site par hai hi nahi, uska link mat dikhao */
+    o = o.replace(/"[^"]+"\s*:\s*"([\w.-]+\.pdf)"\s*,?\s*/g, (x, pdf) => fs.existsSync(path.join('catalogues', pdf)) ? x : '');
+    if (f !== 'index.html' && list.length) {
+      o = o.replace(/✓ \d+ Models/g, '✓ ' + list.length + ' Models');
+      /* Google ko bheji list (ItemList) bhi Sheet se */
+      o = o.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (x, a, j, z) => {
+        if (j.indexOf('"ItemList"') < 0) return x;
+        let d; try { d = JSON.parse(j); } catch (e) { return x; }
+        const fix = q => { if (q && q['@type'] === 'ItemList') { q.numberOfItems = list.length; q.itemListElement = list.slice(0, 50).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: prettyName(p.k, p.make, p.c) + (p.model && p.k.indexOf(p.model) < 0 ? ' ' + p.model : '') })); } };
+        (Array.isArray(d) ? d : d['@graph'] || [d]).forEach(fix);
+        return a + JSON.stringify(d).replace(/</g, '\\u003c') + z;
+      });
+    }
+    if (o !== h) { fs.writeFileSync(f, o); n++; }
+  });
+  console.log('page lists synced with Sheet ✓ (' + n + ' pages)');
+}
+
 function writeChemPrices(rows) {
   let list = [];
   try { list = JSON.parse(fs.readFileSync('chemicals/chemicals.json', 'utf8')); } catch (e) { return; }
@@ -2220,6 +2253,8 @@ function writeChemPrices(rows) {
      unka /products/ page NAHI banta; price + Add to Cart unhi pages par jaata hai */
   const isChem = p => /ZEROSCALE CHEMICAL/i.test(p.c);
   try { writeChemPrices(PALL.filter(isChem)); } catch (e) { console.log('chemical prices skip: ' + e.message); }
+  const CHEM = PALL.filter(p => isChem(p) && CHEM_MAP[p.slug]).map(p => Object.assign({}, p, { link: CHEM_MAP[p.slug] }));   /* products.html + price list me bhi dikhein */
+  try { syncSeeds(PALL); } catch (e) { console.log('seed sync skip: ' + e.message); }
   const P = PALL.filter(p => !isChem(p));
   console.log('Products loaded:', P.length);
 
@@ -2286,8 +2321,9 @@ function writeChemPrices(rows) {
   writeRetiredSlugPages();
   writeStaticMapIntoIndex(P);
 
+  const PX = P.concat(CHEM);
   const cats = {};
-  P.forEach(p => { (cats[p.c] = cats[p.c] || []).push(p); });
+  PX.forEach(p => { (cats[p.c] = cats[p.c] || []).push(p); });
   const catNames = Object.keys(cats).sort((a, b) => cats[b].length - cats[a].length);
   console.log('Categories:', catNames.length);
 
@@ -2297,7 +2333,7 @@ function writeChemPrices(rows) {
 
   const body = `<nav class="bc"><a href="/">Home</a> › All Products</nav>
 <h1>All Water Treatment Products &amp; Spares — Price List</h1>
-<p class="lede">Complete list of <b>${P.length}+ water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
+<p class="lede">Complete list of <b>${PX.length}+ water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
 <p style="margin:8px 0"><b>Price lists ${new Date().getFullYear()}:</b> ${PRICE_LISTS.map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')} · <a href="/price-list.html"><b>All category price lists →</b></a></p>
 ${toc}
 ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span style="font-size:13px;color:#777;font-weight:500">(${cats[c].length} products)</span></h2>
@@ -2316,12 +2352,12 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   })}</script>`;
 
   fs.writeFileSync('products.html', shell(
-    `All Products & Price List (${P.length}+ items) | WTPESTORE`,
-    `Complete price list of ${P.length}+ water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
+    `All Products & Price List (${PX.length}+ items) | WTPESTORE`,
+    `Complete price list of ${PX.length}+ water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
     SITE + '/products.html', body, ld));
   console.log('products.html ✓');
   try { setTimeout(applyCommonHeader, 0); } catch (e) { }
-  try { buildPriceLists(P); } catch (e) { console.log('price lists failed (ignored): ' + e.message); }
+  try { buildPriceLists(PX); } catch (e) { console.log('price lists failed (ignored): ' + e.message); }
 
   /* ---- sitemap.xml ---- */
   let sm = '';
