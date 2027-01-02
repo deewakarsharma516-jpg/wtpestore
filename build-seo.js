@@ -2409,6 +2409,8 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
     .filter(u => !/\?p=/.test(u) && !/\/products\//.test(u))
     /* robots.txt me blocked pages sitemap me nahi */
     .filter(u => !/\/(payment|quotation|proforma-invoice|admin[\w-]*)\.html$/.test(u))
+    /* sirf aage bhejne wale (redirect) pages sitemap me nahi */
+    .filter(u => { const f = u.replace(SITE + '/', ''); try { return !(/^[\w-]+\.html$/.test(f) && /http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8').slice(0, 1500))); } catch (e) { return true; } })
     /* drop /slug.html when the real page is /blog/slug.html  */
     .filter(u => {
       const path = u.replace(SITE, '');
