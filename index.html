@@ -497,8 +497,8 @@ function wtpePN(name,make,cat){
 <script src="/home-new.js?v=2"></script>
 <style>body:not(.nh) #sx{display:none!important}</style>
 </head><body>
-<script>/* NAYA DESIGN: abhi sirf ?design=new par dikhta hai. Sabke liye chalu karna ho to WTPE_NEW_HOME=true karein */
-var WTPE_NEW_HOME=false;try{if(/[?&]design=new/.test(location.search))sessionStorage.setItem('wtpe_nh','1');if(/[?&]design=old/.test(location.search))sessionStorage.removeItem('wtpe_nh');if(sessionStorage.getItem('wtpe_nh')==='1')WTPE_NEW_HOME=true}catch(e){}
+<script>/* NAYA HOME sabke liye chalu (2 Jan 2027). Purana home wapas lana ho to WTPE_NEW_HOME=false karein. Sirf dekhne ke liye: ?design=old */
+var WTPE_NEW_HOME=true;try{sessionStorage.removeItem('wtpe_nh');if(/[?&]design=old/.test(location.search))sessionStorage.setItem('wtpe_oh','1');if(/[?&]design=new/.test(location.search))sessionStorage.removeItem('wtpe_oh');if(sessionStorage.getItem('wtpe_oh')==='1')WTPE_NEW_HOME=false}catch(e){}
 if(WTPE_NEW_HOME)document.body.classList.add('nh');</script>
 <!--SX--><header class="sx" id="sx"><div class="sx-in"><a class="sx-logo" href="/" aria-label="WTPESTORE home"><img src="/icons/logo-white.png" alt="WTPESTORE, powered by Aqua Filtration System" width="170" height="40"></a>
 <form class="sx-s" action="/" method="get" role="search"><input type="search" name="q" placeholder="Search products, model or size" aria-label="Search products" autocomplete="off" required><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button></form>
