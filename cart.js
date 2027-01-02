@@ -285,17 +285,18 @@
 
   function add(p){
     if(!enabled() || !sellable(p)) return false;
-    var c = load(), k = p.k || p.n;
-    for(var i = 0; i < c.length; i++){ if(c[i].k === k){ c[i].q = Math.min(MAX_QTY, c[i].q + 1); save(c); open(); return true; } }
+    /* m = model (ya category): ek hi naam wale alag products ko alag rakhta hai */
+    var c = load(), k = p.k || p.n, m = String(p.m || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    for(var i = 0; i < c.length; i++){ if(c[i].k === k && (!m || !c[i].m || c[i].m === m) && c[i].p === num(p.p)){ c[i].q = Math.min(MAX_QTY, c[i].q + 1); save(c); open(); return true; } }
     if(c.length >= MAX_ITEMS){ alert('Maximum ' + MAX_ITEMS + ' products per order. Please WhatsApp us for larger orders.'); return false; }
-    c.push({ k: k, n: p.dn || p.n, p: num(p.p), ship: num(p.ship), gst: isNaN(num(p.gst)) ? 18 : num(p.gst),
+    c.push({ k: k, m: m, n: p.dn || p.n, p: num(p.p), ship: num(p.ship), gst: isNaN(num(p.gst)) ? 18 : num(p.gst),
              disp: isNaN(num(p.disp)) ? 3 : num(p.disp), img: p.img || '', url: p.url || '', q: 1 });
     save(c); open(); return true;
   }
   window.wtpeAddToCart = add;
   window.wtpeAddFromBtn = function(b){
     var d = b.dataset;
-    add({ k: d.k, dn: d.n, p: d.p, ship: d.ship, gst: d.gst, disp: d.disp, img: d.img, url: location.pathname });
+    add({ k: d.k, m: d.m, dn: d.n, p: d.p, ship: d.ship, gst: d.gst, disp: d.disp, img: d.img, url: location.pathname });
   };
 
   /* ---------- UI ---------- */
@@ -355,7 +356,7 @@
       if(!c.length){ h += '<p>Your cart is empty.</p></div>'; panel.innerHTML = h; return; }
       c.forEach(function(it, i){
         h += '<div class="wci">' + (it.img ? '<img src="' + esc(it.img) + '" alt="">' : '') +
-          '<div class="t"><div>' + esc(it.n) + '</div><span class="pr">' + rupee(it.p) + '</span> <small>+ GST</small>' +
+          '<div class="t"><div>' + esc(it.n) + '</div>' + (it.m && String(it.n).toLowerCase().indexOf(it.m.toLowerCase()) < 0 ? '<small style="display:block;color:#565959">' + esc(it.m) + '</small>' : '') + '<span class="pr">' + rupee(it.p) + '</span> <small>+ GST</small>' +
           '<div class="wcq"><button type="button" data-a="dec" data-i="' + i + '">−</button><b>' + it.q + '</b>' +
           '<button type="button" data-a="inc" data-i="' + i + '">+</button><button type="button" class="rm" data-a="rm" data-i="' + i + '">Remove</button></div></div></div>';
       });
@@ -411,7 +412,7 @@
     err.textContent = '';
     var c = load(), btn = document.getElementById('wc_place'), est = totals(c);
     btn.disabled = true; btn.textContent = 'Placing your order…';
-    var items = c.map(function(i){ return { n: i.k, q: i.q }; });
+    var items = c.map(function(i){ return { n: i.k, q: i.q, m: i.m || '', p: i.p }; });
     var u = ORDER_URL + '?action=createOrder&items=' + encodeURIComponent(JSON.stringify(items));
     Object.keys(d).forEach(function(k){ u += '&' + k + '=' + encodeURIComponent(d[k]); });
     u += '&agree=1&page=' + encodeURIComponent(location.pathname);

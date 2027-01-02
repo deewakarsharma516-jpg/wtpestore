@@ -716,10 +716,10 @@ function zSaveCart(){try{localStorage.setItem('zcart',JSON.stringify(zCart));}ca
 function zCartTotal(){var t=0;zCart.forEach(function(c){t+=c.p*c.qty;});return t;}
 function zAddCart(n,p){
   /* Online kharidne layak product (Price + Courier Charge) -> website ke asli cart me (Razorpay checkout) */
-  try{var it=(typeof STORE_DATA!=='undefined'?STORE_DATA:[]).filter(function(x){return x.n===n;})[0];
+  try{var it=(typeof STORE_DATA!=='undefined'?STORE_DATA:[]).filter(function(x){return x.n===n;});it=it.filter(function(x){return +x.p===+p;})[0]||(it.length===1?it[0]:null);
     if(it&&window.WTPE_SELLABLE&&WTPE_SELLABLE(it)&&window.wtpeAddToCart){
       var im=(it.imgs&&it.imgs[0])||it.img||'';
-      if(wtpeAddToCart({k:it.n,n:it.n,p:it.p,ship:it.ship,gst:it.gst,disp:it.disp,img:im})){
+      if(wtpeAddToCart({k:it.n,m:it.model||it.c,n:it.n,p:it.p,ship:it.ship,gst:it.gst,disp:it.disp,img:im})){
         zAdd('bot','✅ **'+(n.length>40?n.slice(0,38)+'…':n)+'** cart me add ho gaya.\nCart me Shipping + GST ke saath total dikhega — wahin se **online payment** karke order pakka karein.');
         zSpeak('Added to cart. Proceed to checkout to pay online.');return;}
     }}catch(e){}
@@ -886,7 +886,7 @@ function prow(p){
     '<div class="hpc-b">'+(md?'<span class="hpc-md">'+esc(md)+'</span>':'')+
     '<div class="hpc-n">'+nm+'</div>'+
     '<div class="hpc-f"><div class="hpc-p">'+(p.p>0?priceHTML(p):'On request')+'</div>'+
-    ((window.WTPE_SELLABLE&&WTPE_SELLABLE(p))?(function(){var k='pr_'+Math.random().toString(36).slice(2,9);(window.__stItems=window.__stItems||{})[k]={k:p.n,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:(imlist[0]||'')};return '<button class="hpc-q" style="background:#ff9900;color:#111" onclick="event.stopPropagation();wtpeAddToCart(window.__stItems[\''+k+'\'])">🛒 Add to Cart</button>';})():'<button class="hpc-q" onclick="event.stopPropagation();waProduct('+nameJS+','+(p.p||0)+')">Get Quote</button>')+
+    ((window.WTPE_SELLABLE&&WTPE_SELLABLE(p))?(function(){var k='pr_'+Math.random().toString(36).slice(2,9);(window.__stItems=window.__stItems||{})[k]={k:p.n,m:p.model||p.c,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:(imlist[0]||'')};return '<button class="hpc-q" style="background:#ff9900;color:#111" onclick="event.stopPropagation();wtpeAddToCart(window.__stItems[\''+k+'\'])">🛒 Add to Cart</button>';})():'<button class="hpc-q" onclick="event.stopPropagation();waProduct('+nameJS+','+(p.p||0)+')">Get Quote</button>')+
     '<button class="hpc-q" style="background:#0b2545;margin-left:5px;padding-left:9px;padding-right:9px" title="Share" onclick="event.stopPropagation();wtpSendTo('+nameJS+',\'https://www.wtpestore.co.in/?p='+slug+'\')">\ud83d\udce4</button></div>'+
     '</div></div>';
 }
@@ -1329,7 +1329,7 @@ function stCard(p){
   var sl=(typeof pSlug==='function')?pSlug(p.n):encodeURIComponent(p.n);
   var im=(p.imgs&&p.imgs.length)?p.imgs[0]:(p.img||(typeof CAT_PH==='function'?CAT_PH(p.c,p.n):''));
   var g=(p.gst===''||p.gst==null||isNaN(+p.gst))?18:+p.gst, price=+p.p||0, buy=!!(window.WTPE_SELLABLE&&WTPE_SELLABLE(p));
-  var key='st_'+Math.random().toString(36).slice(2,9); (window.__stItems=window.__stItems||{})[key]={k:p.n,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:im};
+  var key='st_'+Math.random().toString(36).slice(2,9); (window.__stItems=window.__stItems||{})[key]={k:p.n,m:p.model||p.c,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:im};
   var ship=(p.ship!==''&&p.ship!=null&&!isNaN(+p.ship))?+p.ship:null;
   return '<div class="st-pc" onclick="gotoProduct(\''+sl+'\')">'+
     '<div class="st-img">'+(im?'<img loading="lazy" src="'+esc(im)+'" alt="'+esc(p.n)+'">':'<span>📦</span>')+'</div>'+
@@ -2035,7 +2035,7 @@ function openPModal(p){
       '<div class="pdinfo"><div class="pdcat">'+esc(p.c||'')+'</div><h2>'+esc(p.dn||p.n)+'</h2>'+
       specTable(p.spec,md)+
       '<div class="pdprice">'+pr+'</div>'+
-      '<div class="pdbtns">'+((window.WTPE_SELLABLE&&WTPE_SELLABLE(p))?(window.__pdItem={k:p.n,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:imgSrc},'<button class="pdwa" style="background:#ff9900;color:#111" onclick="wtpeAddToCart(window.__pdItem)">🛒 Add to Cart</button>'):'')+'<button class="pdwa" style="background:#0e4d6b" onclick="openEnquiry((document.querySelector(\'#pdcard h2\')||{}).textContent)">📝 Enquiry</button>'+
+      '<div class="pdbtns">'+((window.WTPE_SELLABLE&&WTPE_SELLABLE(p))?(window.__pdItem={k:p.n,m:p.model||p.c,n:p.n,p:p.p,ship:p.ship,gst:p.gst,disp:p.disp,img:imgSrc},'<button class="pdwa" style="background:#ff9900;color:#111" onclick="wtpeAddToCart(window.__pdItem)">🛒 Add to Cart</button>'):'')+'<button class="pdwa" style="background:#0e4d6b" onclick="openEnquiry((document.querySelector(\'#pdcard h2\')||{}).textContent)">📝 Enquiry</button>'+
       '<button class="pdwa" onclick="waProduct('+nameJS+','+(p.p||0)+')">\ud83d\udcac Get Quotation</button>'+
       '<a class="pdcl" href="tel:+919910646957">\ud83d\udcde Call</a>'+
       '<button class="pdsh" onclick="pShare(\''+slug+'\')">\ud83d\udd17 Share</button>'+
@@ -2279,7 +2279,7 @@ function wtpvBuild(){
     return '<div class="wtpv-card">'
       +'<div class="wtpv-th" onclick="wtpvOpen('+i+')"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="'+esc2(v.n)+'"><div class="wtpv-pl"><i>&#9654;</i></div></div>'
       +'<div class="wtpv-b"><div class="wtpv-n" onclick="wtpvOpen('+i+')">'+esc2(v.n)+'</div>'
-      +((window.WTPE_SELLABLE&&WTPE_SELLABLE(v.p))?(function(){var q=v.p,k='vd_'+i;(window.__stItems=window.__stItems||{})[k]={k:q.n,n:q.n,p:q.p,ship:q.ship,gst:q.gst,disp:q.disp,img:((q.imgs&&q.imgs[0])||q.img||'')};return '<a class="wtpv-enq" style="background:#ff9900;color:#111;margin-right:6px;cursor:pointer" onclick="wtpeAddToCart(window.__stItems[\''+k+'\'])">&#128722; Add to Cart</a>';})():'')
+      +((window.WTPE_SELLABLE&&WTPE_SELLABLE(v.p))?(function(){var q=v.p,k='vd_'+i;(window.__stItems=window.__stItems||{})[k]={k:q.n,m:q.model||q.c,n:q.n,p:q.p,ship:q.ship,gst:q.gst,disp:q.disp,img:((q.imgs&&q.imgs[0])||q.img||'')};return '<a class="wtpv-enq" style="background:#ff9900;color:#111;margin-right:6px;cursor:pointer" onclick="wtpeAddToCart(window.__stItems[\''+k+'\'])">&#128722; Add to Cart</a>';})():'')
       +'<a class="wtpv-enq" href="https://wa.me/919899193589?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">&#128172; Enquiry</a>'
       +'</div></div>';
   }).join('');

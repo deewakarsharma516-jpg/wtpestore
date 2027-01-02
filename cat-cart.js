@@ -3,11 +3,13 @@
 (function(){
   if (typeof window.card !== 'function' || typeof window.openP !== 'function') return;
   var SH = {}, ready = false;
+  /* ek hi naam ke alag products: naam + model + daam se sahi courier/GST */
+  function info(p){ return SH[key(p.n) + '|' + key(p.model) + '|' + num(p.p)] || SH[key(p.n) + '|' + key(p.c) + '|' + num(p.p)] || SH[key(p.n)]; }
   function key(n){ return String(n || '').replace(/\s+/g, ' ').trim().toLowerCase(); }
   function slug(n){ return ('' + (n || '')).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
   function num(v){ var n = parseFloat(String(v == null ? '' : v).replace(/[^0-9.]/g, '')); return isFinite(n) ? n : NaN; }
   function canBuy(p){
-    var e = SH[key(p.n)];
+    var e = info(p);
     return !!(e && p.p > 0 && !isNaN(num(e.ship)) && String(e.ship).trim() !== '' &&
       window.wtpeAddToCart && (!window.WTPE_CART_ON || window.WTPE_CART_ON()));
   }
@@ -24,8 +26,8 @@
   };
   window.wtpeCatAdd = function(id){
     var p = (window.DATA || [])[id]; if (!p) return;
-    var e = SH[key(p.n)] || {};
-    window.wtpeAddToCart({ k: p.n, n: p.n, p: p.p, ship: e.ship, gst: e.gst, disp: e.disp, img: p.img || '', url: '/products/' + slug(p.n) + '.html' });
+    var e = info(p) || {};
+    window.wtpeAddToCart({ k: p.n, m: p.model || p.c || '', n: p.n, p: p.p, ship: e.ship, gst: e.gst, disp: e.disp, img: p.img || '', url: '/products/' + slug(p.n) + '.html' });
   };
 
   /* 2) Click: poora product page kholo (agar bana hai), warna purani window */
@@ -49,11 +51,15 @@
     var h = rows[0].map(function(x){ return String(x || '').replace(/^﻿/, '').trim().toLowerCase(); });
     function ix(){ for (var k = 0; k < arguments.length; k++){ var i = h.indexOf(arguments[k]); if (i > -1) return i; } return -1; }
     var ni = ix('product', 'name'), si = ix('courier charge', 'courier', 'shipping', 'shipping charge'),
+        mi = ix('model'), ci = ix('category'), pi = ix('price'),
         gi = ix('gst rate', 'gst', 'gst %', 'gst%'), di = ix('dispatch time', 'dispatch', 'dispatch days');
     if (ni < 0 || si < 0) return;
     for (var i = 1; i < rows.length; i++){
       var r = rows[i], n = key(r[ni]); if (!n) continue;
-      SH[n] = { ship: String(r[si] || '').trim(), gst: gi > -1 ? String(r[gi] || '').trim() : '', disp: di > -1 ? String(r[di] || '').trim() : '' };
+      var o = SH[n] = { ship: String(r[si] || '').trim(), gst: gi > -1 ? String(r[gi] || '').trim() : '', disp: di > -1 ? String(r[di] || '').trim() : '' };
+      var pr = pi > -1 ? num(r[pi]) : NaN;
+      if (ci > -1) SH[n + '|' + key(r[ci]) + '|' + pr] = o;
+      if (mi > -1 && key(r[mi])) SH[n + '|' + key(r[mi]) + '|' + pr] = o;
     }
     ready = true;
     if (typeof window.render === 'function') window.render();

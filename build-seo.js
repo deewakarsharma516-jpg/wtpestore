@@ -799,15 +799,10 @@ function writeRetiredSlugPages() {
   if (made) console.log('retired-url redirect pages ✓ (' + made + ')');
 }
 
-/* Add to Cart (products.html + price lists). Ek hi Sheet-naam par alag daam ho to server order nahi leta, isliye wahan "Get quote" */
-let ATC_AMB = new Set();
-function atcPrepare(P) {
-  const m = {};
-  P.forEach(p => { const k = String(p.k || p.n).replace(/\s+/g, ' ').trim(), v = [p.p, p.ship, p.gst].join('|'); if (m[k] == null) m[k] = v; else if (m[k] !== v) ATC_AMB.add(k); });
-}
+/* Add to Cart (products.html + price lists) */
 function atcBtn(p) {
-  if (p.p > 0 && p.ship != null && !ATC_AMB.has(String(p.k || p.n).replace(/\s+/g, ' ').trim()))
-    return `<button type="button" class="wtpe-atc plb" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">Add to Cart</button>`;
+  if (p.p > 0 && p.ship != null)
+    return `<button type="button" class="wtpe-atc plb" style="display:none" data-k="${esc(p.k || p.n)}" data-m="${esc(p.model || p.c || '')}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">Add to Cart</button>`;
   return `<button type="button" class="plb q" data-q="${esc(p.n)}" onclick="wtpeEnquiry(this.dataset.q)">Get quote</button>`;
 }
 
@@ -1680,7 +1675,7 @@ function productPage(p, related, blurb) {
     ? `<h2>Related ${esc(blurb.label)}</h2><div class="pgrid">${related.map(card).join('')}</div>` : '';
 
   const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html#${catSlug}">${esc(titleCaseCat(p.c))}</a> › ${esc(p.n)}</nav>
-<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(inclGst(p)) + '<small>' + (priceUnit(p) ? ' per ' + priceUnit(p) : '') + ' incl. GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
+<div class="pp-sticky"><div class="ps-pr">${p.p > 0 ? rupee(inclGst(p)) + '<small>' + (priceUnit(p) ? ' per ' + priceUnit(p) : '') + ' incl. GST</small>' : '<small>Price on request</small>'}</div>${(p.p > 0 && p.ship != null) ? `<button type="button" class="ps-b ps-atc wtpe-atc" style="display:none" data-k="${esc(p.k || p.n)}" data-m="${esc(p.model || p.c || '')}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="ps-b ps-wa" href="${wa}" rel="nofollow">💬 ${p.p > 0 ? 'WhatsApp' : 'Get Quote'}</a></div>
 <div class="pp-top">
   ${imgBlock}
   <div class="pp-info">
@@ -1689,7 +1684,7 @@ function productPage(p, related, blurb) {
     ${priceBlock}
     <p class="pp-avail">${p.p > 0 ? `Dispatch in about ${p.disp == null ? 3 : p.disp} days · Delivery across India · GST invoice` : 'Delivery across India · GST invoice'}</p>
     <p class="pp-trust">✔ Aqua Filtration System, Faridabad — since 2017 · GSTIN 06DMUPS2289L1ZZ${/eureka|aquaguard/i.test((p.make || '') + ' ' + p.n + ' ' + (p.c || '')) ? ' · Authorised Eureka Forbes dealer' : ''}<br>⭐ <a href="https://www.google.com/maps/place/?q=place_id:ChIJWZKL-wnnDDkRA9yC2mE7Zhs" target="_blank" rel="noopener">Read our Google reviews</a> · <a href="/shipping-policy.html">Shipping</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; refund policy</a> · <a href="/contact-us.html">Contact</a></p>
-    <div class="pp-cta">${(p.p > 0 && p.ship != null) ? `<button type="button" class="b wtpe-atc" style="display:none;background:#ff9900;color:#111;border:0;cursor:pointer;font-weight:800" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="b wa" href="${wa}" rel="nofollow">💬 Get Quotation on WhatsApp</a><a class="b vw" href="tel:+919910646957">📞 Call 9910646957</a></div>
+    <div class="pp-cta">${(p.p > 0 && p.ship != null) ? `<button type="button" class="b wtpe-atc" style="display:none;background:#ff9900;color:#111;border:0;cursor:pointer;font-weight:800" data-k="${esc(p.k || p.n)}" data-m="${esc(p.model || p.c || '')}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="b wa" href="${wa}" rel="nofollow">💬 Get Quotation on WhatsApp</a><a class="b vw" href="tel:+919910646957">📞 Call 9910646957</a></div>
     ${shareBlock}
     ${introBlock}
   </div>
@@ -2237,7 +2232,6 @@ function writeChemPrices(rows) {
 
   /* ---- duplicate naam pakdo (inka static page nahi banega) ---- */
   const dupGroups = markDuplicateNames(P);
-  atcPrepare(P);
 
   /* names may have been corrected / disambiguated above - the URL must
      follow the FINAL name, otherwise two products land on one page */
