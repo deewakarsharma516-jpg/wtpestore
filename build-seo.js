@@ -559,8 +559,8 @@ ${all.map(card).join('\n')}
 let PL_AUTO_URLS = [];
 
 /* ===== Common header (ui-header.txt) — ek jagah badlo, har page par badal jata hai ===== */
-const SX_HEADER = '<!--SX-->' + fs.readFileSync('ui-header.txt', 'utf8').trim() + '<!--/SX-->';
-const SX_HEAD = '<link rel="stylesheet" href="/site-ui.css?v=1"><script src="/site-ui.js?v=1" defer></script>';
+let SX_HEADER = '<!--SX-->' + fs.readFileSync('ui-header.txt', 'utf8').trim() + '<!--/SX-->';
+const SX_HEAD = '<link rel="stylesheet" href="/site-ui.css?v=2"><script src="/site-ui.js?v=1" defer></script>';
 function applyCommonHeader() {
   const skip = /^(admin.*|quotation|proforma-invoice|payment|pay|plant-form|plant-approve|instagram-post|blog-post-template)\.html$/;
   let n = 0;
@@ -2179,6 +2179,7 @@ function syncSeeds(all) {
     }
     const js = JSON.stringify(list.map(p => f === 'index.html' ? { c: p.c, n: p.k, p: p.p } : { c: p.c, n: p.k, p: p.p, img: p.imgOrig || p.img || '', model: p.model || '' })).replace(/</g, '\\u003c');
     let o = h.replace(RE, (x, a) => a + js + ';');
+    o = o.replace(/\b\d{3,4}\+ water treatment products/g, all.length + ' water treatment products');
     /* jo catalogue PDF site par hai hi nahi, uska link mat dikhao */
     o = o.replace(/"[^"]+"\s*:\s*"([\w.-]+\.pdf)"\s*,?\s*/g, (x, pdf) => fs.existsSync(path.join('catalogues', pdf)) ? x : '');
     if (f !== 'index.html' && list.length) {
@@ -2248,6 +2249,7 @@ function writeChemPrices(rows) {
 
 (async () => {
   const PALL = await load();
+  SX_HEADER = SX_HEADER.replace('{{PRODUCTS}}', PALL.length.toLocaleString('en-IN'));   /* header me products ki ginti Sheet se */
   try { await mirrorImages(PALL); } catch (e) { console.log('image mirror skip: ' + e.message); }
   /* ZeroScale chemicals ka apna page pehle se hai (ro-antiscalant.html ...) —
      unka /products/ page NAHI banta; price + Add to Cart unhi pages par jaata hai */
@@ -2333,7 +2335,7 @@ function writeChemPrices(rows) {
 
   const body = `<nav class="bc"><a href="/">Home</a> › All Products</nav>
 <h1>All Water Treatment Products &amp; Spares — Price List</h1>
-<p class="lede">Complete list of <b>${PX.length}+ water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
+<p class="lede">Complete list of <b>${PX.length} water treatment products</b> across <b>${catNames.length} categories</b> — RO plants, water softeners, RO membranes, dosing pumps, FRP vessels, flow meters, instruments, cartridge filters and spares. Genuine branded products with GST invoice, supplied by <b>Aqua Filtration System, Faridabad</b> across Delhi NCR and India. Prices are exclusive of GST and updated regularly.</p>
 <p style="margin:8px 0"><b>Price lists ${new Date().getFullYear()}:</b> ${PRICE_LISTS.map(x => `<a href="/${x.file}">${esc(x.h)}</a>`).join(' · ')} · <a href="/price-list.html"><b>All category price lists →</b></a></p>
 ${toc}
 ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span style="font-size:13px;color:#777;font-weight:500">(${cats[c].length} products)</span></h2>
@@ -2352,8 +2354,8 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
   })}</script>`;
 
   fs.writeFileSync('products.html', shell(
-    `All Products & Price List (${PX.length}+ items) | WTPESTORE`,
-    `Complete price list of ${PX.length}+ water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
+    `All Products & Price List (${PX.length} items) | WTPESTORE`,
+    `Complete price list of ${PX.length} water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
     SITE + '/products.html', body, ld));
   console.log('products.html ✓');
   try { setTimeout(applyCommonHeader, 0); } catch (e) { }
