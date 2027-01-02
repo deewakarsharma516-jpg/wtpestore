@@ -449,7 +449,7 @@ function buildPriceLists(P) {
     const row = p => {
       const nm = STATIC_SLUGS.has(p.slug) ? `<a href="/products/${p.slug}.html">${esc(p.n)}</a>` : esc(p.n);
       const mk = [p.make, p.model].filter(Boolean).join(' / ');
-      return `<tr><td>${nm}</td>${L.useCol ? '' : `<td class="mk" style="padding:9px 10px;border-top:1px solid #eef1f3">${esc(mk || '—')}</td>`}<td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td>${L.useCol ? useCell(p) : ''}<td class="by">${atcBtn(p)}</td></tr>`;
+      return `<tr><td class="im">${thumb(p, 'tim')}</td><td class="nm" style="padding:9px 10px;border-top:1px solid #eef1f3">${nm}</td>${L.useCol ? '' : `<td class="mk" style="padding:9px 10px;border-top:1px solid #eef1f3">${esc(mk || '—')}</td>`}<td class="pr" style="white-space:nowrap;font-weight:700;color:#067d62">${rupee(p.p)}${priceUnit(p) ? ' / ' + priceUnit(p) : ''}${p.gst === 0 ? '' : ' + GST'}</td>${L.useCol ? useCell(p) : ''}<td class="by">${atcBtn(p)}</td></tr>`;
     };
     const rowsHtml = a => a.map(row).join('\n').replace(/<td>/g, '<td style="padding:9px 10px;border-top:1px solid #eef1f3">').replace(/<td class="pr" style="white/g, '<td class="pr" style="padding:9px 10px;border-top:1px solid #eef1f3;white');
     const title = L.title ? L.title(yr, lo) : `${L.h} ${yr} — Latest Prices in India | WTPESTORE`;
@@ -469,7 +469,7 @@ function buildPriceLists(P) {
     });
     /* type ke hisaab se alag table + upar chhoti summary */
     const mainTable = a => `<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
-<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th class="mk" style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th class="mk" style="padding:10px">Flow and use</th>' : ''}<th style="padding:10px">Order</th></tr></thead>
+<table class="plt" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px" colspan="2">Product</th>${L.useCol ? '' : '<th class="mk" style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th class="mk" style="padding:10px">Flow and use</th>' : ''}<th style="padding:10px">Order</th></tr></thead>
 <tbody>${rowsHtml(a)}</tbody></table></div>`;
     let mainHtml = mainTable(items), sumHtml = '';
     if (L.groups) {
@@ -488,7 +488,7 @@ ${gs.map(g => `<tr><td ${td}><a href="#${g.id}"><b>${esc(g.h)}</b></a></td><td $
 ${sumHtml}${mainHtml}
 ${accItems.length ? `<h2 style="font-size:18px;color:#0B2A4A">${esc(L.accH)}</h2>
 <div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
-<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th class="mk" style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th class="mk" style="padding:10px">Use</th>' : ''}<th style="padding:10px">Order</th></tr></thead>
+<table class="plt" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px" colspan="2">Product</th>${L.useCol ? '' : '<th class="mk" style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th class="mk" style="padding:10px">Use</th>' : ''}<th style="padding:10px">Order</th></tr></thead>
 <tbody>${rowsHtml(accItems)}</tbody></table></div>` : ''}${L.useCol ? '<p>Not sure which size you need? <a href="/plant-calculators.html"><b>Use the free softener calculator</b></a>.</p>' : ''}
 <p style="font-size:13px;color:#565959">Prices are exclusive of GST and freight, and are subject to change. Please confirm the final price on WhatsApp <a href="https://wa.me/919899193589">+91 98991 93589</a> or call <a href="tel:+919910646957">+91 99106 46957</a> before ordering.</p>
 <section style="background:#fff;border:1px solid #d5d9d9;border-radius:12px;padding:16px 18px;margin:18px 0"><h2 style="font-size:18px;color:#0B2A4A;margin-bottom:8px">Frequently Asked Questions</h2>
@@ -622,7 +622,12 @@ h2{font-size:19px;color:var(--navy);margin:26px 0 10px;padding-bottom:6px;border
 .plb{background:#ff9900;color:#111;border:0;border-radius:8px;padding:9px 12px;font:700 13px Inter,Arial,sans-serif;cursor:pointer;white-space:nowrap;justify-content:center}
 .plb.q{background:#fff;border:1.5px solid #0a62a8;color:#0a62a8}.pc .plb{flex:1 0 100%}
 td.by{padding:7px 10px;border-top:1px solid #eef1f3}
-@media(max-width:600px){.mk{display:none}td a{overflow-wrap:anywhere}td.pr{white-space:normal!important}td.by{padding:7px 8px}.plb{padding:9px 9px;font-size:12px}}
+.pc{display:flex;flex-direction:column}.pc .md{align-self:flex-start}.pc .acts{margin-top:auto;padding-top:10px}
+.pim,.tim{text-decoration:none}.pim{display:flex;align-items:center;justify-content:center;height:170px;margin-bottom:10px;background:#fff}.pim img{max-width:100%;max-height:170px;object-fit:contain}
+.tim{display:flex;align-items:center;justify-content:center;width:84px;height:84px;background:#fff}.tim img{max-width:84px;max-height:84px;object-fit:contain}
+.pim.no,.tim.no{background:#eef3f7;border-radius:8px}.pim.no::after,.tim.no::after{content:"Photo on request";font-size:12px;color:#56697a;text-align:center;padding:6px}
+td.im{width:104px;padding:8px 6px 8px 10px;border-top:1px solid #eef1f3}td.by .plb{min-width:112px}
+@media(max-width:600px){.plt,.plt tbody{display:block}.plt thead,.plt .mk{display:none}.plt tr{display:grid;grid-template-columns:104px 1fr;gap:2px 12px;padding:12px;border-top:1px solid #e2e8ee}.plt tr:first-child{border-top:0}.plt td{border:0!important;padding:0!important}.plt td.im{grid-row:1/4;width:auto}.tim{width:104px;height:104px}.tim img{max-width:104px;max-height:104px}.plt td.nm{overflow-wrap:anywhere}.plt td.pr{font-size:17px}.plt td.by{margin-top:6px}.plt td.by .plb{width:100%;padding:11px}}
 .toc{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px;margin:14px 0}
 .toc a{display:inline-block;margin:4px 8px 4px 0;font-size:13px;color:var(--navy);text-decoration:none;background:#f2f6f9;border:1px solid #e2e9ef;border-radius:20px;padding:5px 12px}
 footer{background:var(--navy);color:#cfe0ee;margin-top:34px;padding:22px 0;font-size:13px}
@@ -806,6 +811,12 @@ function atcBtn(p) {
   return `<button type="button" class="plb q" data-q="${esc(p.n)}" onclick="wtpeEnquiry(this.dataset.q)">Get quote</button>`;
 }
 
+/* product ki photo (list aur card dono ke liye); photo na ho to halka sa khaali dabba */
+function thumb(p, cls) {
+  const src = String(p.img || '').replace(SITE + '/', '/'), pic = src ? `<img loading="lazy" decoding="async" src="${esc(src)}" alt="${esc(p.n)}" onerror="this.parentNode.classList.add('no');this.remove()">` : '';
+  return STATIC_SLUGS.has(p.slug) ? `<a class="${cls}${src ? '' : ' no'}" href="/products/${p.slug}.html">${pic}</a>` : `<span class="${cls}${src ? '' : ' no'}">${pic}</span>`;
+}
+
 function card(p) {
   const off = p.mrp && p.mrp > p.p ? Math.round((p.mrp - p.p) * 100 / p.mrp) : 0;
   const price = p.p > 0
@@ -818,6 +829,7 @@ function card(p) {
     ? `/products/${p.slug}.html`
     : `/products.html#${slug(p.c)}`;
   return `<article class="pc" id="${p.slug}">
+${thumb(p, 'pim')}
 ${p.model ? `<span class="md">Model: ${esc(p.model)}</span>` : ''}
 <h3>${esc(p.n)}</h3>
 ${p.make ? `<div style="font-size:12px;color:#666">Brand: <b>${esc(p.make)}</b></div>` : ''}
