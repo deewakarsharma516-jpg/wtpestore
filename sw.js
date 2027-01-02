@@ -3,7 +3,7 @@
  * JAB BHI WEBSITE UPDATE KAREIN: neeche 'wtpe-v34' ko 'wtpe-v5' kar dein
  * (phir v5, v6...). Isse sabke phone/app me naya version apne aap aa jayega.
  * ------------------------------------------------------------------ */
-var CACHE = 'wtpe-v40';
+var CACHE = 'wtpe-v41';
 var CORE = ['/', '/index.html', '/catalogues.html', '/plant-calculators.html',
   '/icons/icon-192.png', '/icons/icon-512.png', '/apple-touch-icon.png', '/manifest.json'];
 /* Ye pages kabhi cache nahi hote — hamesha fresh (admin tools + live data)
@@ -11,6 +11,7 @@ var CORE = ['/', '/index.html', '/catalogues.html', '/plant-calculators.html',
 function isAlwaysFresh(url) {
   return /\/admin[-\w]*\.html$/i.test(url.pathname)
       || /\/(quotation|proforma-invoice|payment|instagram-post)\.html$/i.test(url.pathname)
+      || /\/(cart|cat-cart)\.js$/i.test(url.pathname)   /* order ka code hamesha taaza */
       || /\.json$/i.test(url.pathname);
 }
 self.addEventListener('install', function (e) {
