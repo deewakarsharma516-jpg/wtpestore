@@ -2288,6 +2288,7 @@ function writeChemPrices(rows) {
 
 (async () => {
   const PALL = await load();
+  try { await require('./tools/client-logos.js')(); } catch (e) { console.log('client logos skip: ' + e.message); }
   SX_HEADER = SX_HEADER.replace('{{PRODUCTS}}', PALL.length.toLocaleString('en-IN'));   /* header me products ki ginti Sheet se */
   try { await mirrorImages(PALL); } catch (e) { console.log('image mirror skip: ' + e.message); }
   /* ZeroScale chemicals ka apna page pehle se hai (ro-antiscalant.html ...) —
