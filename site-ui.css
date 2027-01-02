@@ -1,0 +1,53 @@
+/* WTPESTORE - common header, 2 contact buttons. Ek hi file, sab pages par. */
+header.sx{all:unset;display:block;position:sticky;top:0;z-index:880;background:#0B2A4A;color:#fff;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;font-size:14px;line-height:1.4}
+header.sx *{box-sizing:border-box}
+header.sx a{color:inherit;text-decoration:none}
+header.sx .sx-in{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:22px}
+header.sx .sx-logo{flex:none;display:block;background:none;padding:0;border:0}
+header.sx .sx-logo img{height:40px;width:auto;display:block}
+header.sx .sx-s{flex:1;display:flex;margin:0;min-width:0;background:#fff;border-radius:10px;overflow:hidden}
+header.sx .sx-s input{flex:1;min-width:0;width:auto;margin:0;border:0;background:#fff;color:#0f1111;padding:11px 14px;font-size:16px;line-height:1.3;font-family:inherit;outline:0;border-radius:0;box-shadow:none}
+header.sx .sx-s:focus-within{outline:3px solid #7cc4ee}
+header.sx .sx-s button{flex:none;width:52px;margin:0;border:0;border-radius:0;background:#ff9900;color:#111;display:grid;place-items:center;cursor:pointer;padding:0}
+header.sx .sx-call{flex:none;font-weight:700;font-size:15px;white-space:nowrap}
+header.sx .sx-call small{display:block;font-weight:400;font-size:12px;color:#b9cfe2}
+header.sx .sx-cart{flex:none;position:relative;display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;padding:8px 4px}
+header.sx .sx-cart b{position:absolute;top:0;left:16px;background:#ff9900;color:#111;border-radius:10px;min-width:19px;text-align:center;font-size:12px;padding:0 5px;line-height:19px}
+header.sx .sx-bar{background:#123a60}
+header.sx .sx-nav{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:4px;min-height:44px;overflow-x:auto;scrollbar-width:none;background:none;border:0}
+header.sx .sx-nav::-webkit-scrollbar{display:none}
+header.sx .sx-nav>a,header.sx .sx-all{flex:none;white-space:nowrap;padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;margin:0;border:0;background:none;color:#fff}
+header.sx .sx-nav>a:hover{background:rgba(255,255,255,.12)}
+header.sx .sx-all{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);cursor:pointer;font-family:inherit}
+header.sx #wtpeRegion{margin-left:auto!important;box-shadow:none!important;position:static}
+header.sx :focus-visible{outline:3px solid #7cc4ee;outline-offset:1px}
+header.sx .sx-menu{position:absolute;left:0;right:0;top:100%;background:#fff;color:#1b2b3a;box-shadow:0 18px 40px rgba(8,30,54,.22);max-height:75vh;overflow-y:auto}
+header.sx .sx-menu[hidden]{display:none}
+header.sx .sx-cols{max-width:1240px;margin:0 auto;padding:22px 20px 26px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px 26px}
+header.sx .sx-cols b{display:block;color:#0B2A4A;font-size:15px;margin-bottom:6px}
+header.sx .sx-cols a{display:block;padding:6px 0;color:#33475a;font-size:14px;font-weight:500}
+header.sx .sx-cols a:hover{color:#0a62a8;text-decoration:underline}
+@media(max-width:820px){
+ header.sx .sx-in{flex-wrap:wrap;gap:10px 14px;padding:9px 14px}
+ header.sx .sx-logo img{height:34px}header.sx .sx-logo{margin-right:auto}
+ header.sx .sx-s{order:5;flex:1 0 100%}header.sx .sx-call{display:none}
+ header.sx .sx-nav{padding:0 10px}
+ header.sx .sx-cols{grid-template-columns:1fr 1fr;padding:16px 14px 24px;gap:18px 14px}
+ header.sx .sx-cols a{padding:8px 0}
+}
+/* ghoomte buttons: sirf WhatsApp aur Enquiry */
+body .fab,body .enqfab,body .wtp-share-fab,body .wtp-share-menu,body .float-cta,body .catfab,body .zfab,body .wtp-wa-fab,body #wtpInstallBtn{display:none!important}
+.sxf{position:fixed;right:18px;bottom:18px;z-index:870;display:flex;flex-direction:column;gap:10px;align-items:flex-end;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.sxf a,.sxf button{display:flex;align-items:center;gap:8px;border:0;border-radius:28px;padding:12px 18px;font-weight:700;font-size:14px;line-height:1;font-family:inherit;color:#fff;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.24)}
+.sxf a{background:#0f7a3d}.sxf button{background:#0B2A4A}
+@media(max-width:820px){.sxf{right:12px;bottom:14px}.sxf a,.sxf button{padding:0;width:50px;height:50px;justify-content:center}.sxf span{display:none}
+ body.has-sticky .sxf{display:none}body.has-bbar .sxf{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+dialog.sxq{border:0;border-radius:16px;padding:22px;width:min(440px,calc(100vw - 28px));max-height:92vh;margin:auto;color:#1b2b3a;background:#fff;font:15px/1.5 Inter,"Segoe UI",system-ui,Arial,sans-serif;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog.sxq::backdrop{background:rgba(8,24,42,.6)}
+.sxq h2{font-size:20px;color:#0B2A4A;margin:0 0 4px;border:0;padding:0}.sxq p{margin:0 0 10px;color:#4a5b6b;font-size:14px}
+.sxq label{display:block;font-weight:600;font-size:14px;margin-top:11px}.sxq input,.sxq textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1.5px solid #cfd8e0;border-radius:9px;font-size:16px;line-height:1.4;font-family:inherit;color:inherit;background:#fff}
+.sxq input:focus,.sxq textarea:focus{outline:3px solid #b9dcf5;border-color:#1a6fa8}.sxq .er{color:#b12704;font-weight:600;margin:10px 0 0}
+.sxq .go{display:block;width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:#ff9900;color:#111;font-weight:700;font-size:16px;line-height:1.2;font-family:inherit;cursor:pointer}.sxq .go:disabled{opacity:.6}
+.sxq .x{float:right;border:0;background:none;font-size:28px;line-height:1;color:#56616d;cursor:pointer;padding:2px 8px}.sxq [hidden]{display:none}
+body:not(:has(.hdr)) .wcfab,body.nh .wcfab{display:none!important}
+@media print{header.sx,.sxf{display:none!important}}

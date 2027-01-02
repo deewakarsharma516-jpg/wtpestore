@@ -493,7 +493,29 @@ function wtpePN(name,make,cat){
   return n;
 }
 </script>
+<link rel="stylesheet" href="/site-ui.css?v=1"><script src="/site-ui.js?v=1" defer></script>
+<script src="/home-new.js?v=1"></script>
+<style>body:not(.nh) #sx{display:none!important}</style>
 </head><body>
+<script>/* NAYA DESIGN: abhi sirf ?design=new par dikhta hai. Sabke liye chalu karna ho to WTPE_NEW_HOME=true karein */
+var WTPE_NEW_HOME=false;try{if(/[?&]design=new/.test(location.search))sessionStorage.setItem('wtpe_nh','1');if(/[?&]design=old/.test(location.search))sessionStorage.removeItem('wtpe_nh');if(sessionStorage.getItem('wtpe_nh')==='1')WTPE_NEW_HOME=true}catch(e){}
+if(WTPE_NEW_HOME)document.body.classList.add('nh');</script>
+<!--SX--><header class="sx" id="sx"><div class="sx-in"><a class="sx-logo" href="/" aria-label="WTPESTORE home"><img src="/icons/logo-white.png" alt="WTPESTORE, powered by Aqua Filtration System" width="170" height="40"></a>
+<form class="sx-s" action="/" method="get" role="search"><input type="search" name="q" placeholder="Search products, model or size" aria-label="Search products" autocomplete="off" required><button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></button></form>
+<a class="sx-call" href="tel:+919910646957"><small>Sales and support</small>+91 99106 46957</a>
+<a class="sx-cart" href="/?cart=1" data-sx-cart aria-label="Cart"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.2a1.6 1.6 0 0 0 1.6-1.2L21 8H6"/><circle cx="9.5" cy="20" r="1.4"/><circle cx="17.5" cy="20" r="1.4"/></svg><span>Cart</span><b data-sx-n hidden>0</b></a></div>
+<div class="sx-bar"><nav class="sx-nav" id="sxSubnav" aria-label="Main"><button type="button" class="sx-all" data-sx-menu aria-expanded="false" aria-controls="sxMenu"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>All products</button><a href="/price-list.html">Price lists</a><a href="/plant-calculators.html">Calculators</a><a href="/water-treatment-solutions.html">Solutions</a><a href="/catalogues.html">Catalogues</a><a href="/blog.html">Guides</a><a href="/export-spare-parts.html">Export</a><a href="/contact-us.html">Contact</a></nav></div>
+<div class="sx-menu" id="sxMenu" hidden><div class="sx-cols">
+<div><b>Treatment plants</b><a href="/ro-plant.html">RO plants</a><a href="/dm-plant.html">DM plants</a><a href="/water-softener.html">Water softener plants</a><a href="/uf-plant.html">UF plants</a><a href="/etp-plant.html">ETP plants</a><a href="/stp-plant.html">STP plants</a></div>
+<div><b>Meters and instruments</b><a href="/flow-meter-price-list.html">Flow meters and rotameters</a><a href="/everest-water-meters-price-list.html">Water meters</a><a href="/aster-ph-conductivity-tds-meter.html">pH, TDS and conductivity</a><a href="/embark-chlorine-turbidity-do-meter.html">Chlorine, turbidity and DO</a><a href="/pressure-gauges-price-list.html">Pressure gauges</a><a href="/pressure-level-switches.html">Pressure and level switches</a><a href="/aster-pump-controllers.html">RO and pump controllers</a></div>
+<div><b>Dosing and chemicals</b><a href="/dosing-pump-price-list.html">Dosing pumps</a><a href="/ro-chemicals.html">RO chemicals</a><a href="/boiler-chemicals.html">Boiler chemicals</a><a href="/cooling-tower-chemicals.html">Cooling tower chemicals</a><a href="/resin-price-list.html">Ion exchange resin</a><a href="/water-test-kits.html">Water test kits</a></div>
+<div><b>RO spares and filters</b><a href="/ro-membrane.html">RO membranes</a><a href="/ro-membrane-housing.html">Membrane housings</a><a href="/cartridge-filters-housings.html">Cartridge filters and housings</a><a href="/pentair-frp-vessels.html">FRP vessels</a><a href="/initiative-multiport-valves-mpv.html">Multiport valves</a><a href="/disc-screen-filters.html">Disc and screen filters</a><a href="/solenoid-valves.html">Solenoid valves</a><a href="/distribution-systems.html">Distribution systems</a></div>
+<div><b>More</b><a href="/eureka-forbes-water-softener.html">Eureka Forbes softeners</a><a href="/zero-scale-water-softener.html">ZeroScale softeners</a><a href="/uv-systems.html">UV systems</a><a href="/filter-press-price-list.html">Filter presses</a><a href="/etp-equipment-price-list.html">ETP equipment</a><a href="/water-atm-dispensers.html">Water ATM</a><a href="/products.html">View all products</a></div>
+</div></div></header><!--/SX-->
+<script>(function(){var s=document.getElementById('sxSubnav');if(WTPE_NEW_HOME)document.addEventListener('DOMContentLoaded',function(){var o=document.querySelector('.hdr #subnav');if(o)o.id='subnavOld';s.id='subnav';});
+var f=document.querySelector('#sx form'),n=f.elements.q,t;f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('search').value=n.value;doSearch();window.scrollTo(0,0);});
+n.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){document.getElementById('search').value=n.value;liveSearch();},150);});
+document.querySelector('#sx .sx-logo').addEventListener('click',function(e){e.preventDefault();n.value='';goHome();window.scrollTo(0,0);});})();</script>
 
 <header class="hdr">
   <div class="wrap htop">
@@ -735,7 +757,7 @@ d.innerHTML='<b>Zara:</b> '+topic.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' d
 d.onclick=function(){d.remove();openZara();};
 document.body.appendChild(d);
 setTimeout(function(){var x=document.getElementById('znudge');if(x)x.remove();},25000);}catch(e){}}
-setTimeout(zNudge,35000);
+/* zNudge band: customer ko disturb na kare */
 function zOrderStatus(no){var url=(typeof cfg==='function'&&cfg('orderscsv',''))||(typeof DEFAULT_ORDERSCSV!=='undefined'?DEFAULT_ORDERSCSV:'');
 if(!url){zAdd('bot','Order status ke liye WhatsApp 9899193589 par apna number bhej dein — team turant bata degi.');return;}
 var t=zAdd('bot','');t.innerHTML='<div class="ztyping"><i></i><i></i><i></i></div>';
@@ -843,7 +865,7 @@ function buildSide(){
   var el=document.getElementById('sidecats');
   el.innerHTML='<div class="scat'+(curCat===null?' on':'')+'" onclick="goHome()"><span>All Products</span><span class="ct">'+STORE_DATA.length+'</span></div>'+
     cats().map(function(c){return '<div class="scat'+(curCat===c?' on':'')+'" onclick="openFolder('+JSON.stringify(c).replace(/"/g,'&quot;')+')"><span class="fld" style="margin-right:6px;opacity:.75">📁</span><span>'+esc(c)+'</span><span class="ct">'+catCount(c)+'</span></div>';}).join('');
-  var sub=document.getElementById('subnav');var b=sub.querySelector('.b').outerHTML;
+  var sub=document.querySelector('.hdr .subnav-in');var b=sub.querySelector('.b').outerHTML;
   sub.innerHTML=b+'<a class="b" href="/blog.html">📝 Blog</a><a href="/plant-calculators.html">🧮 Calculators</a><a href="/zeroscale-chemicals.html">🧪 Chemicals</a><a href="/catalogues.html">📘 Catalogues</a><a href="/water-treatment-solutions.html">🏭 Solutions</a><a href="/export-spare-parts.html">🌍 Export</a><a href="/price-list.html">💰 Price List</a><a onclick="openPage(\'contact\')">📞 Contact Us</a>';
 }
 function goHome(){curCat=null;var _ly=document.querySelector('.layout');if(_ly)_ly.classList.add('home');document.getElementById('hero').style.display='block';document.getElementById('ticker').style.display='block';buildTicker();document.getElementById('crumb').innerHTML='';document.getElementById('mtitle').textContent='All Products';buildSide();renderList(STORE_DATA);if(typeof buildHomepage==='function')buildHomepage();if(typeof buildMega==='function')buildMega();}
@@ -1100,7 +1122,7 @@ function submitLead(){var no=(document.getElementById('leadNo').value||'').repla
   wtpeLead({phone:no,name:lead.name,email:_em.trim(),interest:lead.product||lead.search,source:'Website',page:location.href});
   closeLead();toast('Dhanyavaad! Hum jaldi sampark karenge.');
   window.open('https://wa.me/'+WA_NUM+'?text='+('Namaste WTPESTORE!%0AQuotation chahiye.%0AProduct/Search: '+encodeURIComponent(lead.product||lead.search)+'%0AName: '+encodeURIComponent(lead.name)+'%0AMy number: '+no),'_blank');}
-setTimeout(showLead,60000);
+0/* popup band (Jan 2027) */;
 
 /* ===== Admin ===== */
 function openAdmin(){document.getElementById('aov').classList.add('open');if(aAuthed){aShow();}else{document.getElementById('aLock').style.display='block';document.getElementById('aMain').style.display='none';}}
@@ -1274,7 +1296,7 @@ function hpClients(){
   var a=C.slice(0,half).map(chip).join(''), b=C.slice(half).map(chip).join('');
   return '<section class="hp-clients"><div class="hpc-h"><span>\u2b50 Trusted Since 2017</span></div>'
    +'<h2>Our Valued Clients</h2>'
-   +'<div class="hpc-sub">India ki leading industries, hospitals aur institutions humpe bharosa karte hain \u2014 kuch naam yahan</div>'
+   +'<div class="hpc-sub">Industries, hospitals and institutions across India that we have supplied</div>'
    +'<div class="hpc-row"><div class="hpc-track l">'+a+a+'</div></div>'
    +'<div class="hpc-row"><div class="hpc-track r">'+b+b+'</div></div>'
    +'<div class="hpc-foot">\u2705 200+ corporate clients \u00b7 RO/DM plants, softeners, spares & AMC across India</div></section>';
@@ -1356,9 +1378,9 @@ function storeTop(){
     '<a class="st-cat" href="/more-products.html">'+stTileImg(mImg,'✨','More products')+'<span class="st-cn">More Products</span></a>';
   var slides=[
     ['✅ Authorized Distributor','Eureka Forbes Water Softeners','Aquaguard AWS range for homes, villas and commercial use — genuine product, GST invoice and installation support from Faridabad.','Shop Eureka Forbes','/eureka-forbes-water-softener.html',eImg],
-    ['Faridabad se seedha · GST invoice','Water Softener Plants — all capacities','Manual & automatic softeners, multiport valves, FRP vessels and resin. Online price, pan-India dispatch.','Shop Softeners','/water-softener.html'],
+    ['Direct from Faridabad · GST invoice','Water Softener Plants — all capacities','Manual & automatic softeners, multiport valves, FRP vessels and resin. Online price, pan-India dispatch.','Shop Softeners','/water-softener.html'],
     ['RO plants & spares','RO Membranes, Housings & Cartridges','Genuine membranes, cartridge filters and housings for every RO plant — order online with GST invoice.','Shop RO Spares','/ro-membrane.html'],
-    ['Free tools','Plant size nikaalein — free calculator','RO, softener, DM, ETP, STP and UF sizing in one minute, then get a quotation on WhatsApp or email.','Open Calculator','/plant-calculators.html']
+    ['Free tools','Size your plant: free calculator','RO, softener, DM, ETP, STP and UF sizing in one minute, then get a quotation on WhatsApp or email.','Open Calculator','/plant-calculators.html']
   ];
   var sl=slides.map(function(x,i){return '<div class="st-slide'+(i?'':' on')+(x[5]?' st-hasimg':'')+'"><div class="st-eb">'+esc(x[0])+'</div><h2 class="st-h">'+esc(x[1])+'</h2><p>'+esc(x[2])+'</p><a class="st-btn" href="'+x[4]+'">'+esc(x[3])+' →</a>'+(x[5]?'<img class="st-simg" src="'+esc(x[5])+'" alt="Aquaguard AWS I-1200 Water Softener">':'')+'</div>';}).join('');
   var dots=slides.map(function(x,i){return '<i class="'+(i?'':'on')+'" onclick="stGo('+i+')"></i>';}).join('');
@@ -1373,7 +1395,7 @@ function storeTop(){
    '</div></section>'+
    '<div class="st-trust"><span>🔒 Secure payment · Razorpay</span><span>🧾 GST invoice · 06DMUPS2289L1ZZ</span><span>🚚 Pan-India delivery</span><span>🏭 Since 2017 · Faridabad</span></div>'+
    '<section class="st-sec" id="hpShop"><div class="st-h"><h2>Shop by category</h2><a onclick="toggleMega()">All categories →</a></div><div class="st-cats">'+catTiles+'</div></section>'+
-   '<section class="st-sec" id="hpPrice"><div class="st-h"><h2>&#128176; Price lists 2026</h2><a href="/price-list.html">View all &rarr;</a></div><div><a href="/ro-plant-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">RO Plant</a><a href="/water-softener-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Water Softener</a><a href="/flow-meter-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Flow Meter &amp; Rotameter</a><a href="/cartridge-filter-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Cartridge Filter</a><a href="/dosing-pump-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Dosing Pump</a><a href="/price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 0;border-radius:20px;background:#0B2A4A;color:#fff;font-weight:700;font-size:13px;text-decoration:none">All category price lists &rarr;</a></div></section>'+
+   '<section class="st-sec" id="hpPrice"><div class="st-h"><h2>Price lists '+new Date().getFullYear()+'</h2><a href="/price-list.html">View all &rarr;</a></div><div><a href="/ro-plant-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">RO Plant</a><a href="/water-softener-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Water Softener</a><a href="/flow-meter-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Flow Meter &amp; Rotameter</a><a href="/cartridge-filter-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Cartridge Filter</a><a href="/dosing-pump-price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 6px 4px 0;border:1px solid #d5d9d9;border-radius:20px;background:#fff;color:#0B2A4A;font-weight:600;font-size:13px;text-decoration:none">Dosing Pump</a><a href="/price-list.html" style="display:inline-block;padding:8px 14px;margin:4px 0;border-radius:20px;background:#0B2A4A;color:#fff;font-weight:700;font-size:13px;text-decoration:none">All category price lists &rarr;</a></div></section>'+
    '<div id="stBest">'+stRow('Best sellers',best)+'</div>'+
    stRow('RO membranes, filters &amp; spares',spares)+
   '</div>';
@@ -1385,6 +1407,7 @@ function stGo(i){var w=document.getElementById('stSlides');if(!w)return;var a=w.
 function stAuto(){clearInterval(stTimer);if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;stTimer=setInterval(function(){if(!document.getElementById('stSlides')){clearInterval(stTimer);return;}stGo(stIdx+1);},6000);}
 function buildHomepage(){
   var hero=document.getElementById('hero'); if(!hero) return;
+  if(WTPE_NEW_HOME&&window.buildHomeNew){buildHomeNew(hero);return;}
   var totalP=STORE_DATA.length, totalC=((typeof cats==='function')?cats():[]).length||32;
   var yrs=(new Date().getFullYear())-2017;
   var H='';
@@ -1942,6 +1965,7 @@ function routeFromURL(){
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sitemap.xml';
     document.body.appendChild(a);a.click();a.remove();return true;
   }
+  if(q.get('cart')==='1'){try{history.replaceState(null,'',location.pathname);}catch(e){}setTimeout(function(){if(window.wtpeOpenCart)wtpeOpenCart();},600);return false;}
   var p=q.get('p'), s=q.get('q');
   var _c=q.get('cat');
   if(_c){var _cn=decodeURIComponent(_c).replace(/\+/g,' ').toUpperCase().replace(/\s+/g,' ').trim();
@@ -2161,10 +2185,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   navigator.serviceWorker.addEventListener('controllerchange',function(){ if(_reloaded||!_hadCtl||window.WTPE_BUSY)return; _reloaded=true; location.reload(); });
   navigator.serviceWorker.addEventListener('message',function(ev){
     if(ev.data&&ev.data.type==='WTPE_UPDATED'){
-      var t=document.createElement('div');
-      t.textContent='✅ App naya version par update ho gaya';
-      t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0b2545;color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:99999';
-      document.body.appendChild(t); setTimeout(function(){t.remove();},3500);
+      /* chupchaap update: customer ko message nahi */
     }
   });
 });}
@@ -2458,10 +2479,10 @@ function zChemCards(items){
 <a class="catfab" href="/catalogues.html" aria-label="Download catalogue">⬇ Catalogue</a>
 <nav class="st-bbar" aria-label="Quick menu">
   <a onclick="goHome();window.scrollTo(0,0)"><span>🏠</span>Home</a>
-  <a onclick="toggleMega()"><span>☰</span>Categories</a>
-  <a onclick="var s=document.getElementById('search');if(s){window.scrollTo(0,0);s.focus();}"><span>🔍</span>Search</a>
+  <a onclick="event.stopPropagation();if(WTPE_NEW_HOME){window.scrollTo(0,0);document.querySelector('[data-sx-menu]').click()}else toggleMega()"><span>☰</span>Categories</a>
+  <a onclick="var s=WTPE_NEW_HOME?document.querySelector('#sx input'):document.getElementById('search');if(s){window.scrollTo(0,0);s.focus();}"><span>🔍</span>Search</a>
   <a onclick="if(window.wtpeOpenCart)wtpeOpenCart();else openPage('my-orders')"><span>🛒</span>Cart<b id="stCartN" hidden>0</b></a>
-  <a onclick="openPage('my-account')"><span>👤</span>Account</a>
+  <a onclick="openZara()"><span>💬</span>Ask Zara</a>
 </nav>
 <script>
 (function(){function n(){try{var c=JSON.parse(localStorage.getItem('wtpe_cart')||'[]'),t=0;c.forEach(function(x){t+=+x.q||0;});var b=document.getElementById('stCartN');if(b){b.textContent=t;b.hidden=!t;}}catch(e){}}

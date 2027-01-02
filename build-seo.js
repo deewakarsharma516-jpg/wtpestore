@@ -378,18 +378,50 @@ const PRICE_LISTS = [
     acc: p => /\bsalt\b|relay module|pre-?filter|booster pump|\bkit\b|spare/i.test(p.n), accH: 'Softener accessories and spares', useCol: true,
     title: (yr, lo) => `Water Softener Price in India ${yr}: Models from ${rupee(Math.round(lo))} | WTPESTORE`,
     desc: (yr, n, lo, hi) => `Water softener price list ${yr}: ${n} models for homes, buildings and industry, ${rupee(Math.round(lo))} to ${rupee(Math.round(hi))} + GST. Compare flow and use, get the best price.`,
+    groups: [
+      { h: 'Bathroom and point of use softeners', use: 'One bathroom or one tap line', test: p => /point of use/i.test(p.spec) },
+      { h: 'Whole house softeners', use: 'Complete home, villa or floor', test: p => /whole house/i.test(p.spec) },
+      { h: 'Commercial and industrial softeners', use: 'Buildings, hotels, boilers, cooling towers', test: p => true }],
     extraFaq: [['Which water softener size do I need?', 'It depends on your daily water use, hardness (ppm) and peak flow. As a guide, check the maximum flow and suggested use shown for each model in the list, or enter your water hardness and daily use in our free softener calculator. You can also send us your water report and we will suggest a model.'],
       ['Which water softener is suitable for a building or society?', 'Multi-storey buildings, hotels and societies need a higher flow and more resin than a home. See the higher flow models in the list, and share the number of flats, water hardness and tank size so we can size it correctly.']],
     intro: 'Latest prices of domestic, commercial and industrial water softeners — ZeroScale and Eureka Forbes (authorised distributor) — with GST invoice.' },
   { file: 'flow-meter-price-list.html', h: 'Flow Meter & Rotameter Price List', short: 'flow meter',
     test: p => /FLOW ?METER|ROTAMETER/i.test(p.c) || (/flow meter|rotameter/i.test(p.n) && !/sensor only|spare/i.test(p.n)),
-    intro: 'Latest prices of rotameters, digital, electromagnetic, vortex and turbine flow meters (Aster, Everest and others) for water and process lines.' },
+    acc: p => /air release|adaptor|flow sensor|insertion sensors|extra sensor|extra price|modem|add-on|batch controller/i.test(p.n), accH: 'Flow meter sensors, modems and accessories',
+    title: (yr, lo) => `Flow Meter Price List ${yr}: Rotameter, Digital, Magnetic from ${rupee(Math.round(lo))}`,
+    desc: (yr, n, lo, hi) => `Flow meter price list ${yr}: ${n} rotameter, digital, electromagnetic, ultrasonic, turbine and vortex models from ${rupee(Math.round(lo))} + GST, with size and flow range.`,
+    groups: [
+      { h: 'Rotameters', use: 'Direct reading, RO and dosing lines', test: p => /rotameter|^aster model|^model f/i.test(p.n) },
+      { h: 'Digital flow meters (FT-650)', use: 'Flow rate and total on a display', test: p => /ft.?650/i.test(p.n) },
+      { h: 'Electromagnetic flow meters', use: 'ETP, STP, raw water, high accuracy', test: p => /electromagnetic/i.test(p.n) },
+      { h: 'Ultrasonic water meters', use: 'Water billing, with RS485 or telemetry', test: p => /ultrasonic water meter/i.test(p.n) },
+      { h: 'Ultrasonic flow meters (clamp-on, portable, open channel)', use: 'Site checks, open channels, existing pipes', test: p => /ultrasonic/i.test(p.n) },
+      { h: 'Turbine flow meters', use: 'Clean liquids, batching', test: p => /turbine/i.test(p.n) },
+      { h: 'Vortex flow meters', use: 'Steam, gas and compressed air', test: p => /vortex/i.test(p.n) }],
+    extraFaq: [['Which flow meter should I choose?', 'For a simple local reading on RO, softener and dosing lines, a rotameter is the lowest cost choice. For a display with total flow, choose a digital flow meter. For effluent, sewage or dirty water, choose an electromagnetic flow meter, as it has no moving parts. For steam or gas, choose a vortex flow meter.']],
+    intro: 'Latest prices of rotameters, digital, electromagnetic, ultrasonic, turbine and vortex flow meters (Aster, Everest and others) for water and process lines.' },
   { file: 'cartridge-filter-price-list.html', h: 'Cartridge Filter & Housing Price List', short: 'cartridge filter',
     test: p => /CARTRIDGE|GOPANI|FILTERS BAG/i.test(p.c),
     intro: 'Latest prices of PP spun, string wound and pleated cartridge filters, bag filters and filter housings (slim, jumbo, SS304).' },
   { file: 'dosing-pump-price-list.html', h: 'Dosing Pump Price List', short: 'dosing pump',
     test: p => /METERING PUMP|DOSING PUMP/i.test(p.c) || (/dosing pump|metering pump/i.test(p.n) && !/tank|vessel/i.test(p.n)),
+    acc: p => /extra price/i.test(p.n), accH: 'Options (added to the pump price)',
+    title: (yr, lo) => `Dosing Pump Price List ${yr}: 6 LPH to 1000 LPH from ${rupee(Math.round(lo))}`,
+    desc: (yr, n, lo, hi) => `Dosing pump price list ${yr} for India: ${n} models from ${rupee(Math.round(lo))} + GST. E-Dose, Milton Roy and Everest pumps, 6 LPH to 1000 LPH, for chlorine, acid, antiscalant.`,
+    groups: [
+      { h: 'pH / ORP / chlorine controlled dosing pumps', use: 'Automatic dosing with sensor', test: p => /neutra|chloro/i.test(p.n) && !/unichlor/i.test(p.n) },
+      { h: 'Motorised and plunger dosing pumps (25 LPH and above)', use: 'ETP, STP, cooling tower, larger plants', test: p => /\bmax\b|plunger/i.test(p.n) },
+      { h: 'Electronic dosing pumps (up to 20 LPH)', use: 'RO antiscalant, chlorine, small plants', test: p => true }],
+    extraFaq: [['Which dosing pump size do I need?', 'Dose in LPH = (water flow in m3/hr x dose in ppm) / (solution strength in % x 10), for a solution close to the density of water. For example, 10 m3/hr at 5 ppm with a 1% solution needs 5 LPH. Choose a pump that runs at about 50 to 70% of its capacity.']],
     intro: 'Latest prices of electronic and motorised dosing / metering pumps (eDose and others) for antiscalant, chlorine and pH dosing.' },
+  { file: 'pressure-gauges-price-list.html', h: 'Pressure Gauge Price List', short: 'pressure gauge', perItemFaq: true,
+    test: p => /PRESSURE GAUGE/i.test(p.c),
+    title: (yr, lo) => `Pressure Gauge Price List ${yr}: Glycerine Filled from ${rupee(Math.round(lo))}`,
+    desc: (yr, n, lo, hi) => `Pressure gauge price list ${yr}: glycerine filled 63 mm gauges 0-7 and 0-21 kg/cm2 and 100 mm SS gauge, ${rupee(Math.round(lo))} to ${rupee(Math.round(hi))} + GST. Dispatch across India.`,
+    extraFaq: [['Which pressure gauge range should I choose?', 'Choose a gauge whose full scale is about 1.5 to 2 times your normal working pressure. For filters and softeners working at 2 to 4 kg/cm2, a 0 to 7 kg/cm2 gauge is usual. For RO high pressure lines working at about 10 to 14 kg/cm2, a 0 to 21 kg/cm2 gauge is usual.'],
+      ['What is the benefit of a glycerine filled pressure gauge?', 'Glycerine damps vibration and pressure pulses, so the needle stays steady and the gauge lasts longer near pumps.'],
+      ['What is the difference between bottom and back connection?', 'A bottom connection gauge mounts directly on a pipe or tee. A back connection gauge is made for panel mounting, with the connection behind the dial.']],
+    intro: 'Latest prices of glycerine filled and stainless steel pressure gauges for RO plants, filters, softeners, pumps and pipelines.' },
   { file: 'stp-plant-price-list.html', h: 'STP Plant Price List', short: 'STP plant', perItemFaq: true,
     test: p => /STP PLANT/i.test(p.c),
     intro: 'Latest prices of packaged sewage treatment plants (STP, MBBR / SBR) from 10 KLD upwards, designed, supplied and commissioned by Aqua Filtration System, Faridabad. Civil work, if needed, is quoted separately.' },
@@ -435,12 +467,25 @@ function buildPriceLists(P) {
       faq.splice(faq.length - 2, 0, [`What is the price of ${p.n}?`,
         `${p.n}${p.make ? ' (' + p.make + ')' : ''} costs ${rupee(p.p)}${u ? ' per ' + u : ''} + ${p.gst == null ? 18 : p.gst}% GST (${rupee(inclGst(p))}${u ? ' per ' + u : ''} including GST) at WTPESTORE, Aqua Filtration System, Faridabad. Freight extra. Price updated ${upd}.`]);
     });
+    /* type ke hisaab se alag table + upar chhoti summary */
+    const mainTable = a => `<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
+<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th style="padding:10px">Flow and use</th>' : ''}</tr></thead>
+<tbody>${rowsHtml(a)}</tbody></table></div>`;
+    let mainHtml = mainTable(items), sumHtml = '';
+    if (L.groups) {
+      const left = new Set(items), gs = L.groups.map(g => { const a = items.filter(p => left.has(p) && g.test(p)); a.forEach(p => left.delete(p)); return { h: g.h, use: g.use, a, id: slug(g.h) }; }).filter(g => g.a.length);
+      if (left.size) gs.push({ h: 'Other models', use: '', a: [...left], id: 'other-models' });
+      gs.sort((x, y) => x.a[0].p - y.a[0].p);
+      const td = 'style="padding:9px 10px;border-top:1px solid #eef1f3"', P0 = n => rupee(Math.round(n));
+      sumHtml = `<h2 style="font-size:18px;color:#0B2A4A">${esc(L.h.replace(/ Price List$/, ''))} price by type</h2>
+<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:10px 0 18px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#f2f6f9;text-align:left"><th style="padding:10px">Type</th><th style="padding:10px">Price (+ GST)</th><th style="padding:10px">Best for</th></tr></thead><tbody>
+${gs.map(g => `<tr><td ${td}><a href="#${g.id}"><b>${esc(g.h)}</b></a></td><td ${td}><b style="color:#067d62">${P0(g.a[0].p)}${g.a.length > 1 && g.a[g.a.length - 1].p !== g.a[0].p ? ' to ' + P0(g.a[g.a.length - 1].p) : ''}</b></td><td ${td}>${esc(g.use)}</td></tr>`).join('\n')}</tbody></table></div>`;
+      mainHtml = gs.map(g => `<h2 id="${g.id}" style="font-size:18px;color:#0B2A4A;scroll-margin-top:70px">${esc(g.h)}: price list</h2>${mainTable(g.a)}`).join('\n');
+    }
     const body = `<nav class="bc"><a href="/">Home</a> › <a href="/products.html">All Products</a> › ${esc(L.h)} ${yr}</nav>
 <h1>${esc(L.h)} ${yr}</h1>
 <p class="lede">${esc(L.intro)} <b>${items.length} models</b>, from <b>${rupee(lo)}</b> to <b>${rupee(hi)}</b> + GST. <span style="color:#565959">Last updated: ${upd}.</span></p>
-<div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
-<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th style="padding:10px">Flow and use</th>' : ''}</tr></thead>
-<tbody>${rowsHtml(items)}</tbody></table></div>
+${sumHtml}${mainHtml}
 ${accItems.length ? `<h2 style="font-size:18px;color:#0B2A4A">${esc(L.accH)}</h2>
 <div style="overflow-x:auto;background:#fff;border:1px solid #d5d9d9;border-radius:12px;margin:14px 0">
 <table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#0B2A4A;color:#fff;text-align:left"><th style="padding:10px">Product</th>${L.useCol ? '' : '<th style="padding:10px">Make / Model</th>'}<th style="padding:10px">Price</th>${L.useCol ? '<th style="padding:10px">Use</th>' : ''}</tr></thead>
@@ -513,6 +558,23 @@ ${all.map(card).join('\n')}
 }
 let PL_AUTO_URLS = [];
 
+/* ===== Common header (ui-header.txt) — ek jagah badlo, har page par badal jata hai ===== */
+const SX_HEADER = '<!--SX-->' + fs.readFileSync('ui-header.txt', 'utf8').trim() + '<!--/SX-->';
+const SX_HEAD = '<link rel="stylesheet" href="/site-ui.css?v=1"><script src="/site-ui.js?v=1" defer></script>';
+function applyCommonHeader() {
+  const skip = /^(admin.*|quotation|proforma-invoice|payment|pay|plant-form|plant-approve|instagram-post|blog-post-template)\.html$/;
+  let n = 0;
+  const files = fs.readdirSync('.').filter(f => /\.html$/.test(f) && !skip.test(f) && f !== 'ui-header.txt').concat(fs.existsSync('blog') ? fs.readdirSync('blog').filter(f => /\.html$/.test(f)).map(f => 'blog/' + f) : []);
+  files.forEach(f => {
+    const s = fs.readFileSync(f, 'utf8'); let t = s;
+    if (/<!--SX-->/.test(t)) t = t.replace(/<!--SX-->[\s\S]*?<!--\/SX-->/, () => f === 'index.html' ? SX_HEADER.replace('id="subnav"', 'id="sxSubnav"') : SX_HEADER);
+    else if (f !== 'index.html' && /<header[\s\S]*?<\/header>/.test(t)) t = t.replace(/<header[\s\S]*?<\/header>/, h => SX_HEADER + (/<div id="google_translate_element"><\/div>/.test(h) ? '<div class="wrap" style="padding-top:10px"><div id="google_translate_element"></div></div>' : ''));
+    else return;
+    if (/\/site-ui\.css/.test(t)) t = t.replace(/<link rel="stylesheet" href="\/site-ui\.css[^>]*><script src="\/site-ui\.js[^>]*><\/script>/, () => SX_HEAD); else t = t.replace('</head>', () => SX_HEAD + '</head>');
+    if (t !== s) { fs.writeFileSync(f, t); n++; }
+  });
+  console.log('common header ✓ ' + files.length + ' pages, ' + n + ' updated');
+}
 function shell(title, desc, canon, body, extraLd) {
   return `<!DOCTYPE html><html lang="en"><head>
 <!-- Google Analytics 4 -->
@@ -528,6 +590,7 @@ function shell(title, desc, canon, body, extraLd) {
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0B2A4A">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+${SX_HEAD}
 ${extraLd || ''}
 <style>
 :root{--navy:#0B2A4A;--orange:#ff9900;--green:#067d62;--border:#d5d9d9}
@@ -562,10 +625,7 @@ footer{background:var(--navy);color:#cfe0ee;margin-top:34px;padding:22px 0;font-
 footer a{color:#7ff0ff}
 @media(max-width:600px){h1{font-size:21px}}
 </style></head><body>
-<header><div class="wrap">
-<a href="/"><img src="/icons/logo-white.png" alt="WTPeSTORE™ — powered by Aqua Filtration System"></a>
-<a class="call" href="tel:+919910646957">📞 9910646957</a>
-</div></header>
+${SX_HEADER}
 <div class="wrap">
 ${body}
 </div>
@@ -992,7 +1052,7 @@ function productIntro(p, G) {
 
   const openings = [
     `${name} is ${art} ${noun} supplied by WTPESTORE, powered by Aqua Filtration System, Faridabad.`,
-    `The ${name} is ${art} ${noun} we stock and supply across India from our Faridabad base.`,
+    `The ${name} is ${art} ${noun} we supply across India from our Faridabad base.`,
     `WTPESTORE supplies the ${name} — ${art} ${noun} for water and wastewater treatment duty.`,
   ];
   let s = [openings[h % openings.length]];
@@ -1017,7 +1077,7 @@ function productIntro(p, G) {
   const closers = [
     `Price shown is ex-Faridabad and a GST invoice is issued with every order. Send us your requirement for a quotation on this exact model.`,
     `A GST invoice is issued on every dispatch, and we usually reply to enquiries within two working hours.`,
-    `Available from stock with GST billing and pan-India dispatch. Tell us your flow, pressure or water analysis and we will confirm the right model.`,
+    `Supplied with GST billing and pan-India dispatch. Tell us your flow, pressure or water analysis and we will confirm the right model.`,
   ];
   s.push(closers[(h >> 3) % closers.length]);
 
@@ -1529,6 +1589,13 @@ function markDuplicateNames(P) {
 }
 
 /* ---------- individual product page ---------- */
+/* product page se uski price list ka link (Google ke liye andar ke links) */
+const PL_CAT_N = {};
+function plLink(p) {
+  const yr = new Date().getFullYear(), L = PRICE_LISTS.find(x => x.test(p));
+  const f = L ? L.file : (PL_CAT_N[p.c] >= 3 ? slug(p.c) + '-price-list.html' : ''), t = L ? L.h : titleCaseCat(p.c) + ' Price List';
+  return f && fs.existsSync(f) ? `<p style="background:#f2f6f9;border:1px solid #e2e9ef;border-radius:10px;padding:11px 14px;margin:16px 0">Compare all models and prices: <a href="/${f}"><b>${esc(t)} ${yr}</b></a></p>` : '';
+}
 function productPage(p, related, blurb) {
   const catSlug = slug(p.c);
   const off = p.mrp && p.mrp > p.p ? Math.round((p.mrp - p.p) * 100 / p.mrp) : 0;
@@ -1592,7 +1659,7 @@ function productPage(p, related, blurb) {
     <h1>${esc(p.n)}</h1>
     ${autoModel ? `<span class="pp-model">Model: ${esc(autoModel)}</span>` : ''}
     ${priceBlock}
-    <p class="pp-avail">In stock — dispatched pan-India · GST invoice · Reply within 2 working hours</p>
+    <p class="pp-avail">${p.p > 0 ? `Dispatch in about ${p.disp == null ? 3 : p.disp} days · Delivery across India · GST invoice` : 'Delivery across India · GST invoice'}</p>
     <p class="pp-trust">✔ Aqua Filtration System, Faridabad — since 2017 · GSTIN 06DMUPS2289L1ZZ${/eureka|aquaguard/i.test((p.make || '') + ' ' + p.n + ' ' + (p.c || '')) ? ' · Authorised Eureka Forbes dealer' : ''}<br>⭐ <a href="https://www.google.com/maps/place/?q=place_id:ChIJWZKL-wnnDDkRA9yC2mE7Zhs" target="_blank" rel="noopener">Read our Google reviews</a> · <a href="/shipping-policy.html">Shipping</a> · <a href="/cancellation-refund-policy.html">Cancellation &amp; refund policy</a> · <a href="/contact-us.html">Contact</a></p>
     <div class="pp-cta">${(p.p > 0 && p.ship != null) ? `<button type="button" class="b wtpe-atc" style="display:none;background:#ff9900;color:#111;border:0;cursor:pointer;font-weight:800" data-k="${esc(p.k || p.n)}" data-n="${esc(p.n)}" data-p="${p.p}" data-ship="${p.ship}" data-gst="${p.gst == null ? 18 : p.gst}" data-disp="${p.disp == null ? 3 : p.disp}" data-img="${esc(p.img || '')}" onclick="wtpeAddFromBtn(this)">🛒 Add to Cart</button>` : ''}<a class="b wa" href="${wa}" rel="nofollow">💬 Get Quotation on WhatsApp</a><a class="b vw" href="tel:+919910646957">📞 Call 9910646957</a></div>
     ${shareBlock}
@@ -1608,6 +1675,7 @@ ${selBlock}
 ${pdfLink}</section>
 ${faqBlock}
 ${guideBlock}
+${plLink(p)}
 ${relBlock}
 <p style="margin-top:18px"><a href="/products.html#${catSlug}">← View all ${esc(titleCaseCat(p.c))} products</a></p>`;
 
@@ -1913,6 +1981,7 @@ function buildProductPages(qualityList) {
   const byCat = {};
   qualityList.forEach(p => { (byCat[p.c] = byCat[p.c] || []).push(p); });
 
+  qualityList.forEach(p => { if (p.p > 0) PL_CAT_N[p.c] = (PL_CAT_N[p.c] || 0) + 1; });
   /* sab product pages pehle register — taaki "Related" cards seedhe product page par link karein */
   qualityList.forEach(p => STATIC_SLUGS.add(p.slug));
   let n = 0;
@@ -2228,6 +2297,7 @@ ${catNames.map(c => `<section><h2 id="${slug(c)}">${esc(titleCaseCat(c))} <span 
     `Complete price list of ${P.length}+ water treatment products — RO plants, softeners, membranes, dosing pumps, FRP vessels, flow meters & spares. Genuine brands, GST invoice, Faridabad. Call 9910646957.`,
     SITE + '/products.html', body, ld));
   console.log('products.html ✓');
+  try { setTimeout(applyCommonHeader, 0); } catch (e) { }
   try { buildPriceLists(P); } catch (e) { console.log('price lists failed (ignored): ' + e.message); }
 
   /* ---- sitemap.xml ---- */
