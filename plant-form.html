@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow"><title>Submit Water Parameters | WTPESTORE</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<style>:root{--navy:#0B2A4A;--b:#d5dbe1;--m:#56616d}*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#eef1f3;color:#0f1111;padding:16px;font-size:15px;line-height:1.5}.wrap{max-width:620px;margin:0 auto}.top{background:var(--navy);color:#fff;border-radius:14px 14px 0 0;padding:16px 20px}.top img{height:38px;display:block}.card{background:#fff;border-radius:0 0 14px 14px;padding:20px;box-shadow:0 8px 28px rgba(11,42,74,.12)}h1{font-size:20px;color:var(--navy);margin-bottom:4px}h2{font-size:15px;color:var(--navy);margin:22px 0 8px}.sub{color:var(--m);font-size:14px;margin-bottom:14px}label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--b);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:inherit}input:focus,select:focus,textarea:focus{outline:3px solid #b9dcf5;border-color:#1a6fa8}input:disabled{background:#eef1f3;color:#7a858f}.btn{display:block;width:100%;border:0;border-radius:11px;padding:15px;font:inherit;font-weight:700;font-size:16px;background:#0B2A4A;color:#fff;cursor:pointer;margin-top:20px}.btn:disabled{opacity:.6}.err{color:#b12704;font-weight:600;font-size:14px;margin-top:12px}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.foot{text-align:center;font-size:12px;color:var(--m);padding:14px}[hidden]{display:none!important}
+.nk{display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;margin:6px 0 0;color:var(--m);padding:4px 0}.nk input{width:18px;height:18px}.ok{text-align:center;padding:26px 6px}.ok h1{color:#067d62}</style></head><body>
+<div class="wrap"><div class="top"><img src="/icons/logo-white.png" alt="WTPESTORE, powered by Aqua Filtration System"></div><div class="card">
+<form id="f" novalidate><h1>Submit your water parameters</h1><p class="sub">We will prepare your quotation as per these values. If a value is not known, tick "Not known".</p>
+<label for="t">Plant type</label><select id="t"><option value="">Select plant type</option><option value="ro">RO Plant</option><option value="dm">DM Plant</option><option value="uf">UF Plant</option><option value="etp">ETP (Effluent Treatment Plant)</option><option value="stp">STP (Sewage Treatment Plant)</option><option value="softener">Water Softener</option><option value="filter">Water Filter (MGF / ACF / Iron Removal)</option></select>
+<div id="flds"></div>
+<div id="contact" hidden><h2>Your contact details</h2><label for="nm">Name</label><input id="nm" autocomplete="name" maxlength="60"><label for="ph">Mobile number (10 digits)</label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel"><label for="em">Email</label><input id="em" type="email" autocomplete="email" maxlength="100"></div>
+<p class="err" id="e" role="alert" hidden></p><button class="btn" id="b">Submit parameters</button></form>
+<div class="ok" id="ok" hidden><h1>Thank you</h1><p>We have received your water parameters. Our team will review them and email you the quotation.</p><p style="margin-top:12px">If you have a water test report, please reply to our email with it, or WhatsApp it to <a href="https://wa.me/919899193589">9899193589</a>.</p></div>
+</div><div class="foot">WTPESTORE, powered by Aqua Filtration System, Faridabad</div></div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50ir3KD8WX66mNJTn4dhzOKYr1zkAv5w9aYlXD2dG/exec';
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),ref=/^[a-f0-9]{16}$/.test(q.get('r')||'')?q.get('r'):'';
+/* [key, label, type] : n = number, t = text, array = choices */
+var SRC=['Borewell','Municipal supply','River / canal','Tanker','Other'],PW=['Single phase','Three phase'];
+var C=['city','Site city','t'],W=['power','Power supply at site',PW],H=['hours','Running hours per day','n'];
+var F={
+ro:{u:'LPH',f:[['source','Water source',SRC],['tds','TDS (ppm)','n'],['hardness','Total hardness (ppm)','n'],['iron','Iron (ppm)','n'],['silica','Silica (ppm)','n'],['ph','pH','n'],H,['use','Use of treated water','t'],C,W]},
+dm:{u:'LPH',f:[['source','Water source',SRC],['tds','TDS (ppm)','n'],['hardness','Total hardness (ppm)','n'],['alkalinity','Alkalinity (ppm)','n'],['silica','Silica (ppm)','n'],['ph','pH','n'],['outlet','Required outlet conductivity (\u00b5S/cm)','n'],H,C,W]},
+uf:{u:'KLD',f:[['source','Water source',SRC.concat('Treated STP / ETP water')],['tss','TSS (mg/l)','n'],['turbidity','Turbidity (NTU)','n'],['oil','Oil and grease (mg/l)','n'],['iron','Iron (ppm)','n'],['ph','pH','n'],['use','Use of treated water','t'],C,W]},
+etp:{u:'KLD',f:[['industry','Type of industry','t'],['ph','pH','n'],['cod','COD (mg/l)','n'],['bod','BOD (mg/l)','n'],['tss','TSS (mg/l)','n'],['tds','TDS (mg/l)','n'],['oil','Oil and grease (mg/l)','n'],['use','Treated water will be',['Discharged to drain','Reused','Zero liquid discharge (ZLD)']],C,W]},
+stp:{u:'KLD',f:[['people','Number of people','n'],['site','Type of site',['Residential','Hospital','Hotel','Factory','School / college','Other']],['bod','BOD (mg/l)','n'],['cod','COD (mg/l)','n'],['tss','TSS (mg/l)','n'],['use','Treated water will be',['Discharged to drain','Used for gardening','Used for flushing','Other reuse']],C,W]},
+softener:{u:'LPH',f:[['source','Water source',SRC],['hardness','Total hardness (ppm)','n'],['tds','TDS (ppm)','n'],['iron','Iron (ppm)','n'],H,['use','Application',['Boiler','Cooling tower','Hotel','Residential','Process water','Other']],C]},
+filter:{u:'LPH',f:[['source','Water source',SRC],['turbidity','Turbidity (NTU)','n'],['tss','TSS (mg/l)','n'],['iron','Iron (ppm)','n'],['chlorine','Residual chlorine (ppm)','n'],H,['use','Application','t'],C]}};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}
+function draw(){var d=F[$('t').value];if(!d){$('flds').innerHTML='';return}
+ var h='<label for="cap">Required capacity</label><div class="row"><input id="cap" inputmode="decimal"><select id="unit" aria-label="Capacity unit" style="max-width:120px">'+['LPH','KLD','m3/hr'].map(function(u){return '<option'+(u===d.u?' selected':'')+'>'+u+'</option>'}).join('')+'</select></div><label class="nk"><input type="checkbox" data-nk="cap">Not known</label><h2>Inlet water parameters and site details</h2>';
+ d.f.forEach(function(x){var id='p_'+x[0];h+='<label for="'+id+'">'+esc(x[1])+'</label>'+(Array.isArray(x[2])?'<select id="'+id+'"><option value="">Select</option>'+x[2].map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'<option>Not known</option></select>':'<input id="'+id+'" maxlength="120"'+(x[2]==='n'?' inputmode="decimal"':'')+'>'+(x[0]==='city'?'':'<label class="nk"><input type="checkbox" data-nk="'+id+'">Not known</label>'))});
+ h+='<label for="p_note">Any other detail (optional)</label><textarea id="p_note" rows="3" maxlength="300"></textarea>';$('flds').innerHTML=h}
+$('flds').addEventListener('change',function(e){var k=e.target.getAttribute('data-nk');if(k){var i=$(k);i.disabled=e.target.checked;if(e.target.checked)i.value=''}});
+function fail(m,el){$('e').textContent=m;$('e').hidden=false;if(el){el.focus();el.scrollIntoView({block:'center'})}}
+function num(s){s=String(s).replace(/,/g,'').trim();return /^\d+(\.\d+)?$/.test(s)?s:null}
+$('t').onchange=draw;if(F[q.get('t')]){$('t').value=q.get('t');draw()}
+if(!ref)$('contact').hidden=false;
+$('f').onsubmit=function(ev){ev.preventDefault();$('e').hidden=true;var t=$('t').value,d=F[t];if(!d)return fail('Please select the plant type.',$('t'));
+ var cap=$('cap'),c='';if(!cap.disabled){c=num(cap.value);if(c===null||+c<=0)return fail('Please enter the required capacity, or tick "Not known".',cap)}
+ var x=[{k:'capacity',l:'Required capacity',v:c?c+' '+$('unit').value:'Not known'}];
+ for(var i=0;i<d.f.length;i++){var f=d.f[i],el=$('p_'+f[0]),v=el.disabled?'Not known':el.value.trim();
+  if(!v)return fail('Please fill "'+f[1]+'"'+(f[0]==='city'?'.':', or select "Not known".'),el);
+  if(f[2]==='n'&&v!=='Not known'){v=num(v);if(v===null)return fail('Please enter only a number in "'+f[1]+'".',el)}
+  x.push({k:f[0],l:f[1],v:v})}
+ var n=$('p_note').value.trim();if(n)x.push({k:'note',l:'Other details',v:n});
+ var b={action:'plantForm',t:t,cap:c,unit:$('unit').value,data:JSON.stringify(x),r:ref};
+ if(!$('contact').hidden){b.r='';b.name=$('nm').value.trim();b.phone=$('ph').value.replace(/\D/g,'').slice(-10);b.email=$('em').value.trim();
+  if(!b.name)return fail('Please enter your name.',$('nm'));if(!/^[6-9]\d{9}$/.test(b.phone))return fail('Please enter a valid 10-digit mobile number.',$('ph'));if(!/^\S+@\S+\.[a-z]{2,}$/i.test(b.email))return fail('Please enter a valid email address.',$('em'))}
+ var B=$('b');B.disabled=true;B.textContent='Submitting...';
+ fetch(API,{method:'POST',body:new URLSearchParams(b)}).then(function(r){return r.json()}).then(function(j){
+  if(j.ok){$('f').hidden=true;$('ok').hidden=false;scrollTo(0,0);return}
+  B.disabled=false;B.textContent='Submit parameters';
+  if(j.error==='contact'){$('contact').hidden=false;return fail('Please also enter your contact details.',$('nm'))}
+  fail('Could not submit right now. Please try again in a few minutes, or WhatsApp us on 9899193589.')
+ }).catch(function(){B.disabled=false;B.textContent='Submit parameters';fail('Could not submit. Please check your internet connection and try again, or WhatsApp us on 9899193589.')})};
+})();
+</script></body></html>

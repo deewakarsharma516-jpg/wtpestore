@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Plant Quotation OK | WTPESTORE</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-32.png">
+<style>:root{--navy:#0B2A4A;--b:#d5dbe1;--m:#56616d}*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#eef1f3;color:#0f1111;padding:16px;font-size:15px;line-height:1.5}.wrap{max-width:620px;margin:0 auto}.top{background:var(--navy);color:#fff;border-radius:14px 14px 0 0;padding:16px 20px}.top img{height:38px;display:block}.card{background:#fff;border-radius:0 0 14px 14px;padding:20px;box-shadow:0 8px 28px rgba(11,42,74,.12)}h1{font-size:20px;color:var(--navy);margin-bottom:4px}h2{font-size:15px;color:var(--navy);margin:22px 0 8px}.sub{color:var(--m);font-size:14px;margin-bottom:14px}label{display:block;font-weight:600;font-size:14px;margin:14px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--b);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:inherit}input:focus,select:focus,textarea:focus{outline:3px solid #b9dcf5;border-color:#1a6fa8}input:disabled{background:#eef1f3;color:#7a858f}.btn{display:block;width:100%;border:0;border-radius:11px;padding:15px;font:inherit;font-weight:700;font-size:16px;background:#0B2A4A;color:#fff;cursor:pointer;margin-top:20px}.btn:disabled{opacity:.6}.err{color:#b12704;font-weight:600;font-size:14px;margin-top:12px}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.foot{text-align:center;font-size:12px;color:var(--m);padding:14px}[hidden]{display:none!important}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:6px 4px;border-bottom:1px solid #e6eaee;vertical-align:top}td:last-child{font-weight:600;text-align:right;overflow-wrap:anywhere}.warn{background:#fff3cd;border-radius:10px;padding:10px 12px;font-size:14px;margin-top:12px}#its{margin-top:12px}.it{border:1.5px solid var(--b);border-radius:12px;padding:4px 12px 12px;margin-bottom:10px}.lk{background:none;border:0;color:#1a5f95;font:inherit;font-weight:600;cursor:pointer;padding:10px 0}.tot{background:#f2f6f9;border-radius:10px;padding:10px 14px;margin-top:16px}.g td{white-space:nowrap}.g td{font-weight:800;font-size:16px;border:0}.btn.go{background:#067d62}</style></head><body>
+<div class="wrap"><div class="top"><img src="/icons/logo-white.png" alt="WTPESTORE"></div><div class="card"><p id="ld">Khul raha hai...</p>
+<form id="f" hidden novalidate><h1 id="h"></h1><p class="sub" id="who"></p><div class="warn" id="st" hidden></div>
+<h2>Customer ke parameters</h2><table id="px"></table><div class="warn" id="fl" hidden></div>
+<h2>Quotation</h2><div id="opt"></div><div id="its"></div><button type="button" class="lk" id="add">+ Ek aur item jodo</button>
+<div class="row"><div><label for="ship">Freight (Rs)</label><input id="ship" inputmode="decimal" placeholder="Khali = extra at actual"></div><div><label for="days">Kitne din valid</label><input id="days" inputmode="numeric"></div></div>
+<label for="note">Customer ke liye note (English, optional)</label><textarea id="note" rows="3" maxlength="600"></textarea>
+<label for="em">Customer ka email</label><input id="em" type="email">
+<div class="tot"><table id="tt"></table></div><p class="err" id="e" role="alert" hidden></p>
+<button class="btn" id="b">Check ho gaya, aage badho</button>
+<div id="cf" class="warn" hidden><b id="cft"></b><button type="button" class="btn go" id="go">Send to customer</button><button type="button" class="lk" id="no">Ruko, badalna hai</button></div></form>
+<div id="ok" hidden><h1 style="color:#067d62">Quotation bhej diya</h1><p id="okt"></p></div></div></div>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzzi3a8MZGV5_f-nt-hYA29OCn50ir3KD8WX66mNJTn4dhzOKYr1zkAv5w9aYlXD2dG/exec';
+var $=function(i){return document.getElementById(i)},K=(location.hash.match(/k=([a-f0-9]+)/)||[])[1]||'',again='';
+function post(b){return fetch(API,{method:'POST',body:new URLSearchParams(b)}).then(function(r){return r.json()})}
+function rs(n){return 'Rs '+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function n(v){v=String(v).replace(/,/g,'').trim();return /^\d+(\.\d+)?$/.test(v)?+v:0}
+function row(a,b){var r=document.createElement('tr'),x=r.insertCell(),y=r.insertCell();x.textContent=a;y.textContent=b;return r}
+function item(o){o=o||{};var d=document.createElement('div');d.className='it';d.innerHTML='<label>Item</label><textarea rows="2" maxlength="200" aria-label="Item"></textarea><div class="row"><div><label>Daam, bina GST (Rs)</label><input inputmode="decimal" aria-label="Daam, bina GST"></div><div style="max-width:80px"><label>Qty</label><input inputmode="numeric" value="1" aria-label="Qty"></div><div style="max-width:95px"><label>GST %</label><select aria-label="GST"><option>0</option><option>5</option><option>12</option><option>18</option><option>28</option></select></div></div><button type="button" class="lk">Ye item hatao</button>';
+ d.querySelector('textarea').value=o.n||'';var i=d.querySelectorAll('input');i[0].value=o.p||'';d.querySelector('select').value=String(o.gst==null?18:o.gst);d.querySelector('button').onclick=function(){d.remove();calc()};$('its').appendChild(d);calc();return d}
+function items(){return [].map.call($('its').children,function(d){var i=d.querySelectorAll('input');return {n:d.querySelector('textarea').value.trim(),p:n(i[0].value),q:parseInt(i[1].value,10)||1,g:+d.querySelector('select').value}})}
+function calc(){var b=0,g=0;items().forEach(function(i){var x=Math.round(i.p*i.q*100)/100;b+=x;g+=Math.round(x*i.g)/100});var s=$('ship').value.trim(),c=n(s),cg=Math.round(c*18)/100,t=$('tt');t.innerHTML='';
+ t.appendChild(row('Bina GST',rs(b)));t.appendChild(row('GST',rs(g)));t.appendChild(row('Freight',s===''?'Extra at actual':rs(c)+' + GST '+rs(cg)));var r=row('Total GST ke saath',rs(b+g+c+cg));r.className='g';t.appendChild(r);$('cf').hidden=true;$('b').hidden=false;return b+g+c+cg}
+function fail(m,el){$('e').textContent=m;$('e').hidden=false;if(el)el.focus()}
+if(!K){$('ld').textContent='Link adhoora hai. Email se dobara kholiye.';return}
+post({action:'plantGet',k:K}).then(function(j){
+ if(!j.ok){$('ld').textContent='Ye link purana ya galat hai. Sabse naye email ka link kholiye.';return}
+ $('ld').hidden=true;$('f').hidden=false;$('h').textContent=j.plant+(j.cap?' '+j.cap:'');$('who').textContent=[j.name,j.mobile,j.want].filter(Boolean).join(' | ');
+ j.x.forEach(function(i){$('px').appendChild(row(i.l,i.v))});
+ if(j.flags.length){$('fl').hidden=false;$('fl').innerHTML='<b>Dhyan dein (sirf ishaara)</b>';j.flags.forEach(function(s){var p=document.createElement('div');p.textContent=s;$('fl').appendChild(p)})}
+ if(/^Final/.test(j.status)){again='1';$('st').hidden=false;$('st').textContent='Is customer ko quotation '+j.quote+' pehle hi ja chuka hai. Dobara bhejne par naya number banega.'}
+ if(j.options.length){var l=document.createElement('label'),s=document.createElement('select');l.textContent='Sheet se chuno';s.setAttribute('aria-label','Sheet se chuno');s.innerHTML='<option value="">Khud likhna hai</option>';j.options.forEach(function(o,i){var x=document.createElement('option');x.value=i;x.textContent=o.n+', '+rs(o.p);s.appendChild(x);if(j.pick&&j.pick.n===o.n)s.value=i});s.onchange=function(){var o=j.options[s.value];if(o){if($('its').firstChild)$('its').firstChild.remove();var d=item(o);$('its').insertBefore(d,$('its').firstChild)}};$('opt').appendChild(l);$('opt').appendChild(s)}
+ if(!j.pick){var p=document.createElement('div');p.className='warn';p.textContent='Is capacity ka daam Sheet mein nahi mila. Daam aap bhariye.';$('opt').appendChild(p)}
+ item(j.pick||{n:j.plant+(j.cap?' '+j.cap:'')});$('days').value=j.days;$('em').value=j.email||'';calc()
+}).catch(function(){$('ld').textContent='Internet ki dikkat hai. Page dobara kholiye.'});
+$('f').addEventListener('input',calc);$('add').onclick=function(){item()};$('no').onclick=calc;
+$('f').onsubmit=function(e){e.preventDefault();$('e').hidden=true;var t=calc(),I=items();if(!I.length)return fail('Kam se kam ek item chahiye.');
+ if(I.some(function(i){return !i.n||!(i.p>0)}))return fail('Har item ka naam aur daam bhariye.');var s=$('ship').value.trim();if(s!==''&&!/^[\d,]+(\.\d+)?$/.test(s))return fail('Freight mein sirf number likhiye, ya khali chhodiye.',$('ship'));
+ if(!/^\S+@\S+\.[a-z]{2,}$/i.test($('em').value.trim()))return fail('Customer ka sahi email bhariye.',$('em'));
+ $('cft').textContent=$('em').value.trim()+' ko '+rs(t)+' ka quotation bhejna hai?';$('cf').hidden=false;$('b').hidden=true;$('go').focus()};
+$('go').onclick=function(){var g=$('go');g.disabled=true;g.textContent='Bhej raha hai...';
+ post({action:'plantSend',k:K,items:JSON.stringify(items()),ship:$('ship').value.replace(/,/g,'').trim(),days:$('days').value,note:$('note').value,email:$('em').value.trim(),again:again}).then(function(j){g.disabled=false;g.textContent='Send to customer';
+  if(j.ok){$('f').hidden=true;$('ok').hidden=false;$('okt').textContent='No. '+j.no+', total '+rs(j.total)+', '+j.valid+' tak valid. Email 1-2 minute mein chala jayega.';scrollTo(0,0);return}
+  fail(j.error==='sent'?'Ye quotation pehle hi ja chuka hai ('+j.quote+').':'Nahi gaya ('+j.error+'). Ek baar check karke dobara bhejiye.')}).catch(function(){g.disabled=false;g.textContent='Send to customer';fail('Pata nahi chala ki gaya ya nahi. Page dobara kholiye: upar likha hoga ki quotation ja chuka hai ya nahi.')})};
+})();
+</script></body></html>
