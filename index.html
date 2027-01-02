@@ -494,7 +494,7 @@ function wtpePN(name,make,cat){
 }
 </script>
 <link rel="stylesheet" href="/site-ui.css?v=1"><script src="/site-ui.js?v=1" defer></script>
-<script src="/home-new.js?v=1"></script>
+<script src="/home-new.js?v=2"></script>
 <style>body:not(.nh) #sx{display:none!important}</style>
 </head><body>
 <script>/* NAYA DESIGN: abhi sirf ?design=new par dikhta hai. Sabke liye chalu karna ho to WTPE_NEW_HOME=true karein */
@@ -2275,7 +2275,7 @@ function wtpvBuild(){
   if(!WTPV.length) return;   /* koi video nahi -> kuch mat dikhao */
   function esc2(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   var one=WTPV.map(function(v,i){
-    var msg='Namaste, maine website par "'+v.n+'" ka video dekha. Iske bare me jaankari chahiye.';
+    var msg='Hello, I saw the video of "'+v.n+'" on your website. Please share the details.';
     return '<div class="wtpv-card">'
       +'<div class="wtpv-th" onclick="wtpvOpen('+i+')"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="'+esc2(v.n)+'"><div class="wtpv-pl"><i>&#9654;</i></div></div>'
       +'<div class="wtpv-b"><div class="wtpv-n" onclick="wtpvOpen('+i+')">'+esc2(v.n)+'</div>'
@@ -2285,7 +2285,7 @@ function wtpvBuild(){
   }).join('');
   var sec=document.createElement('section');
   sec.id='wtpVideoSec';
-  sec.innerHTML='<div class="wtpv-h">&#127909; Product Videos</div><div class="wtpv-wrap"><div class="wtpv-track">'+one+one+'</div></div>';
+  sec.innerHTML='<div class="wtpv-h">'+(document.body.classList.contains('nh')?'':'&#127909; ')+'Product Videos</div><div class="wtpv-wrap"><div class="wtpv-track">'+one+one+'</div></div>';
   hero.appendChild(sec);
 }
 
